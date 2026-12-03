@@ -1,0 +1,415 @@
+{
+  "scope": "Authenticated current PHP/MariaDB report endpoints, actual Chromium PDF generation and binary exports; synthetic only",
+  "results": [
+    {
+      "name": "PR-direct PR finalized",
+      "status": "PASS",
+      "bytes": 6136,
+      "sha256": "a18d6a87d3d620e32e35fd5ba3f9820c8a8a128274ba4a0ee6b3d58c6d26a4e0"
+    },
+    {
+      "name": "RFQ-RFQ issued",
+      "status": "PASS",
+      "bytes": 4871,
+      "sha256": "738275b0ceca1d2aff15e4fb5409fba463d06e69ed4a63f1d83d6168c252eb25"
+    },
+    {
+      "name": "PO-PO issued",
+      "status": "PASS",
+      "bytes": 5349,
+      "sha256": "947de34e61a0f96e869934d45081931689b9260c770424e5098f6d7000c32d98"
+    },
+    {
+      "name": "IAR-first partial IAR received",
+      "status": "PASS",
+      "bytes": 7079,
+      "sha256": "32750a137077bd42fc8b131f5cc209b7b84176a634d0efe5adcb7953bd6b1966"
+    },
+    {
+      "name": "DV-direct DV finalized with assigned physical check",
+      "status": "PASS",
+      "bytes": 10545,
+      "sha256": "b2309b4a46c239872f4e2d10fec2c7412efbeb1aff7626d070057fed6f90931a"
+    },
+    {
+      "name": "DV-reimbursement DV finalized",
+      "status": "PASS",
+      "bytes": 10571,
+      "sha256": "b986286bfd0aa9dea0c9974afc0bee7f29b33dd1f553e91739b84d668c967ae8"
+    },
+    {
+      "name": "DV-regular taxable DV finalized",
+      "status": "PASS",
+      "bytes": 10839,
+      "sha256": "6cf073de8672d9be3d4c1de9cc6c87f59483e484d6b08abfb00ae9ba2a78bd1a"
+    },
+    {
+      "name": "RIS-RIS issue consumes stock once",
+      "status": "PASS",
+      "bytes": 3998,
+      "sha256": "9f721ed00a8bc87ed905177abbb808577d6898c53a1e121a6a3d15b34494dd56"
+    },
+    {
+      "name": "ICS-ICS issued",
+      "status": "PASS",
+      "bytes": 2993,
+      "sha256": "b7aef0c9314e7575f690f2decfe24b64dd32ec3c9d9807a550a42bf56f7d6c24"
+    },
+    {
+      "name": "PAR-PAR issued",
+      "status": "PASS",
+      "bytes": 1656,
+      "sha256": "cee99fc91e02240245f616c8e7e44e9e588652ef23858992592da6808c3e1686"
+    },
+    {
+      "name": "AWARD-ABSTRACT",
+      "status": "PASS",
+      "bytes": 3598,
+      "sha256": "bcffd2f2e316cd002f97416c24f93a4036a29b69260329007c8b4af0b302e511"
+    },
+    {
+      "name": "AWARD-RESOLUTION",
+      "status": "PASS",
+      "bytes": 5244,
+      "sha256": "4089431c43e9a4eb05546093570780ee187d6097dfcaba62f68a300dcca3980b"
+    },
+    {
+      "name": "PR-XLSX",
+      "status": "PASS",
+      "bytes": 3970,
+      "sha256": "435e9a756d228fdfe9ce1350d00b8a5e7c69b8ffb6964f82146f50844bf5ca69"
+    },
+    {
+      "name": "employee consolidated DV finalized",
+      "status": "PASS",
+      "bytes": 10739,
+      "sha256": "c07b97335063f4027ba7cb3037bc99bdb209aa2de2ee41801f040f7233ab8993"
+    },
+    {
+      "name": "travel DV finalized",
+      "status": "PASS",
+      "bytes": 10553,
+      "sha256": "4dae6be0a13cda7a8d68842bb90234cee09e371e5716d4cbd3794c4754d7ee2e"
+    },
+    {
+      "name": "tax transfer finalized without new allocation",
+      "status": "PASS",
+      "bytes": 10547,
+      "sha256": "306b946751a5e6bbd63e0f816174e16848857f3bcc3d7e391a6e5af57fedf550"
+    },
+    {
+      "name": "retained-tax DV finalized",
+      "status": "PASS",
+      "bytes": 10844,
+      "sha256": "3ff10070106931ac51ba83be7ced9461478e3b2fe5afc6d53cd31a2a0a62331b"
+    },
+    {
+      "name": "Textbook-ris",
+      "status": "PASS",
+      "bytes": 4141,
+      "sha256": "f6fffb1bce3b16044c2150d12ef9b578c52f24f45fa465148a36ee3c6f63a38c"
+    },
+    {
+      "name": "Textbook-itr",
+      "status": "PASS",
+      "bytes": 4026,
+      "sha256": "75e3b59438824d16c3f73e24dc151ceeb603670f295ba29535a15b7c831956a1"
+    },
+    {
+      "name": "AR-print",
+      "status": "PASS",
+      "bytes": 8705,
+      "sha256": "6f810b18ec2734d4693c9ba5b9d3c91612f739b568a83aa1bd4c1142c9fa5505"
+    },
+    {
+      "name": "AR-Word",
+      "status": "PASS",
+      "bytes": 3308,
+      "sha256": "60ad5731ba4f163e692583ea6f4ad99b32b2e07c01bde52e94f20e383255d6eb"
+    },
+    {
+      "name": "TA-print",
+      "status": "PASS",
+      "bytes": 9075,
+      "sha256": "614526fca0771327a974c0762cebf87cafeff6a9c4f16eb5f2e16ab1db808cc3"
+    },
+    {
+      "name": "TA-Word",
+      "status": "PASS",
+      "bytes": 3537,
+      "sha256": "7c74843a1ddf5ff9a680c3dfba0caf138932c5cab58649c4348668912810bd27"
+    },
+    {
+      "name": "Property-A1",
+      "status": "PASS",
+      "bytes": 5474,
+      "sha256": "02f0193460fabf20ae8dd4788dface123fb49594a9a4d73b8316d191bb7dfc34"
+    },
+    {
+      "name": "Property-A4",
+      "status": "PASS",
+      "bytes": 5009,
+      "sha256": "dc7886f4ad59ff207090ce3c989024057faccef2a7d975b3e920477270f7af3b"
+    },
+    {
+      "name": "Property-A5",
+      "status": "PASS",
+      "bytes": 5033,
+      "sha256": "a3044d1395ced0a8fd7861583a577c191e3801d0a753f39bcecea91799bbdd11"
+    },
+    {
+      "name": "Property-A6",
+      "status": "PASS",
+      "bytes": 4874,
+      "sha256": "9a033dd38d17fce5fa5caf981567f7df4f9e5fc52794088e0e61efd3cd8c065b"
+    },
+    {
+      "name": "Property-A7",
+      "status": "PASS",
+      "bytes": 5198,
+      "sha256": "12c6257dcb6fb1b86d1c4bd3b8cb7cac15ae1e8354940ed8998934a859d4b674"
+    },
+    {
+      "name": "Property-A8",
+      "status": "PASS",
+      "bytes": 5370,
+      "sha256": "4d37b75dbf5211fb1493272c2f91d873e7562065ed6bf73b67935b8cdd2ea5eb"
+    },
+    {
+      "name": "Property-A9",
+      "status": "PASS",
+      "bytes": 4623,
+      "sha256": "91a1394e1476692e3c961e523f6dacce3cd86069ac70732ce04cd87de74e9e8a"
+    },
+    {
+      "name": "Property-A10",
+      "status": "PASS",
+      "bytes": 4936,
+      "sha256": "f6a0abf5f60914df06e59f090fd0d9e98c4b7d1e542aae694c38a0c48476af67"
+    },
+    {
+      "name": "Cash-A80",
+      "status": "PASS",
+      "bytes": 6187,
+      "sha256": "0e8da3a4fcd4a6c0439d229ff579458166dcd65700eb87077c1e7f3b6e14eb69"
+    },
+    {
+      "name": "Cash-S1",
+      "status": "PASS",
+      "bytes": 5374,
+      "sha256": "8be6ece90d303328b07a7b68b598aa1f22613bbedfe7fa74f237ace5feba32f5"
+    },
+    {
+      "name": "Cash-A35",
+      "status": "PASS",
+      "bytes": 7397,
+      "sha256": "2fe22571f9ce8362e166851e4185d2422aba7f1dd7f087a04a53507c12edd95c"
+    },
+    {
+      "name": "Cash-A40",
+      "status": "PASS",
+      "bytes": 7717,
+      "sha256": "63a64805b0a7d6464815cf1561b1ee13dd7aa29fd9f78c947c6b22aab054e8c2"
+    },
+    {
+      "name": "Cash-A43",
+      "status": "PASS",
+      "bytes": 17200,
+      "sha256": "f66ea810f4911b201e7256932129815faccc229f620ea250f59914a3091d712e"
+    },
+    {
+      "name": "Cash-A67",
+      "status": "PASS",
+      "bytes": 5245,
+      "sha256": "a0f90da776c92ede409a7e41bc03f7d81e52fef2f73b322113f278c85a0c14eb"
+    },
+    {
+      "name": "Actual-APP",
+      "status": "PASS",
+      "bytes": 9963,
+      "sha256": "c658fc6139de7fe2fcfd0fa358211dfe7d94cf0d71d17fa5bc11ef807dbb8722"
+    },
+    {
+      "name": "Monthly-issuances",
+      "status": "PASS",
+      "bytes": 14773,
+      "sha256": "7344a7abbd570a82f298b9179080f181ee313404baad2081af446e59e326de8f"
+    },
+    {
+      "name": "Withholding",
+      "status": "PASS",
+      "bytes": 5682,
+      "sha256": "8bb296f63dff3332f6523bf7dfd854daf0ea32ac4f448e616704a0bd03cc3230"
+    },
+    {
+      "name": "Withholding-CSV",
+      "status": "PASS",
+      "bytes": 531,
+      "sha256": "539c51f28c818554e42c30ec8a58ab3c32b2165ed2ddb2ff4436bb657df59fb9"
+    },
+    {
+      "name": "PR-direct PR finalized cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "RFQ-RFQ issued cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "PO-PO issued cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "IAR-first partial IAR received cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "DV-direct DV finalized with assigned physical check cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "DV-reimbursement DV finalized cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "DV-regular taxable DV finalized cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "RIS-RIS issue consumes stock once cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "ICS-ICS issued cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "PAR-PAR issued cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "AWARD-ABSTRACT cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "AWARD-RESOLUTION cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "PR-XLSX cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "employee consolidated DV finalized cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "travel DV finalized cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "tax transfer finalized without new allocation cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "retained-tax DV finalized cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Textbook-ris cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Textbook-itr cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "AR-print cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "AR-Word cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "TA-print cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "TA-Word cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A1 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A4 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A5 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A6 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A7 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A8 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A9 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Property-A10 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash-A80 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash-S1 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash-A35 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash-A40 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash-A43 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash-A67 cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual-APP cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Monthly-issuances cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Withholding cross-organization denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Withholding-CSV cross-organization denial",
+      "status": "PASS"
+    }
+  ]
+}

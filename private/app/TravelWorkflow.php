@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/AccountIdentity.php';
 require_once __DIR__.'/bootstrap.php';
 require_once __DIR__.'/AnnualDocumentNumbering.php';
 require_once __DIR__.'/FinancialCutoff.php';
@@ -149,6 +150,7 @@ final class TravelWorkflow {
             $raw=$data['roles'][$role]??null;
             demand((is_int($raw) && $raw>0) || (is_string($raw) && ctype_digit($raw) && (int)$raw>0),'Choose the Division officer for '.str_replace('_',' ',$role));
             $roles[$role]=$this->currentDivisionStaff($division,(int)$raw);
+            if((int)($prev['roles'][$role]['employee_id']??0)!==(int)$raw)AccountIdentity::requireOfficial($this->db,(int)$raw);
         }
         // Older clients omit optional report roles. Preserve the saved appointment
         // in that case, rather than silently clearing it. An explicit empty value

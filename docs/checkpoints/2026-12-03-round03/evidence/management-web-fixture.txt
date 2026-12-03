@@ -1,0 +1,98 @@
+PASS source-based empty baseline and synthetic management fixtures prepared
+{
+    "results": [
+        {
+            "name": "Empty-schema listing pr",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing rfq",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing quotes",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing awards",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing po",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing iar",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing dv",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing ris",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing banks",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing bank_downloads",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing funds",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing suppliers",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing items",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing all_items",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing atcs",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing atc_rates",
+            "status": "PASS"
+        },
+        {
+            "name": "Empty-schema listing units",
+            "status": "PASS"
+        },
+        {
+            "name": "Reviewer provisioning before appointment grants no school access",
+            "status": "PASS"
+        },
+        {
+            "name": "Reviewer sees only explicitly assigned school",
+            "status": "PASS"
+        },
+        {
+            "name": "Unlinked MOOE appointment blocked",
+            "status": "PASS"
+        },
+        {
+            "name": "Custodian receiving binding reuses canonical identity and existing membership",
+            "status": "PASS"
+        },
+        {
+            "name": "Division cannot grant custodian receiving access",
+            "status": "PASS"
+        },
+        {
+            "name": "Employee correction synchronizes account while preserving issued snapshot bytes and dates",
+            "status": "PASS"
+        }
+    ]
+}
+PASS scoped legacy configured-name review without automatic identity matching

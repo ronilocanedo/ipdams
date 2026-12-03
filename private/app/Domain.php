@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/bootstrap.php';
+require_once __DIR__.'/AccountIdentity.php';
 require_once __DIR__.'/AnnualDocumentNumbering.php';
 require_once __DIR__.'/PropertyReturnWorkflow.php';
 require_once __DIR__.'/DivisionSchoolAccess.php';
@@ -8,6 +9,8 @@ require_once __DIR__.'/DivisionPropertyRegistry.php';
 require_once __DIR__.'/PropertyRegistrationNumbers.php';
 require_once __DIR__.'/PropertyBatchMetadata.php';
 require_once __DIR__.'/IarAutoPropertyPolicy.php';
+require_once __DIR__.'/IarDocumentCorrections.php';
+require_once __DIR__.'/ProcurementDocumentDates.php';
 require_once __DIR__.'/EmployeeClaims.php';
 require_once __DIR__.'/PrUacsInheritance.php';
 require_once __DIR__.'/ReimbursementFinalization.php';
@@ -1773,6 +1776,9 @@ final class Domain {
         });
     }
     public function createOrganizationUser(array $d): array {
+        $username=AccountIdentity::username($d['username']??null);
+        $employee=idOf($d,'employee_id');
+        $active=$d['active']??true;demand(is_bool($active),'Invalid account status');
         $role=requiredString($d,'role',20);$organizationId=idOf($d,'target_organization_id');
         demand(in_array($role,['DIVISION','SCHOOL'],true),'Invalid role',422);
         demand(($role==='DIVISION'&&$this->user['role']==='SUPER_ADMIN') || ($role==='SCHOOL'&&in_array($this->user['role'],['DIVISION','SUPER_ADMIN'],true)),'Not permitted to provision this role',403);
@@ -1780,7 +1786,7 @@ final class Domain {
         demand(filter_var($email,FILTER_VALIDATE_EMAIL)!==false,'Invalid email address');
         $pass=(string)($d['password']??'');
         demand(strlen($pass)>=12&&strlen($pass)<=256,'Initial password must be 12–256 characters');
-        return $this->tx(function()use($role,$organizationId,$name,$email,$pass){
+        return $this->tx(function()use($role,$organizationId,$name,$email,$pass,$username,$employee,$active){
             $org=one($this->db,'SELECT * FROM organizations WHERE id=? AND active=1 FOR UPDATE',[$organizationId]);
             demand($org!==null,'Organization unavailable',404);
             if($role==='DIVISION'){
@@ -1791,7 +1797,13 @@ final class Domain {
                 $this->divisionForActor((int)$org['parent_division_id']);
             }
             demand(one($this->db,'SELECT id FROM users WHERE email=?',[$email])===null,'Email already registered',409);
-            $id=$this->insert('users',['email'=>$email,'password_hash'=>password_hash($pass,PASSWORD_DEFAULT),'full_name'=>$name,'role'=>$role,'active'=>1]);
+            $identity=new AccountIdentity($this->db,$this->user);
+            $identity->validateActor();
+            $person=$identity->employee($organizationId,$employee);
+            demand(mbSafeLen($person['full_name'])<=150,'Employee name exceeds the account name limit; review before provisioning',422);
+            demand(one($this->db,'SELECT id FROM users WHERE LOWER(email)=? OR username=?',[$username,$username])===null,'Username already registered',409);
+            $id=$this->insert('users',['email'=>$email,'username'=>$username,'password_hash'=>password_hash($pass,PASSWORD_DEFAULT),'full_name'=>$person['full_name'],'role'=>$role,'active'=>$active?1:0]);
+            $identity->link($organizationId,$id,$employee,'Explicit employee selected during account provisioning');
             q($this->db,'INSERT INTO user_organization_scopes(user_id,organization_id) VALUES (?,?)',[$id,$organizationId]);
             if($role==='DIVISION')q($this->db,"INSERT IGNORE INTO user_organization_scopes(user_id,organization_id) SELECT ?,id FROM organizations WHERE parent_division_id=?",[$id,$organizationId]);
             $this->audit($role==='DIVISION'?$organizationId:(int)$org['parent_division_id'],'USER_PROVISIONED','USER',$id,['role'=>$role,'organization_id'=>$organizationId]);
@@ -1807,21 +1819,17 @@ final class Domain {
         $employee=idOf($d,'employee_id');
         $email=strtolower(requiredString($d,'email',190));
         demand(filter_var($email,FILTER_VALIDATE_EMAIL)!==false,'Invalid email address');
+        $username=AccountIdentity::username($d['username']??null);
         $password=(string)($d['password']??'');
         demand(strlen($password)>=16 && strlen($password)<=256,'Initial password must contain 16–256 characters');
-        return $this->tx(function()use($division,$employee,$email,$password){
+        return $this->tx(function()use($division,$employee,$email,$password,$username){
             $drow=one($this->db,"SELECT id FROM organizations WHERE id=? AND kind='DIVISION' AND active=1 FOR UPDATE",[$division]);
             demand($drow!==null,'Select an active Division Office to provision this account',403);
             $person=$this->staffActive($division,$employee);
             demand($person!==null,'Choose a currently active Division employee',403);
             $today=self::todayManila();
-            $schools=q($this->db,"SELECT id FROM organizations WHERE parent_division_id=? AND kind='SCHOOL' AND active=1 ORDER BY id",[$division])->fetchAll();
-            $assigned=false;
-            foreach($schools as $school){
-                $history=$this->schoolMooeVersions((int)$school['id'],$today);
-                if((int)($history['current']['employee_id']??0)===$employee){$assigned=true;break;}
-            }
-            demand($assigned,'Assign the Division officer to an active school before creating a viewer login',409);
+            // Explicit reviewer provisioning is independent of appointment.
+            // No school is accessible until the existing scoped assignment policy allows it.
             demand(one($this->db,'SELECT id FROM users WHERE email=?',[$email])===null,'Email already registered',409);
             $existing=q($this->db,"SELECT c.config_json FROM configuration_versions c WHERE c.organization_id=?
                 AND c.config_key LIKE 'MOOE_VIEWER_USER_V1_%'",[$division])->fetchAll();
@@ -1831,8 +1839,14 @@ final class Domain {
                     'This employee already has a MOOE viewer login; use account recovery instead',409);
             }
             $name=(string)$person['full_name'];
-            $id=$this->insert('users',['email'=>$email,'password_hash'=>password_hash($password,PASSWORD_DEFAULT),
+            demand(mbSafeLen($name)<=150,'Employee name exceeds the account name limit; review before provisioning',422);
+            demand(one($this->db,'SELECT id FROM users WHERE LOWER(email)=? OR username=?',[$username,$username])===null,'Username already registered',409);
+            $identity=new AccountIdentity($this->db,$this->user);
+            $identity->validateActor();
+            $identity->employee($division,$employee);
+            $id=$this->insert('users',['username'=>$username,'email'=>$email,'password_hash'=>password_hash($password,PASSWORD_DEFAULT),
                 'full_name'=>$name,'role'=>'VIEWER','active'=>1]);
+            $identity->link($division,$id,$employee,'Explicit MOOE reviewer provisioning');
             $cfgId=$this->insert('configuration_versions',['organization_id'=>$division,
                 'config_key'=>'MOOE_VIEWER_USER_V1_'.$id,
                 'config_json'=>json_encode(['user_id'=>$id,'division_id'=>$division,'employee_id'=>$employee],JSON_THROW_ON_ERROR),
@@ -2070,8 +2084,24 @@ final class Domain {
             $placeholders=implode(',',array_fill(0,count($ids),'?'));
             $users=q($this->db,"SELECT DISTINCT u.id,u.full_name,u.email,u.role,u.active FROM users u JOIN user_organization_scopes s ON s.user_id=u.id WHERE s.organization_id IN ($placeholders) AND u.role IN ('DIVISION','SCHOOL') ORDER BY u.role,u.full_name",$ids)->fetchAll();
         }
-        return ['organizations'=>$orgs,'users'=>$users,'is_super_admin'=>$role==='SUPER_ADMIN','can_manage_schools'=>in_array($role,['DIVISION','SUPER_ADMIN'],true)];
+        // Reviewers retain their existing policy binding rather than acquiring administrator scopes.
+        if($role==='SUPER_ADMIN'&&count($ids)>0){
+            $reviewers=q($this->db,"SELECT DISTINCT u.id,u.full_name,u.email,u.role,u.active FROM users u JOIN configuration_versions c ON c.config_key=CONCAT('MOOE_VIEWER_USER_V1_',u.id) WHERE u.role='VIEWER' AND c.organization_id IN ($placeholders)",$ids)->fetchAll();
+            $users=array_merge($users,$reviewers);
+        }
+        $identityReady=AccountIdentity::available($this->db);
+        foreach($users as &$account){
+            $account['organizations']=q($this->db,"SELECT o.id,o.name,o.kind FROM user_organization_scopes s JOIN organizations o ON o.id=s.organization_id WHERE s.user_id=? AND o.id IN ($placeholders) ORDER BY o.id",[$account['id'],...$ids])->fetchAll();
+            if($account['role']==='VIEWER')$account['organizations']=q($this->db,"SELECT DISTINCT o.id,o.name,o.kind FROM configuration_versions c JOIN organizations o ON o.id=c.organization_id WHERE c.config_key=? AND o.id IN ($placeholders) ORDER BY o.id",['MOOE_VIEWER_USER_V1_'.$account['id'],...$ids])->fetchAll();
+            if($identityReady){
+                $identity=one($this->db,'SELECT u.username,u.identity_version,l.employee_id FROM users u LEFT JOIN account_employee_links l ON l.user_id=u.id WHERE u.id=?',[$account['id']]);
+                $account=array_merge($account,$identity);
+            }
+        }
+        unset($account);
+        return ['organizations'=>$orgs,'users'=>$users,'identity_ready'=>$identityReady,'is_super_admin'=>$role==='SUPER_ADMIN','can_manage_schools'=>in_array($role,['DIVISION','SUPER_ADMIN'],true)];
     }
+    public function manageAccountIdentity(array $d): array { return (new AccountIdentity($this->db,$this->user))->edit($d); }
 
     /** VAT registration and business classification belong to the supplier.
      *  The six tax profiles are independent. Goods/Services keep the legacy
@@ -2870,6 +2900,7 @@ final class Domain {
     }
     private function staffRows(int $org): array {
         $today=self::todayManila();
+        $identityReady=AccountIdentity::available($this->db);
         $rows=q($this->db,'SELECT a.id AS assignment_id,a.employee_id,a.organization_id,a.designation,a.effective_from,a.effective_to,e.full_name,e.position_title FROM employee_assignments a JOIN employees e ON e.id=a.employee_id WHERE a.organization_id=? ORDER BY a.id DESC',[$org])->fetchAll();
         $seen=[];$out=[];
         foreach($rows as $row){
@@ -2877,6 +2908,7 @@ final class Domain {
             if(isset($seen[$eid]))continue;  // Last employment episode is authoritative; history remains in DB.
             $seen[$eid]=true;
             $row['active']=$this->staffCurrent($row,$today);
+            $row['account_user_id']=$identityReady?(one($this->db,'SELECT user_id FROM account_employee_links WHERE employee_id=?',[$eid])['user_id']??null):null;
             $out[]=$row;
         }
         usort($out,static fn($a,$b)=>strnatcasecmp((string)$a['full_name'],(string)$b['full_name']));
@@ -2923,7 +2955,7 @@ final class Domain {
                 demand(array_key_exists($part,$d),'Specify the person for each DV section (or leave unassigned).',422);
                 $raw=$d[$part];
                 $id=($raw===null||$raw==='')?null:idOf($d,$part);
-                if($id!==null)$this->staffActive($org,$id);
+                if($id!==null){$this->staffActive($org,$id);if($id!==($previous[$part]??null))AccountIdentity::requireOfficial($this->db,$id);}
                 $assignments[$part]=$id;
             }
             demand($assignments!==array_intersect_key($previous,$assignments),'No change in DV signatories.',422);
@@ -2985,6 +3017,7 @@ final class Domain {
                 // Staff may have been entered into IPDAMS after their actual historical appointment.
                 // Never change employee_assignments to manufacture earlier employment.
                 $staff=$this->staffActive($org,$employee);
+                if($employee!==$old['employee_id'])AccountIdentity::requireOfficial($this->db,$employee);
                 $recordedStaffStart=(string)$staff['effective_from'];
                 // A reactivated employee can have an older valid assignment episode.
                 $dateCovered=one($this->db,'SELECT id FROM employee_assignments WHERE organization_id=? AND employee_id=? AND effective_from<=? AND (effective_to IS NULL OR effective_to>?) LIMIT 1',
@@ -3076,7 +3109,7 @@ final class Domain {
             'viewer_accounts'=>$viewerAccounts,'schools'=>$rows,'division_employees'=>array_values(array_map(static function($e){
                 return ['employee_id'=>(int)$e['employee_id'],'full_name'=>(string)$e['full_name'],
                     'designation'=>(string)($e['designation']?:$e['position_title']),
-                    'active'=>(bool)$e['active'],'effective_from'=>(string)$e['effective_from']];
+                    'active'=>(bool)$e['active'],'account_user_id'=>$e['account_user_id']??null,'effective_from'=>(string)$e['effective_from']];
             },$staff))];
     }
     /** Only Division authority can assign, never school operational users. */
@@ -3101,6 +3134,7 @@ final class Domain {
             // Current Division employment is required, but a genuine earlier appointment
             // may predate entry into IPDAMS. Document it without rewriting staff history.
             $staff=$this->staffActive($division,$employee);
+            AccountIdentity::requireOfficial($this->db,$employee);
             $covered=one($this->db,"SELECT a.id,a.designation,a.effective_from,a.effective_to,e.full_name,e.position_title
                 FROM employee_assignments a JOIN employees e ON e.id=a.employee_id
                 WHERE a.organization_id=? AND a.employee_id=? AND a.effective_from<=?
@@ -3156,7 +3190,7 @@ final class Domain {
                 else demand(false,'Existing BAC role needs administrator review',409);
             }
         }
-        return ['organization'=>$meta,'employees'=>$this->staffRows($org),'head'=>$this->schoolHeadVersion($org),'dv_signatories'=>$this->dvSignatoriesVersion($org),'custodian'=>$this->custodianVersion($org),'bac'=>$bac];
+        return ['identity_review'=>AccountIdentity::review($this->db,$org),'organization'=>$meta,'employees'=>$this->staffRows($org),'head'=>$this->schoolHeadVersion($org),'dv_signatories'=>$this->dvSignatoriesVersion($org),'custodian'=>$this->custodianVersion($org),'bac'=>$bac];
     }
     /** Single-person change only: NEVER delete the employee or bulk-replace staff. */
     public function changeStaffEmployee(array $d): array {
@@ -3238,6 +3272,9 @@ final class Domain {
                 if($nameChanged||$positionChanged){
                     q($this->db,'UPDATE employees SET full_name=?,position_title=? WHERE id=?',
                         [$name,$position,$employee]);
+                    if($nameChanged&&AccountIdentity::available($this->db)){
+                        q($this->db,'UPDATE users u JOIN account_employee_links l ON l.user_id=u.id SET u.full_name=? WHERE l.employee_id=?',[$name,$employee]);
+                    }
                 }
                 $assignmentId=(int)$row['assignment_id'];
                 if($designationChanged){
@@ -3289,6 +3326,7 @@ final class Domain {
                     demand((int)$member['employee_id']===$employee || !$member['active'] || strcasecmp((string)$member['full_name'],$name)!==0,'Another active employee already uses this name',409);
                 $old=(string)$row['full_name'];
                 q($this->db,'UPDATE employees SET full_name=? WHERE id=?',[$name,$employee]);
+                if(AccountIdentity::available($this->db))q($this->db,'UPDATE users u JOIN account_employee_links l ON l.user_id=u.id SET u.full_name=? WHERE l.employee_id=?',[$name,$employee]);
                 $this->audit($org,'RENAMED','EMPLOYEE',$employee,['before'=>$old,'after'=>$name,'reason'=>$reason]);
                 return ['id'=>$employee,'active'=>true];
             }
@@ -3327,7 +3365,7 @@ final class Domain {
             demand(is_numeric($expected)&&(int)$expected===$previous['version_id'],'Office head changed. Refresh and try again',409);
             $employee=($d['employee_id']??null);
             $employee=($employee===null||$employee==='')?null:idOf($d,'employee_id');
-            if($employee!==null)$this->staffActive($org,$employee);
+            if($employee!==null){$this->staffActive($org,$employee);if($employee!==$previous['employee_id'])AccountIdentity::requireOfficial($this->db,$employee);}
             demand($employee!==$previous['employee_id'],'No change to office head');
             // Signatory appointments are audited automatically; no manual reason is required.
             $reason='Office head appointment updated';
@@ -3431,7 +3469,7 @@ final class Domain {
             $ids=[$chair];if($cochair!==null)$ids[]=$cochair;
             foreach($members as $value){demand((is_string($value)&&ctype_digit($value))||is_int($value),'Invalid BAC member ID');$ids[]=(int)$value;}
             demand(count($ids)===count(array_unique($ids)),'Each BAC employee must have only one role in the current term');
-            foreach($ids as $id)$this->staffActive($org,$id);
+            foreach($ids as $id){$this->staffActive($org,$id);AccountIdentity::requireOfficial($this->db,$id);}
             // The dated term and full before/after officer IDs provide the audit record.
             $reason='BAC appointments updated';
             if($previous)q($this->db,'UPDATE bac_terms SET ends=? WHERE id=? AND organization_id=?',[$today,$previous,$org]);
@@ -7395,7 +7433,7 @@ final class Domain {
     /** Edit preview: owner and authorized school writer only. No viewer or Division school write. */
     public function propertyRegistrationDetail(array $d): array {
         $org=$this->org($d);$this->operationalWriteAllowed($org);
-        $asset=one($this->db,'SELECT a.* ,i.name AS item_name,i.category FROM assets a JOIN item_catalog i ON i.id=a.item_id WHERE a.id=? AND a.organization_id=?',
+        $asset=one($this->db,'SELECT a.* ,i.name AS item_name,i.category,i.subcategory FROM assets a JOIN item_catalog i ON i.id=a.item_id WHERE a.id=? AND a.organization_id=?',
             [idOf($d,'asset_id'),$org]);
         demand($asset!==null,'Asset not found for this school',404);
         $key=(string)($asset['registration_batch_key']??'');

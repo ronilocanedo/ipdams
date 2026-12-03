@@ -1,0 +1,89 @@
+{
+    "scope": "Executed current pure report, date, bank, textbook and travel rules; not full financial transaction or print-export acceptance",
+    "results": [
+        {
+            "name": "APP inclusive same-day filter",
+            "status": "PASS"
+        },
+        {
+            "name": "APP reversed period rejected",
+            "status": "PASS"
+        },
+        {
+            "name": "APP separate fiscal years",
+            "status": "PASS"
+        },
+        {
+            "name": "APP invalid calendar day rejected",
+            "status": "PASS"
+        },
+        {
+            "name": "Released check with issue and release evidence qualifies",
+            "status": "PASS"
+        },
+        {
+            "name": "Unreleased instrument does not establish payment",
+            "status": "PASS"
+        },
+        {
+            "name": "Net check mismatch excluded",
+            "status": "PASS"
+        },
+        {
+            "name": "Duplicate release evidence excluded",
+            "status": "PASS"
+        },
+        {
+            "name": "Foreign bank scope excluded",
+            "status": "PASS"
+        },
+        {
+            "name": "Future procurement document date rejected",
+            "status": "PASS"
+        },
+        {
+            "name": "Leap-day documentary date retained",
+            "status": "PASS"
+        },
+        {
+            "name": "Outstanding check adjusts bank only",
+            "status": "PASS"
+        },
+        {
+            "name": "Duplicate bank adjustment rejected",
+            "status": "PASS"
+        },
+        {
+            "name": "Wrong-side bank adjustment rejected",
+            "status": "PASS"
+        },
+        {
+            "name": "Report snapshot integrity verifies",
+            "status": "PASS"
+        },
+        {
+            "name": "Changed signatory invalidates snapshot hash",
+            "status": "PASS"
+        },
+        {
+            "name": "Textbook receipts reconcile serviceable, damaged and held quantities",
+            "status": "PASS"
+        },
+        {
+            "name": "Textbook dispatch cannot consume reserved copies",
+            "status": "PASS"
+        },
+        {
+            "name": "Textbook receipt cannot exceed dispatch",
+            "status": "PASS"
+        },
+        {
+            "name": "Historical travel plan does not invent DTE worksheet",
+            "status": "PASS"
+        },
+        {
+            "name": "Invalid travel geography rejected before computation",
+            "status": "PASS"
+        }
+    ]
+}

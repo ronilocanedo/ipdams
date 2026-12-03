@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "name": "desktop actual UI Appendix45 print popup",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop actual UI Appendix47 print popup",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile actual UI Appendix45 print popup",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile actual UI Appendix47 print popup",
+      "status": "PASS"
+    }
+  ]
+}

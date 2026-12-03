@@ -80,10 +80,11 @@ try {
     if($route==='auth.login'&&$method==='POST'){
         csrfCheck();$body=json_decode(file_get_contents('php://input'),true,512,JSON_THROW_ON_ERROR);demand(is_array($body),'Invalid login request');
         $attempts=(int)($_SESSION['login_attempts']??0);demand($attempts<8,'Too many attempts this session. Retry in a new session.',429);
-        $user=one($db,'SELECT * FROM users WHERE email=?',[strtolower(requiredString($body,'email',190))]);
+        $user=AccountIdentity::login($db,requiredString($body,'email',190));
         if(!$user||!(bool)$user['active']||!password_verify((string)($body['password']??''),$user['password_hash'])){$_SESSION['login_attempts']=$attempts+1;throw new DomainError('Invalid credentials',401);}
         maintenanceGuard($db,$user); // Refuse non-owner logins after activation.
         $mustChange=(new PasswordRecovery($db))->activeTemporaryCredential((int)$user['id'],(string)$user['password_hash']);
+        $_SESSION['identity_version']=(int)($user['identity_version']??0);
         session_regenerate_id(true);$_SESSION['uid']=(int)$user['id'];$_SESSION['credential_stamp']=ipdamsCredentialStamp((string)$user['password_hash']);$_SESSION['login_attempts']=0;$_SESSION['csrf']=bin2hex(random_bytes(24));$_SESSION['password_reset_force_change']=$mustChange;jsonOut(['user'=>['id'=>(int)$user['id'],'name'=>$user['full_name'],'role'=>$user['role']],'csrf'=>$_SESSION['csrf'],'password_change_required'=>$mustChange]);
     }
     if($route==='auth.session'&&$method==='GET'){
@@ -288,6 +289,7 @@ try {
     $bookProfileActions=['textbook.catalog.register'=>'create','textbook.catalog.update'=>'revise',
         'textbook.catalog.discard_draft'=>'discardDraft'];
     $calls=[
+        'organization.user.identity'=>'manageAccountIdentity',
         'organization.bootstrap'=>'bootstrapOrganization','organization.division.create'=>'createDivision','organization.school.create'=>'createSchool','organization.school.attach'=>'attachLegacySchool','organization.user.create'=>'createOrganizationUser','organization.mooe.viewer.create'=>'createMooeViewerAccount','organization.user.reset_password'=>'resetOrganizationUserPassword','organization.profile.update'=>'updateOrganizationProfile','organization.school.classification'=>'saveSchoolImplementationClass','auth.change_password'=>'changeOwnPassword',
         'division.vat.save'=>'saveDivisionVatRate','master.uacs.status'=>'setUacsStatus','division.item_uacs.save'=>'saveDivisionItemUacs','division.item_uacs.effectivity.preview'=>'previewItemUacsEffectivityCorrection','division.item_uacs.effectivity.apply'=>'applyItemUacsEffectivityCorrection','division.item_uacs.bulk.preview'=>'previewBulkConsumableUacs','division.item_uacs.bulk.apply'=>'applyBulkConsumableUacs','master.division_classification.save'=>'saveDivisionClassification','master.property.threshold.save'=>'savePropertyThreshold','master.property.useful_life.save'=>'savePropertyUsefulLife','master.property.registry.save'=>'savePropertyRegistryEntry','master.supplier.create'=>'addSupplier','master.supplier.update'=>'updateSupplier','master.supplier.status'=>'setSupplierStatus','master.atc.create'=>'addAtc','master.atc.update'=>'updateAtc','master.atc.status'=>'setAtcStatus','master.atc.rate.create'=>'addAtcRate','master.atc.rate.close'=>'closeAtcRate','master.unit.create'=>'addUnit','pr.unit.quick.create'=>'addPrUnitQuick','master.item.create'=>'addItem','master.item.subcategory'=>'updateItemSubcategory','master.item.status'=>'setItemStatus','master.fund.create'=>'addFund','division.fund_source.save'=>'saveDivisionFundSource','division.fund_policy.save'=>'saveFundWithholdingPolicy','division.tax_check_payee.save'=>'saveTaxCheckPayee','bank.create'=>'addBankAccount','bank.label.rename'=>'renameBankAccountLabel','bank.download.record'=>'recordBankDownload','bank.download.link_existing'=>'linkHistoricalBankDownload',
         'division.mooe.assignment.save'=>'saveDivisionMooeAssignment','staff.employee.change'=>'changeStaffEmployee','staff.head.save'=>'saveOfficeHead','staff.dv.signatories.save'=>'saveDvSectionSignatories','staff.custodian.save'=>'saveSupplyCustodian','staff.bac.save'=>'saveBacTerm','staff.bac.date.correct'=>'correctBacTermEffectiveDate','requesting.units.change'=>'changeRequestingUnit','requesting.units.save'=>'saveRequestingUnits','pr.create'=>'createPR','pr.update'=>'updateDraftPR','pr.finalize'=>'finalizePR','rfq.create'=>'createRFQ','rfq.update'=>'updateRFQ','quote.create'=>'createQuote','quote.update'=>'updateQuote','award.create'=>'createAward','po.create'=>'createPO','po.terms.correct'=>'correctTerms','po.document.correct'=>'correctDocument','iar.create'=>'createIAR','iar.document.correct'=>'correctIarDocument','advance.create'=>'createAdvance',
@@ -508,6 +510,9 @@ try {
 } catch(DomainError $error){http_response_code($error->status);header('Content-Type: application/json');echo json_encode(['error'=>$error->getMessage()]);}
 catch(JsonException $error){http_response_code(400);header('Content-Type: application/json');echo json_encode(['error'=>'Malformed JSON request']);}
 catch(PDOException $error){
+    if(in_array($route,['organization.user.identity','organization.user.create','organization.mooe.viewer.create'],true)&&(int)($error->errorInfo[1]??0)===1062){
+        http_response_code(409);header('Content-Type: application/json');echo json_encode(['error'=>'The login identifier or employee link was claimed by another request. Refresh and review the existing account.']);exit;
+    }
     // Only operational metadata is logged; never send SQL, connection details,
     // user-entered values or database error descriptions to the browser.
     $incident=bin2hex(random_bytes(4));

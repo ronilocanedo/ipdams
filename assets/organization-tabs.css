@@ -11,3 +11,8 @@
 @media(max-width:760px){.org-tabbar{margin-left:-5px;margin-right:-5px}.org-tab{font-size:12px;padding:12px 10px}.org-profile-readonly{grid-template-columns:1fr}}
 
 .org-build-marker{font-size:11px;color:#577484;margin:-6px 0 0;letter-spacing:.02em}
+.ipdams-management-account-dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;border:1px solid #b6d5d9;border-radius:12px;padding:18px;background:#fff;color:#15364c;box-shadow:0 12px 48px #15364c40}
+.ipdams-management-account-dialog fieldset{border:0;padding:0;min-width:0}
+.ipdams-management-account-dialog::backdrop{background:rgba(16,37,61,.22)}
+.management-account-register{min-width:820px;table-layout:auto}
+.management-account-register td:last-child{min-width:240px}

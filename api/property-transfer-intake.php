@@ -58,7 +58,7 @@ try {
             $_SESSION['pt_intake_notice']='Physical assessment saved for '.$out['property_tag'].
                 ' as '.$out['condition'].'. A new ICS/PAR requires separate authorized issuance.';
         }else demand(false,'Unknown receiving-office action',400);
-        header('Location: property-transfer-intake.php?organization_id='.$org.'&view='.($action==='assess_condition'?'received':'incoming').($embedded?'&embedded=1':''),true,303);exit;
+        header('Location: property-transfer-intake.php?organization_id='.$org.'&view='.($action==='assess_condition'?'received':($action==='bind_receiver'?'binding':'incoming')).($embedded?'&embedded=1':''),true,303);exit;
     }
     $notice=(string)($_SESSION['pt_intake_notice']??'');unset($_SESSION['pt_intake_notice']);
     if(isset($_GET['history_asset_id'])){
@@ -79,6 +79,9 @@ try {
             &&$user['role']===$kind;}catch(Throwable $ignored){$loggedInReceiver=false;}
     }elseif(isset($_GET['assess_asset_id'])){
         $view='assess';$assessment=$acceptance->receivedConditionPreview($org,(int)$_GET['assess_asset_id']);
+    }elseif($view==='binding'){
+        demand($user['role']==='SUPER_ADMIN','Only Super Administrator may configure receiving login',403);
+        $binding=$acceptance->bindingOptions($org);
     }elseif($view==='received'){
         $received=$acceptance->receivedRegister($org);
         $mayAssess=$acceptance->mayAssessReceivedCondition($org);
@@ -111,6 +114,8 @@ $directAssessment='property-transfer-intake.php?organization_id='.$org;
 <?php if($addressed):?><a class="link" href="<?=ptiE($base.'&accept_id='.(int)$t['id'])?>"><?=($s['status']??'')==='PENDING_RECEIPT'?'Inspect / Accept':'View acceptance'?></a><?php else:?>Division oversight only<?php endif;?>
 </td></tr><?php endforeach;?>
 <?php if(!$incoming):?><tr><td colspan="6">No external transfers addressed to this office.</td></tr><?php endif;?></tbody></table></div></section>
+<?php if($user['role']==='SUPER_ADMIN'):?><p><a href="../app.html?section=Organization&amp;orgtab=custodians" target="_top">Manage custodian receiving access in Personnel &amp; Access</a></p><?php endif;?>
+<?php elseif($view==='binding'):?>
 <?php if($binding!==null):?><section><h2>Link appointed custodian to receiving login</h2><p class="muted">Super Administrator configuration only. Link a login already scoped to this office and matching its role. This does not appoint a different employee or grant new organization access; the existing BAC & Heads appointment remains authoritative.</p>
 <?php if(empty($binding['users'])):?><p>No active office-scoped receiving user accounts. Provision one through normal account administration first.</p><?php else:?><form method="post"><input type="hidden" name="_csrf" value="<?=ptiE($_SESSION['csrf'])?>"><input type="hidden" name="organization_id" value="<?=ptiE($org)?>"><input type="hidden" name="action" value="bind_receiver"><label>Authorized receiving login</label><select name="user_id" required><option value="">Choose login</option>
 <?php foreach($binding['users'] as $row):?><option value="<?=ptiE($row['id'])?>" <?=((int)($binding['binding']['user_id']??0)===(int)$row['id'])?'selected':''?>><?=ptiE($row['full_name'])?></option><?php endforeach;?></select><label>Official delegation / appointment supporting reference</label><input name="reason" minlength="20" maxlength="500" required placeholder="Full official office order / memorandum reference"><button type="submit">Save audited login binding</button></form><?php endif;?></section><?php endif;?>

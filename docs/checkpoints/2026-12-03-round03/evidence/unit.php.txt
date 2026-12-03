@@ -1,0 +1,10 @@
+PASS exact money parsing
+PASS fixed two-decimal formatting
+PASS quantity in thousandths
+PASS monetary multiplication rounded half-up
+PASS effective withholding math
+PASS tax half-up rounding
+PASS reject monetary overprecision
+PASS reject quantity overprecision
+PASS reject invalid tax rate
+Unit tests complete.

@@ -573,9 +573,44 @@ const initial = { user: null, reportSection:'monthly',reportFrameRevision:0,repo
     propertyRegisterLoading:false,propertyRegisterError:'',
     propertyHistoricalRows:[],propertyHistoricalHasMore:false,propertyHistoricalBeforeId:null,propertyHistoricalLoading:false,propertyHistoricalError:'',propertyHistoricalMode:'CURRENT',propertyHistoricalLoadedOrg:'',
     propertyDetailId:'',propertyDetailOrg:'',propertyDetail:null,propertyDetailLoading:false,propertyDetailError:'',propertyDetailTab:'overview',propertyDetailBusy:false,propertyDetailEditShared:{},propertyDetailEditUnit:{},propertyDetailEditReason:'',propertyDetailEditMode:'UNIT',
-    propertyBusy:false,propertyError:'',propertyReceivedId:'',propertyUnitCount:'1',propertyRegistrationNotice:'',propertyTags:'',propertyBatchItem:'',propertyBatchCount:'1',propertyBatchDate:'',propertyBatchCost:'',propertyBatchShared:{brand:'',model:'',acquisition_type:'PURCHASE',original_fund_source:'',useful_life_years:'',historical_po:'',historical_iar:'',historical_dv:'',evidence_note:''},propertyBatchUnits:[{serial_number:'',location:'',condition_note:'',legacy_property_number:''}],propertyEditAssetId:'',propertyEditPreview:null,propertyEditMode:'UNIT',propertyEditReason:'',propertyEditShared:{},propertyEditUnit:{},propertyAssetId:'',propertySearch:'',propertyCustodian:'',propertyCustodianSearch:'',propertyCustodianEmployeeId:'', searchTerm: '', searchResults: [], procurementSection:'PR',workflowStage:'RFQ',workflowPR:'',workflowRfqLines:[],workflowRfqDate:'',workflowCanvasserId:'',workflowCanvasserHistoricalAttested:false,workflowCanvasserHistoricalReference:'',workflowChairHistoricalAttested:false,workflowChairHistoricalReference:'',workflowConsolidate:null,workflowConsolidateLoading:false,workflowConsolidateError:'',workflowConsolidatePrIds:[],workflowConsolidateExcluded:[],workflowRFQEditId:'',workflowRFQEditDate:'',workflowRFQEditLines:[],workflowRFQEditVersion:0,workflowRFQEditReason:'',workflowRFQEditConfirm:false,workflowRFQEditError:'',workflowRFQEditLoading:false,workflowRFQ:'',workflowSupplier:'',workflowQuoteDate:localToday(),workflowQuoteEvidence:'',workflowQuoteLines:[],workflowQuoteEditId:'',workflowQuoteEditToken:'',workflowAwardRFQ:'',workflowAwardDate:localToday(),workflowQuoteId:'',workflowAwardNote:'',workflowAwardNoteManual:false,workflowAwardApproved:false,workflowAward:'',workflowPoDate:localToday(),workflowPoLines:[],workflowPoDeliveryDate:localToday(),workflowPoDeliveryPlace:'',workflowPoDeliveryTerm:'Door-to-Door Delivery',workflowPoPaymentTerm:'Full Payment upon Delivery',workflowPoPaymentType:'Check',workflowPoMethod:'',workflowPoEdit:null,workflowPoEditError:'',workflowPoEditLoading:false,workflowPO:'',workflowIARLines:[],workflowDelivered:'',workflowAccepted:'',workflowIARInvoice:'',workflowIARInvoiceDate:'',workflowIARPoMeta:null,workflowIarDate:localToday(),workflowIARReviewed:false,workflowIarEdit:null,workflowIarEditLoading:false,workflowIarEditError:'',workflowMessage:'',workflowError:'', advancedRoute: 'rfq.create', advancedBody: '{}', details: null, viewType: '', pending: false, catalogRegistryLinks:{links:{}},prAccountingPreview:{},prAccountingBusy:{},prLineage:null,prLineageBusy:'',prLineageError:'',registryLinkDialog:null,registryLinkQuery:'',registryLinkOptions:[],registryLinkBusy:false,registryLinkError:'',propertyRegistry:null,propertyRegistryBusy:false,propertyRegistryError:'',propertyRegistrySearch:'',propertyRegistrySection:'',propertyUnitCost:'',propertyThresholdDialog:false,propertyThresholdValue:'5000.00',propertyThresholdDate:localToday(),propertyThresholdReason:'',propertyLifeDialog:null,propertyLifeMonths:'',propertyLifeReason:'',propertyEntryDialog:null,propertyEntrySection:'',propertyEntryDescription:'',propertyEntryMode:'HV_LV',propertyEntryHvCode:'',propertyEntryLvCode:'',propertyEntryReferenceCode:'',propertyEntryDetail:'',propertyEntryMonths:'',propertyEntryReason:'',masterSection: 'suppliers', fundSection: 'overview',fundAudit:null,fundAuditLoading:false,fundAuditError:'',fundAuditFund:'',fundAuditMonth:localToday().slice(0,7),fundAuditPage:1,fundAuditExporting:false, fundPolicyClass:'NON_IUS',fundPolicies:null,fundPoliciesLoading:false,sourceDialog:false,policyDialog:false,sourceCode:'',sourceName:'',sourceActive:true,sourceReason:'',fundPolicySource:'',fundPolicyMode:'NOT_CONFIGURED',fundPolicyDate:localToday(),fundPolicyAuthority:'',fundPolicyReason:'',fundPolicyPaymentCredit:'',fundPolicyWithholdingCredit:'',schoolClass:'',schoolClassDate:localToday(),schoolClassReason:'',schoolClassEdit:'',schoolClassEditClass:'',schoolClassEditDate:localToday(),schoolClassEditReason:'', masterEditorOpen: false, masterSearch: '', divisionClassifications: semiSubcategories.map(([code,name])=>({code,name,active:true,default_uacs_code:null})), divisionName: '', classEditCode: '', classCode: '', className: '', classUacs: '', classAppliesTo:'SEMI_EXPENDABLE', classProcurementTypes:[], classActive: true, classDialogOpen: false, uacsQuery: '', uacsStatus: 'ALL', uacsClassification: 'ALL', uacsPage: 0, uacsLoading: false, uacsData: {rows: [],total: 0,offset: 0,limit:80,summary:{total:0,enabled:0,disabled:0}}, sup_name: '', sup_proprietor: '', sup_tax_id: '', sup_address: '', sup_zip: '', sup_commercial: 'UNSPECIFIED', sup_vat_status: 'UNKNOWN', sup_atcs: [], sup_profiles: [], sup_legacy_atcs: [], sup_edit_id: '', atc_code: '', atc_description: '', atc_supply_type: 'BOTH', atc_profile_category:'', atc_edit_profile_category:'', atc_goods_applicable:true, atc_services_applicable:true, atc_rental_applicable:false, atc_contractor_applicable:false, atc_utilities_applicable:false, atc_other_applicable:false, atc_business_type: 'BOTH', atc_tax_kind: '', atc_tax_filter:'ALL', rate_atc_code: '', rate_percent: '', rate_starts: '', rate_ends: '', rate_authority: '', rate_close_id: '', rate_close_date: '', atc_initial_percent: '', atc_initial_start: '', atc_initial_end: '', atc_initial_authority: '', atc_selected_code: '', atc_action: '', atc_list_loading: false, atc_dialog: '', atc_edit_description: '', atc_edit_supply_type: 'BOTH', atc_edit_goods_applicable:true, atc_edit_services_applicable:true, atc_edit_rental_applicable:false, atc_edit_contractor_applicable:false, atc_edit_utilities_applicable:false, atc_edit_other_applicable:false, atc_edit_business_type: 'BOTH', atc_edit_tax_kind: '', dvTaxes: [], unit_code: '', unit_name: '', item_name: '', item_unit_id: '', item_category: 'SUPPLY', item_subcategory: '', item_school_class:'', item_edit_id: '', itemUacsSettings:null,itemUacsLoading:false,vatSettings:null,vatSettingsLoading:false,vatRateInput:'12.00',vatRateDate:localToday(),vatRateAuthority:'',vatRateReason:'',itemUacsId:'',itemUacsCode:'',itemUacsDate:localToday(),itemUacsReason:'',itemUacsDialog:false,uacsCorrection:null,uacsCorrectionPreview:null,bulkUacsOpen:false,bulkUacsIds:[],bulkUacsClass:'',bulkUacsDate:localToday(),bulkUacsReason:'',bulkUacsPreview:null, mooeMonitor:{rows:[],schools:[],mode:''},mooeMonitorLoadedFor:'',mooeMonitorLoading:false,mooeMonitorError:'',mooeMonitorNotice:'',mooeMonitorBusy:false,mooeSchoolId:'',mooeDirectType:'NCA',mooePeriod:localToday().slice(0,7),mooeAmount:'',mooeDate:localToday(),mooeReference:'',mooeFundType:'MOOE',mooeOtherFund:'',mooeConfirmFor:0,mooeConfirmAmount:'',mooeConfirmDate:localToday(),mooeConfirmReference:'',mooeConfirmVerified:false,mooeConfirmRevision:0,mooeConfirmBank:'',mooeConfirmEvidence:'',mooeLinkFor:0,mooeLinkBank:'',mooeLinkEvidence:'',mooeCorrectionFor:0,mooeCorrectionAmount:'',mooeCorrectionReason:'',mooeCorrectionRevision:0,taxHandoffData:null,taxHandoffOrg:'',taxHandoffLoading:false,taxHandoffError:'',taxHandoffBusy:false,divisionTaxData:null,divisionTaxOrg:'',divisionTaxLoading:false,divisionTaxError:'',divisionTaxPage:1,divisionTaxMonth:localToday().slice(0,7),divisionTaxFromDate:'',divisionTaxToDate:'',divisionTaxSchool:'',divisionTaxFund:'',divisionTaxSource:'',divisionTaxAtc:'',divisionTaxDisposition:'ALL',divisionTaxNotice:'ALL',divisionTaxCheck:'ALL',divisionTaxYear:'',taxUtilization:null,taxUtilizationOrg:'',taxUtilizationLoading:false,taxUtilizationError:'',taxUtilizationNotice:'',taxUtilizationBusy:false,taxConfirmFor:0,taxConfirmBudget:false,taxConfirmCash:false,taxUseFor:0,taxUseDv:'',taxUseAmount:'',taxUseEvidence:'',taxUseAuthority:'',taxUseBankVerified:false,taxUseBudgetVerified:false,fundActionOrg:'',fundActionItems:[],fundActionCount:0,fundActionError:'',fund_name: '', fund_source_code: '', fund_allocation_open:false,bank_download_open:false,bank_download_mode:'NEW',bank_download_fund:'',bank_download_bank:'',bank_download_date:localToday(),bank_download_amount:'',bank_download_ref:'',bank_download_advice:'',bank_download_evidence:'',bank_download_particulars:'',bank_download_existing_id:'',bank_download_link_reason:'',fund_allocation_type:'OBLIGATION',fund_allocation_id:'',fund_allocation_amount:'',fund_allocation_reference:'',fund_allocation_reason:'',bank_name:'',bank_label:'',bank_mask:'',checkDv:'',checkBank:'',checkNo:'',checkAmount:'',checkPayeeBasis:'BUSINESS',checkStockPreview:null,checkLeafConfirmed:false,checkStockList:{rows:[],stats:[]},checkStockLoaded:false,checkStockLoading:false,checkStockError:'',cashBankSection:'register',bankRegister:null,bankRegisterLoading:false,bankRegisterError:'',bankRegisterBank:'ALL',bankRegisterFund:'ALL',bankRegisterMonth:localToday().slice(0,7),bankRegisterPage:0,checkProofOpen:false,checkProofIssued:null,actualCheckPrintTarget:null,cashCheckSearch:'',cashCheckStatus:'ALL',checkStatusSelected:'',checkStatusNext:'',checkStatusEvidence:'',checkStatusAttested:false,checkStatusError:'',checkSigningDialogOpen:false,cashLeafSearch:'',cashLeafStatus:'ALL',checkbookReference:'',checkbookFirst:'',checkbookLast:'',checkbookVerified:false,checkbookBank:'',dvCheckBank:'',dvCheckStock:null,dvCheckLoading:false,dvCheckLeafConfirmed:false,dvBankCashVerified:false,dvCheckPayeeBasis:'DV_PAYEE',dvFundAvailable:null,dvFundLoading:false, fund_fiscal_year: String(new Date().getFullYear()), pr_method: 'REVIEW_REQUIRED', setup_code: '', setup_name: '', setup_kind: 'DIVISION', orgHierarchy: [], orgUsers: [], organizationSection: (() => { const q=new URLSearchParams(window.location.search).get('orgtab'); return ['division','schools','users','roles','myfunctions','account','school'].includes(q) ? q : 'division'; })(), roleCatalog:null,roleDetail:null,roleBusy:false,roleError:'',roleNotice:'',roleUserId:'',roleSchoolId:'',rolePermission:'',roleReason:'',roleEndsOn:'',roleStartsOn:localToday(),roleAuditOpen:false,roleFunctionSearch:'',roleModule:'ALL',myFunctions:null,myFuncOrg:'',myFuncType:'PR',myFuncMonth:localToday().slice(0,7),myFuncRecords:null,myFuncBusy:false,myFuncError:'', division_code: '', division_name: '', division_address: '', division_email: '', division_phone: '', school_code: '', school_name: '', school_address: '', school_email: '', school_phone: '', selected_division_id: '', legacy_school_id: '', new_division_user_name: '', new_division_user_email: '', new_division_user_password: '', new_school_user_name: '', new_school_user_email: '', new_school_user_password: '', new_user_school_id: '', organizationPendingAction: '', birProfile:null,birProfileTarget:'',birProfileLoading:false,birProfileSaving:false,birProfileError:'',birProfileNotice:'',birProfileDraft:{registered_name:'',tin:'',address:'',zip:''},edit_org_id:'',edit_name:'',edit_code:'',edit_code_reason:'',edit_address:'',edit_email:'',edit_phone:'', own_current_password:'', own_new_password:'', own_confirm_password:'', reset_user_id:'',reset_admin_password:'',reset_new_password:'',reset_confirm_password:'',reset_identity_confirmed:false };
+    propertyBusy:false,propertyError:'',propertyReceivedId:'',propertyUnitCount:'1',propertyRegistrationNotice:'',propertyTags:'',propertyBatchItem:'',propertyBatchCount:'1',propertyBatchDate:'',propertyBatchCost:'',propertyBatchShared:{brand:'',model:'',acquisition_type:'PURCHASE',original_fund_source:'',useful_life_years:'',historical_po:'',historical_iar:'',historical_dv:'',evidence_note:''},propertyBatchUnits:[{serial_number:'',location:'',condition_note:'',legacy_property_number:''}],propertyEditAssetId:'',propertyEditPreview:null,propertyEditMode:'UNIT',propertyEditReason:'',propertyEditShared:{},propertyEditUnit:{},propertyAssetId:'',propertySearch:'',propertyCustodian:'',propertyCustodianSearch:'',propertyCustodianEmployeeId:'', searchTerm: '', searchResults: [], procurementSection:'PR',workflowStage:'RFQ',workflowPR:'',workflowRfqLines:[],workflowRfqDate:'',workflowCanvasserId:'',workflowCanvasserHistoricalAttested:false,workflowCanvasserHistoricalReference:'',workflowChairHistoricalAttested:false,workflowChairHistoricalReference:'',workflowConsolidate:null,workflowConsolidateLoading:false,workflowConsolidateError:'',workflowConsolidatePrIds:[],workflowConsolidateExcluded:[],workflowRFQEditId:'',workflowRFQEditDate:'',workflowRFQEditLines:[],workflowRFQEditVersion:0,workflowRFQEditReason:'',workflowRFQEditConfirm:false,workflowRFQEditError:'',workflowRFQEditLoading:false,workflowRFQ:'',workflowSupplier:'',workflowQuoteDate:localToday(),workflowQuoteEvidence:'',workflowQuoteLines:[],workflowQuoteEditId:'',workflowQuoteEditToken:'',workflowAwardRFQ:'',workflowAwardDate:localToday(),workflowQuoteId:'',workflowAwardNote:'',workflowAwardNoteManual:false,workflowAwardApproved:false,workflowAward:'',workflowPoDate:localToday(),workflowPoLines:[],workflowPoDeliveryDate:localToday(),workflowPoDeliveryPlace:'',workflowPoDeliveryTerm:'Door-to-Door Delivery',workflowPoPaymentTerm:'Full Payment upon Delivery',workflowPoPaymentType:'Check',workflowPoMethod:'',workflowPoEdit:null,workflowPoEditError:'',workflowPoEditLoading:false,workflowPO:'',workflowIARLines:[],workflowDelivered:'',workflowAccepted:'',workflowIARInvoice:'',workflowIARInvoiceDate:'',workflowIARPoMeta:null,workflowIarDate:localToday(),workflowIARReviewed:false,workflowIarEdit:null,workflowIarEditLoading:false,workflowIarEditError:'',workflowMessage:'',workflowError:'', advancedRoute: 'rfq.create', advancedBody: '{}', details: null, viewType: '', pending: false, catalogRegistryLinks:{links:{}},prAccountingPreview:{},prAccountingBusy:{},prLineage:null,prLineageBusy:'',prLineageError:'',registryLinkDialog:null,registryLinkQuery:'',registryLinkOptions:[],registryLinkBusy:false,registryLinkError:'',propertyRegistry:null,propertyRegistryBusy:false,propertyRegistryError:'',propertyRegistrySearch:'',propertyRegistrySection:'',propertyUnitCost:'',propertyThresholdDialog:false,propertyThresholdValue:'5000.00',propertyThresholdDate:localToday(),propertyThresholdReason:'',propertyLifeDialog:null,propertyLifeMonths:'',propertyLifeReason:'',propertyEntryDialog:null,propertyEntrySection:'',propertyEntryDescription:'',propertyEntryMode:'HV_LV',propertyEntryHvCode:'',propertyEntryLvCode:'',propertyEntryReferenceCode:'',propertyEntryDetail:'',propertyEntryMonths:'',propertyEntryReason:'',masterSection: 'suppliers', fundSection: 'overview',fundAudit:null,fundAuditLoading:false,fundAuditError:'',fundAuditFund:'',fundAuditMonth:localToday().slice(0,7),fundAuditPage:1,fundAuditExporting:false, fundPolicyClass:'NON_IUS',fundPolicies:null,fundPoliciesLoading:false,sourceDialog:false,policyDialog:false,sourceCode:'',sourceName:'',sourceActive:true,sourceReason:'',fundPolicySource:'',fundPolicyMode:'NOT_CONFIGURED',fundPolicyDate:localToday(),fundPolicyAuthority:'',fundPolicyReason:'',fundPolicyPaymentCredit:'',fundPolicyWithholdingCredit:'',schoolClass:'',schoolClassDate:localToday(),schoolClassReason:'',schoolClassEdit:'',schoolClassEditClass:'',schoolClassEditDate:localToday(),schoolClassEditReason:'', masterEditorOpen: false, masterSearch: '', divisionClassifications: semiSubcategories.map(([code,name])=>({code,name,active:true,default_uacs_code:null})), divisionName: '', classEditCode: '', classCode: '', className: '', classUacs: '', classAppliesTo:'SEMI_EXPENDABLE', classProcurementTypes:[], classActive: true, classDialogOpen: false, uacsQuery: '', uacsStatus: 'ALL', uacsClassification: 'ALL', uacsPage: 0, uacsLoading: false, uacsData: {rows: [],total: 0,offset: 0,limit:80,summary:{total:0,enabled:0,disabled:0}}, sup_name: '', sup_proprietor: '', sup_tax_id: '', sup_address: '', sup_zip: '', sup_commercial: 'UNSPECIFIED', sup_vat_status: 'UNKNOWN', sup_atcs: [], sup_profiles: [], sup_legacy_atcs: [], sup_edit_id: '', atc_code: '', atc_description: '', atc_supply_type: 'BOTH', atc_profile_category:'', atc_edit_profile_category:'', atc_goods_applicable:true, atc_services_applicable:true, atc_rental_applicable:false, atc_contractor_applicable:false, atc_utilities_applicable:false, atc_other_applicable:false, atc_business_type: 'BOTH', atc_tax_kind: '', atc_tax_filter:'ALL', rate_atc_code: '', rate_percent: '', rate_starts: '', rate_ends: '', rate_authority: '', rate_close_id: '', rate_close_date: '', atc_initial_percent: '', atc_initial_start: '', atc_initial_end: '', atc_initial_authority: '', atc_selected_code: '', atc_action: '', atc_list_loading: false, atc_dialog: '', atc_edit_description: '', atc_edit_supply_type: 'BOTH', atc_edit_goods_applicable:true, atc_edit_services_applicable:true, atc_edit_rental_applicable:false, atc_edit_contractor_applicable:false, atc_edit_utilities_applicable:false, atc_edit_other_applicable:false, atc_edit_business_type: 'BOTH', atc_edit_tax_kind: '', dvTaxes: [], unit_code: '', unit_name: '', item_name: '', item_unit_id: '', item_category: 'SUPPLY', item_subcategory: '', item_school_class:'', item_edit_id: '', itemUacsSettings:null,itemUacsLoading:false,vatSettings:null,vatSettingsLoading:false,vatRateInput:'12.00',vatRateDate:localToday(),vatRateAuthority:'',vatRateReason:'',itemUacsId:'',itemUacsCode:'',itemUacsDate:localToday(),itemUacsReason:'',itemUacsDialog:false,uacsCorrection:null,uacsCorrectionPreview:null,bulkUacsOpen:false,bulkUacsIds:[],bulkUacsClass:'',bulkUacsDate:localToday(),bulkUacsReason:'',bulkUacsPreview:null, mooeMonitor:{rows:[],schools:[],mode:''},mooeMonitorLoadedFor:'',mooeMonitorLoading:false,mooeMonitorError:'',mooeMonitorNotice:'',mooeMonitorBusy:false,mooeSchoolId:'',mooeDirectType:'NCA',mooePeriod:localToday().slice(0,7),mooeAmount:'',mooeDate:localToday(),mooeReference:'',mooeFundType:'MOOE',mooeOtherFund:'',mooeConfirmFor:0,mooeConfirmAmount:'',mooeConfirmDate:localToday(),mooeConfirmReference:'',mooeConfirmVerified:false,mooeConfirmRevision:0,mooeConfirmBank:'',mooeConfirmEvidence:'',mooeLinkFor:0,mooeLinkBank:'',mooeLinkEvidence:'',mooeCorrectionFor:0,mooeCorrectionAmount:'',mooeCorrectionReason:'',mooeCorrectionRevision:0,taxHandoffData:null,taxHandoffOrg:'',taxHandoffLoading:false,taxHandoffError:'',taxHandoffBusy:false,divisionTaxData:null,divisionTaxOrg:'',divisionTaxLoading:false,divisionTaxError:'',divisionTaxPage:1,divisionTaxMonth:localToday().slice(0,7),divisionTaxFromDate:'',divisionTaxToDate:'',divisionTaxSchool:'',divisionTaxFund:'',divisionTaxSource:'',divisionTaxAtc:'',divisionTaxDisposition:'ALL',divisionTaxNotice:'ALL',divisionTaxCheck:'ALL',divisionTaxYear:'',taxUtilization:null,taxUtilizationOrg:'',taxUtilizationLoading:false,taxUtilizationError:'',taxUtilizationNotice:'',taxUtilizationBusy:false,taxConfirmFor:0,taxConfirmBudget:false,taxConfirmCash:false,taxUseFor:0,taxUseDv:'',taxUseAmount:'',taxUseEvidence:'',taxUseAuthority:'',taxUseBankVerified:false,taxUseBudgetVerified:false,fundActionOrg:'',fundActionItems:[],fundActionCount:0,fundActionError:'',fund_name: '', fund_source_code: '', fund_allocation_open:false,bank_download_open:false,bank_download_mode:'NEW',bank_download_fund:'',bank_download_bank:'',bank_download_date:localToday(),bank_download_amount:'',bank_download_ref:'',bank_download_advice:'',bank_download_evidence:'',bank_download_particulars:'',bank_download_existing_id:'',bank_download_link_reason:'',fund_allocation_type:'OBLIGATION',fund_allocation_id:'',fund_allocation_amount:'',fund_allocation_reference:'',fund_allocation_reason:'',bank_name:'',bank_label:'',bank_mask:'',checkDv:'',checkBank:'',checkNo:'',checkAmount:'',checkPayeeBasis:'BUSINESS',checkStockPreview:null,checkLeafConfirmed:false,checkStockList:{rows:[],stats:[]},checkStockLoaded:false,checkStockLoading:false,checkStockError:'',cashBankSection:'register',bankRegister:null,bankRegisterLoading:false,bankRegisterError:'',bankRegisterBank:'ALL',bankRegisterFund:'ALL',bankRegisterMonth:localToday().slice(0,7),bankRegisterPage:0,checkProofOpen:false,checkProofIssued:null,actualCheckPrintTarget:null,cashCheckSearch:'',cashCheckStatus:'ALL',checkStatusSelected:'',checkStatusNext:'',checkStatusEvidence:'',checkStatusAttested:false,checkStatusError:'',checkSigningDialogOpen:false,cashLeafSearch:'',cashLeafStatus:'ALL',checkbookReference:'',checkbookFirst:'',checkbookLast:'',checkbookVerified:false,checkbookBank:'',dvCheckBank:'',dvCheckStock:null,dvCheckLoading:false,dvCheckLeafConfirmed:false,dvBankCashVerified:false,dvCheckPayeeBasis:'DV_PAYEE',dvFundAvailable:null,dvFundLoading:false, fund_fiscal_year: String(new Date().getFullYear()), pr_method: 'REVIEW_REQUIRED', setup_code: '', setup_name: '', setup_kind: 'DIVISION', orgHierarchy: [], orgUsers: [], organizationSection: (() => { const q=new URLSearchParams(window.location.search).get('orgtab'); return ['division','schools','users','roles','myfunctions','account','school','employees','officials','travel_signatories','division_mooe','letterhead','reviewers','links','custodians'].includes(q) ? q : 'division'; })(), roleCatalog:null,roleDetail:null,roleBusy:false,roleError:'',roleNotice:'',roleUserId:'',roleSchoolId:'',rolePermission:'',roleReason:'',roleEndsOn:'',roleStartsOn:localToday(),roleAuditOpen:false,roleFunctionSearch:'',roleModule:'ALL',myFunctions:null,myFuncOrg:'',myFuncType:'PR',myFuncMonth:localToday().slice(0,7),myFuncRecords:null,myFuncBusy:false,myFuncError:'', division_code: '', division_name: '', division_address: '', division_email: '', division_phone: '', school_code: '', school_name: '', school_address: '', school_email: '', school_phone: '', selected_division_id: '', legacy_school_id: '', new_division_user_name: '', new_division_user_email: '', new_division_user_password: '', new_school_user_name: '', new_school_user_email: '', new_school_user_password: '', new_user_school_id: '', organizationPendingAction: '', birProfile:null,birProfileTarget:'',birProfileLoading:false,birProfileSaving:false,birProfileError:'',birProfileNotice:'',birProfileDraft:{registered_name:'',tin:'',address:'',zip:''},edit_org_id:'',edit_name:'',edit_code:'',edit_code_reason:'',edit_address:'',edit_email:'',edit_phone:'', own_current_password:'', own_new_password:'', own_confirm_password:'', reset_user_id:'',reset_admin_password:'',reset_new_password:'',reset_confirm_password:'',reset_identity_confirmed:false };
 class App extends React.Component {
     componentDidUpdate(prevProps,prevState) {
+        if(this.state.tab==='Property Accountability'&&this.state.propertySection==='reports'&&this.state.user?.role!=='VIEWER'){
+            this.setState({tab:'Reports',reportSection:'property',propertyReportModal:null});return;
+        }
+        // A context epoch also rejects A -> B -> A and logout/login round trips.
+        if(['organization_id','sessionStatus','superAdminViewOnly','tab','organizationSection'].some(key=>prevState[key]!==this.state[key])||
+            String(prevState.user?.id)!==String(this.state.user?.id)||prevState.user?.role!==this.state.user?.role){
+            this.managementContextEpoch=(this.managementContextEpoch||0)+1;
+            this.managementHierarchyRequest=(this.managementHierarchyRequest||0)+1;
+            this.setState({mooeViewerPassword:'',mooeViewerEmail:'',mooeViewerUsername:'',mooeViewerBusy:false});
+        }
+        const peopleSections=['employees','officials','travel_signatories','division_mooe','letterhead','reviewers','links'];
+        // Preserve old Reference Data links while presenting the canonical workspace.
+        if(this.state.tab==='Reference Data'&&peopleSections.includes(this.state.masterSection)&&this.state.user?.role!=='VIEWER'){
+            this.setState({tab:'Organization',organizationSection:this.state.masterSection});
+            return;
+        }
+        if(this.state.tab==='Organization'&&peopleSections.includes(this.state.organizationSection)&&
+            (prevState.tab!==this.state.tab||prevState.organizationSection!==this.state.organizationSection||
+                prevState.organization_id!==this.state.organization_id||prevState.sessionStatus!==this.state.sessionStatus)){
+            const section=this.state.organizationSection;
+            if(this.state.masterSection!==section)this.setState({masterSection:section});
+            if(['employees','officials','links'].includes(section))this.loadStaffDirectory();
+            if(section==='travel_signatories')this.loadTravelSignatories();
+            if(['division_mooe','reviewers'].includes(section))this.loadDivisionMooe();
+            if(section==='letterhead')this.loadTravelBranding();
+        }
+        const accountDialog=this.state.managementAccountDialog;
+        if(accountDialog&&(this.state.tab!=='Organization'||this.state.organizationSection!=='users'||
+            this.state.sessionStatus!=='ready'||this.state.superAdminViewOnly||
+            !['SUPER_ADMIN','DIVISION'].includes(this.state.user?.role)||
+            accountDialog.org!==String(this.state.organization_id)||
+            accountDialog.actor!==String(this.state.user?.id)||
+            (accountDialog.kind==='reset'&&this.state.user?.role!=='SUPER_ADMIN'))){
+            this.closeManagementAccountDialog(true);
+        }
         if(String(prevState.organization_id||'')!==String(this.state.organization_id||'')||String(prevState.user?.id||'')!==String(this.state.user?.id||'')){
             this.reportSearchToken=(this.reportSearchToken||0)+1;
             if(this.state.reportSearch)this.setState({reportSearch:null});
@@ -860,11 +895,19 @@ class App extends React.Component {
                 sessionError: e.message || 'Unable to verify your session.', error: e.message });
         } };
         this.loadHierarchy = async () => {
-            if(!this.state.user) return;
+            if(!this.state.user||this.state.sessionStatus!=='ready') return;
+            const actor=String(this.state.user.id),org=String(this.state.organization_id||'');
+            const epoch=this.managementContextEpoch||0,role=this.state.user.role;
+            const request=this.managementHierarchyRequest=(this.managementHierarchyRequest||0)+1;
+            const current=()=>request===this.managementHierarchyRequest&&
+                epoch===(this.managementContextEpoch||0)&&this.state.sessionStatus==='ready'&&role===this.state.user?.role&&
+                actor===String(this.state.user?.id)&&org===String(this.state.organization_id||'');
             try {
                 const data=await this.get('organization.hierarchy');
-                this.setState({orgHierarchy:data.organizations||[],orgUsers:data.users||[],error:''});
+                if(!current())return;
+                this.setState({orgHierarchy:data.organizations||[],orgUsers:data.users||[],managementIdentityReady:!!data.identity_ready,error:''});
             } catch(e) {
+                if(!current())return;
                 this.setState({error:'Organization data unavailable. Confirm the v0.2.2 SQL migration is installed. '+e.message});
             }
         };
@@ -1132,18 +1175,29 @@ class App extends React.Component {
         };
         this.submitOrganization = async (e, route, body, action = '') => {
             e.preventDefault(); if(this.state.busy) return null;
+            const accountAction=['organization.user.create','organization.user.reset_password','organization.user.identity'].includes(route);
+            const dialog=this.state.managementAccountDialog,epoch=this.managementContextEpoch||0;
+            const current=()=>!accountAction||(epoch===(this.managementContextEpoch||0)&&
+                dialog===this.state.managementAccountDialog&&this.managementAccountContextValid(dialog));
+            if(accountAction&&(!dialog||!current()||
+                (route==='organization.user.reset_password'&&(dialog.kind!=='reset'||dialog.targetId!==String(body.target_user_id)))||
+                (route==='organization.user.identity'&&(!['edit','link','deactivate'].includes(dialog.kind)||dialog.targetId!==String(body.target_user_id)))||
+                (route==='organization.user.create'&&dialog.kind!=='create')))return null;
             this.setState({busy:true,organizationPendingAction:action,error:'',success:''});
             try {
                 const res=await this.api(route,body);
-                await this.session();
+                if(!current())return null;
+                if(accountAction)await this.loadHierarchy();
+                else await this.session();
+                if(!current())return null;
                 const resultMessage=action==='DIVISION_USER'?'Division Administrator account created successfully.':
                     action==='SCHOOL_USER'?'School Account created successfully.':
                     action==='ADMIN_PASSWORD_RESET'?'Password reset saved. Tell the account owner privately and ask them to change it after login.':
                     'Saved successfully. Organization access has been refreshed.';
                 this.setState({success:resultMessage});
                 return res;
-            } catch(e) {this.setState({error:e.message});return null;}
-            finally {this.setState({busy:false,organizationPendingAction:''});}
+            } catch(e) {if(current())this.setState({error:e.message});return null;}
+            finally {if(current())this.setState({busy:false,organizationPendingAction:''});}
         };
         this.makeDivision = e => this.submitOrganization(e,'organization.division.create',{
             code:this.state.division_code.trim().toUpperCase(),name:this.state.division_name.trim(),
@@ -1288,6 +1342,7 @@ class App extends React.Component {
         };
         this.resetOrganizationUserPassword = async e => {
             e.preventDefault();
+            const dialog=this.state.managementAccountDialog;
             if(!this.state.reset_user_id){this.setState({error:'Select the existing account to recover.'});return;}
             if(this.state.reset_new_password!==this.state.reset_confirm_password){this.setState({error:'New passwords do not match.'});return;}
             if(!this.state.reset_identity_confirmed){this.setState({error:'Confirm you verified the account owner.'});return;}
@@ -1299,14 +1354,17 @@ class App extends React.Component {
                 identity_confirmed:true
             },'ADMIN_PASSWORD_RESET');
             // Clear all sensitive values after submission, including failed attempts.
-            this.setState({reset_admin_password:'',reset_new_password:'',reset_confirm_password:'',reset_identity_confirmed:false,
+            if(dialog===this.state.managementAccountDialog)this.setState({reset_admin_password:'',reset_new_password:'',reset_confirm_password:'',reset_identity_confirmed:false,
                 ...(result?{reset_user_id:''}:{})});
             return result;
         };
         this.makeOrganizationUser = async (e, requestedRole) => {
+            const dialog=this.state.managementAccountDialog;
             const prefix=requestedRole==='DIVISION'?'new_division_user':'new_school_user';
             const result=await this.submitOrganization(e,'organization.user.create',{
                 role:requestedRole,
+                username:this.state.managementUsername||'',employee_id:Number(this.state.managementEmployeeId),
+                active:!this.state.managementSignatoryOnly,
                 target_organization_id:Number(requestedRole==='DIVISION'?this.state.selected_division_id:this.state.new_user_school_id),
                 full_name:this.state[prefix+'_name'].trim(),
                 email:this.state[prefix+'_email'].trim(),
@@ -1314,7 +1372,7 @@ class App extends React.Component {
             }, requestedRole==='DIVISION'?'DIVISION_USER':'SCHOOL_USER');
             // Clear ONLY the submitted form. A failed request preserves both drafts
             // for correction; the unrelated Division/School form is never overwritten.
-            if(result)this.setState({
+            if(result&&dialog===this.state.managementAccountDialog)this.setState({
                 [prefix+'_name']:'',
                 [prefix+'_email']:'',
                 [prefix+'_password']:''
@@ -1322,6 +1380,10 @@ class App extends React.Component {
             return result;
         };
         this.login = async (e) => { e.preventDefault(); this.setState({ busy: true, error: '' }); try {
+            // Other same-origin startup surfaces may establish the browser's first
+            // session cookie. Bind login to the current session before posting.
+            const loginSession=await this.api('auth.session');
+            await new Promise(resolve=>this.setState({csrf:loginSession.csrf},resolve));
             const r = await this.api('auth.login', { email: this.state.loginEmail, password: this.state.loginPassword });
             if(r.password_change_required){
                 window.location.assign('api/password-recovery.php?mode=change');return;
@@ -2749,7 +2811,7 @@ class App extends React.Component {
                 tabs=[['suppliers','Suppliers'],['items','Item Catalog'],['requesting_units','Requesting Units'],['employees','Employees'],['officials','BAC & Heads'],['travel_signatories','Division Travel Signatories'],['letterhead','Document Letterhead'],['classifications','Division Classifications'],['property_registry','Property Registry'],['units','Units of Measure'],['atcs','Withholding Tax / ATC'],['vat_config','VAT Configuration'],['uacs','UACS Accounts']];
             const selector=(label,value,onChange,emptyLabel='Choose employee')=>h('label',{className:'field'},
                 h('span',null,label),h('select',{value,onChange,required:false},h('option',{value:''},emptyLabel),
-                    ...active.map(person=>h('option',{key:person.employee_id,value:String(person.employee_id)},person.full_name+' · '+(person.position_title||person.designation||'')))));
+                    ...active.filter(person=>person.account_user_id||String(person.employee_id)===String(value)).map(person=>h('option',{key:person.employee_id,value:String(person.employee_id)},person.full_name+' · '+(person.position_title||person.designation||'')+(person.account_user_id?'':' · Link Required')))));
             const field=(label,key,placeholder,required=true)=>h('label',{className:'field'},h('span',null,label),
                 h('input',{value:s[key]||'',required,maxLength:(key.includes('TIN')?40:key.includes('EmployeeNo')?50:160),placeholder,onChange:this.set(key)}));
             const tabsNode=h('div',{className:'master-tabs',role:'tablist','aria-label':'Reference data'},...tabs.map(([value,label])=>h('button',{key:value,type:'button',role:'tab','aria-selected':s.masterSection===value,className:'master-tab '+(s.masterSection===value?'selected':''),onClick:()=>{this.staffIdentityRequest=(this.staffIdentityRequest||0)+1;this.setState({masterSection:value,staffAddOpen:false,staffAddOrg:'',staffError:'',staffSavedMessage:'',staffRenameId:'',staffProfileId:'',staffProfileBusy:false});}},label)));
@@ -2766,7 +2828,7 @@ class App extends React.Component {
                         h('p',{className:'hint'},'One person per entry. Inactive employees are preserved, not deleted. Switching schools changes the directory.'),
                         h('label',{style:{display:'inline-flex',gap:'8px',alignItems:'center'}},h('input',{type:'checkbox',style:{width:'16px',height:'16px',margin:0},checked:!!s.staffShowInactive,onChange:e=>this.setState({staffShowInactive:e.target.checked})}),'Show inactive employees'),
                         h('div',{className:'table-scroll'},h('table',{className:'master-table'},h('thead',null,h('tr',null,...['Name','Position','Designation','Status','Actions'].map(x=>h('th',{key:x},x)))),h('tbody',null,...rows.map(person=>h('tr',{key:person.employee_id},
-                            h('td',null,person.full_name),h('td',null,person.position_title||'—'),h('td',null,person.designation||'—'),h('td',null,person.active?'Active':'Inactive'),
+                            h('td',null,person.full_name),h('td',null,person.position_title||'—'),h('td',null,person.designation||'—'),h('td',null,(person.active?'Active':'Inactive')+' · '+(person.account_user_id?'Linked account':'Link Required')),
                             h('td',null,canEdit?h('div',{className:'inline-actions'},
                                 person.active?h('button',{type:'button',className:'outline',disabled:s.busy,
                                     onClick:()=>this.loadStaffPaymentIdentity(person)},'Edit'):null,
@@ -4918,7 +4980,7 @@ h('div',{className:'employee-claim-actions'},
             const sources={monthly:[url('monthly_issuances.php'),'Allocated control numbers including cancelled numbers: procurement, DV, supplies, property, travel and authorized textbook journals.'],
                 actualapp:[url('actual-procurement.php'),'Actual itemized procurement and consolidated UACS expenses from paid finalized DVs with released or cleared checks. Select a fund source and DV date range.'],
                 archive:[archive('pr'),'Filter procurement, disbursements, checks and authorized inventory/property records by year and month. Abstract and BAC Resolution are available from Award records.'],
-                property:[url('semi_expendable_reports.php',{annex:'A7'}),'COA Annex A.1, A.4–A.10: cards, registry, transfer, return, issuance, physical count, incidents and inspection. Preliminary review copies only.'],
+                property:[url('semi_expendable_reports.php',{annex:'A7',from:s.propertyReportFrom,through:s.propertyReportThrough}),'COA Annex A.1, A.4–A.10: cards, registry, transfer, return, issuance, physical count, incidents and inspection. Preliminary review copies only.'],
                 assets:[archive('assets'),'Registered property evidence; use Property & Accountability for full custody and movement history.'],
                 stocks:[archive('stocks'),'Current supply stock by item and batch. Date filters are not applied to current stock; this is not a historical balance.'],
                 accountability:[archive('accountability'),'View issued ICS and PAR records and their existing printable documents.'],
@@ -5710,43 +5772,58 @@ h('div',{className:'employee-claim-actions'},
             catch(e){this.setState({roleError:e.message});}
             finally{this.setState({roleBusy:false});}
         };
+        this.managementRoleContextValid = (snapshot,epoch) => {
+            const s=this.state,d=s.managementAccountDialog;
+            return epoch===(this.managementContextEpoch||0)&&s.sessionStatus==='ready'&&s.user?.role==='SUPER_ADMIN'&&!s.superAdminViewOnly&&s.tab==='Organization'&&
+                String(snapshot.user?.id)===String(s.user?.id)&&snapshot.managementAccountDialog===d&&
+                String(snapshot.roleUserId)===String(s.roleUserId)&&String(snapshot.roleSchoolId)===String(s.roleSchoolId)&&
+                (s.organizationSection==='roles'||s.organizationSection==='users'&&d?.kind==='access'&&d.targetId===String(s.roleUserId)&&this.managementAccountContextValid(d));
+        };
         this.loadRoleUser = async () => {
-            const {roleUserId,roleSchoolId}=this.state;
+            const snapshot=this.state,epoch=this.managementContextEpoch||0;
+            const valid=()=>this.managementRoleContextValid(snapshot,epoch);
+            const {roleUserId,roleSchoolId}=snapshot;
             if(!roleUserId||!roleSchoolId){this.setState({roleDetail:null});return;}
             this.setState({roleBusy:true,roleError:''});
             try{const data=await this.get('role.functions.user',{user_id:roleUserId,school_id:roleSchoolId});
-                if(String(this.state.roleUserId)===String(roleUserId)&&String(this.state.roleSchoolId)===String(roleSchoolId))this.setState({roleDetail:data,rolePermission:''});
-            }catch(e){this.setState({roleDetail:null,roleError:e.message});}
-            finally{this.setState({roleBusy:false});}
+                if(valid())this.setState({roleDetail:data,rolePermission:''});
+            }catch(e){if(valid())this.setState({roleDetail:null,roleError:e.message});}
+            finally{if(valid())this.setState({roleBusy:false,roleWriting:false});}
         };
         this.addRoleFunction = async event => {
             event.preventDefault();
-            const s=this.state;
+            const s=this.state,epoch=this.managementContextEpoch||0;
+            const valid=()=>this.managementRoleContextValid(s,epoch);
+            if(!valid())return;
             if(s.roleBusy||!s.roleDetail||!s.rolePermission)return;
             if(!(s.roleDetail.available_functions||[]).includes(s.rolePermission)){
                 this.setState({rolePermission:'',roleError:'This function has already been assigned. Refresh and review current access.'});
                 return;
             }
-            this.setState({roleBusy:true,roleError:'',roleNotice:''});
+            this.setState({roleBusy:true,roleWriting:true,roleError:'',roleNotice:''});
             try{await this.api('role.functions.grant',{user_id:Number(s.roleUserId),school_id:Number(s.roleSchoolId),
                 permission:s.rolePermission,starts_on:s.roleStartsOn,ends_on:s.roleEndsOn,reason:s.roleReason,expected_version:Number(s.roleDetail.version_id)});
+                if(!valid())return;
                 this.setState({rolePermission:'',roleReason:'',roleEndsOn:'',roleNotice:'Special Function saved. The school-scoped read-only registers and finalized PR reprint take effect immediately; manage functions remain configured-only.'});
                 await this.loadRoleUser();
-            }catch(e){this.setState({roleError:e.message});}
-            finally{this.setState({roleBusy:false});}
+            }catch(e){if(valid())this.setState({roleError:e.message});}
+            finally{if(valid())this.setState({roleBusy:false,roleWriting:false});}
         };
         this.removeRoleFunction = async grant => {
-            const s=this.state;
+            const s=this.state,epoch=this.managementContextEpoch||0;
+            const valid=()=>this.managementRoleContextValid(s,epoch);
+            if(!valid())return;
             const reason=window.prompt('Enter a reason for revoking this configured Special Function (at least 10 characters):');
             if(reason===null)return;
             if(reason.trim().length<10){this.setState({roleError:'Enter a clear revocation reason of at least 10 characters.'});return;}
-            this.setState({roleBusy:true,roleError:'',roleNotice:''});
+            this.setState({roleBusy:true,roleWriting:true,roleError:'',roleNotice:''});
             try{await this.api('role.functions.revoke',{user_id:Number(s.roleUserId),school_id:Number(s.roleSchoolId),
                 grant_id:grant.grant_id,reason:reason.trim(),expected_version:Number(s.roleDetail.version_id)});
+                if(!valid())return;
                 this.setState({roleNotice:'Special Function revoked immediately. Audit history remains available.'});
                 await this.loadRoleUser();
-            }catch(e){this.setState({roleError:e.message});}
-            finally{this.setState({roleBusy:false});}
+            }catch(e){if(valid())this.setState({roleError:e.message});}
+            finally{if(valid())this.setState({roleBusy:false,roleWriting:false});}
         };
         // v0.2.210: surface LIVE school-scoped read-only grants in their natural
         // modules. A new login/workspace/module entry fetches active grants again.
@@ -5833,22 +5910,155 @@ h('div',{className:'employee-claim-actions'},
             finally{this.setState({myFuncBusy:false});}
         };
         // v0.2.469: one compact account register, with native floating dialogs.
+        this.loadManagementEmployees = async organizationId => {
+            const token=this.managementEmployeeRequest=(this.managementEmployeeRequest||0)+1;
+            const dialog=this.state.managementAccountDialog;
+            this.setState({managementEmployees:[],managementEmployeeId:'',managementEmployeeLoading:true});
+            try{
+                const data=await this.get('staff.directory',{organization_id:Number(organizationId)});
+                if(token!==this.managementEmployeeRequest||dialog!==this.state.managementAccountDialog)return;
+                this.setState({managementEmployees:(data.employees||[]).filter(e=>e.active),managementEmployeeLoading:false});
+            }catch(e){if(token===this.managementEmployeeRequest&&dialog===this.state.managementAccountDialog)this.setState({error:e.message,managementEmployeeLoading:false});}
+        };
+        this.managementAccountContextValid = dialog => Boolean(dialog&&this.state.sessionStatus==='ready'&&
+            this.state.tab==='Organization'&&this.state.organizationSection==='users'&&!this.state.superAdminViewOnly&&
+            ['SUPER_ADMIN','DIVISION'].includes(this.state.user?.role)&&
+            dialog.actor===String(this.state.user?.id)&&dialog.org===String(this.state.organization_id)&&
+            (['create','edit','link','deactivate'].includes(dialog.kind)||dialog.kind==='access'&&this.state.user?.role==='SUPER_ADMIN'||dialog.kind==='reset'&&this.state.user?.role==='SUPER_ADMIN'));
         this.closeManagementAccountDialog = (force=false) => {
-            if(!force&&this.state.busy)return;
-            this.setState({managementAccountDialog:null,new_division_user_password:'',new_school_user_password:'',
+            if(!force&&(this.state.busy||this.state.roleWriting))return;
+            this.managementEmployeeRequest=(this.managementEmployeeRequest||0)+1;
+            this.setState({managementAccountDialog:null,managementAccountType:'SCHOOL',new_user_school_id:'',managementUsername:'',managementEmployeeId:'',managementEmployees:[],managementEmployeeLoading:false,
+                new_division_user_name:'',new_division_user_email:'',new_division_user_password:'',
+                new_school_user_name:'',new_school_user_email:'',new_school_user_password:'',
                 reset_user_id:'',reset_admin_password:'',reset_new_password:'',reset_confirm_password:'',
-                reset_identity_confirmed:false});
+                managementIdentityDraft:null,roleDetail:null,roleBusy:false,roleWriting:false,rolePermission:'',roleReason:'',reset_identity_confirmed:false,...(force&&this.state.organizationPendingAction?{busy:false,organizationPendingAction:''}:{})},()=>{
+                    const target=this.managementDialogReturnFocus;this.managementDialogReturnFocus=null;
+                    if(target&&document.contains(target))target.focus();
+                });
         };
         this.openManagementAccountDialog = (kind,target=null) => {
             const s=this.state,role=s.user?.role;
-            if(s.busy||s.workspaceLoading||s.superAdminViewOnly||!['SUPER_ADMIN','DIVISION'].includes(role))return;
+            if(!['create','reset','edit','link','deactivate','access'].includes(kind)||s.sessionStatus!=='ready'||s.tab!=='Organization'||
+                s.organizationSection!=='users'||s.busy||s.workspaceLoading||s.superAdminViewOnly||
+                !['SUPER_ADMIN','DIVISION'].includes(role))return;
+            if(kind==='access'&&(role!=='SUPER_ADMIN'||!target||Number(target.active)!==1))return;
             if(kind==='reset'&&(role!=='SUPER_ADMIN'||!target||Number(target.active)!==1||
                 !['DIVISION','SCHOOL'].includes(target.role)||String(target.id)===String(s.user.id)))return;
+            if(['edit','link','deactivate'].includes(kind)&&(!s.managementIdentityReady||!target||
+                !['DIVISION','SCHOOL','VIEWER'].includes(target.role)||(role==='DIVISION'&&target.role!=='SCHOOL')||String(target.id)===String(s.user.id)))return;
+            this.managementDialogReturnFocus=document.activeElement;
             this.setState({managementAccountDialog:{kind,targetId:target?String(target.id):'',org:String(s.organization_id),actor:String(s.user.id)},
-                managementAccountType:'SCHOOL',reset_user_id:target?String(target.id):'',
+                managementAccountType:'SCHOOL',new_user_school_id:'',managementUsername:'',managementEmployeeId:'',managementEmployees:[],managementSignatoryOnly:false,
+                managementIdentityDraft:{username:target?.username||'',email:target?.email||'',organization_id:'',reason:'',expected_version:Number(target?.identity_version||0)},reset_user_id:target?String(target.id):'',
                 new_division_user_name:'',new_division_user_email:'',new_division_user_password:'',
                 new_school_user_name:'',new_school_user_email:'',new_school_user_password:'',
                 reset_admin_password:'',reset_new_password:'',reset_confirm_password:'',reset_identity_confirmed:false,error:'',success:''});
+        };
+        this.managementIdentityDialogView = () => {
+            const h=React.createElement,s=this.state,d=s.managementAccountDialog,v=s.managementIdentityDraft;
+            if(!d||!['edit','link','deactivate'].includes(d.kind)||!this.managementAccountContextValid(d)||!v)return null;
+            const target=(s.orgUsers||[]).find(u=>String(u.id)===d.targetId);if(!target)return null;
+            const set=(key,value)=>this.setState({managementIdentityDraft:{...this.state.managementIdentityDraft,[key]:value}});
+            const field=(key,label,type='text')=>h('label',{className:'field'},h('span',null,label),h('input',{type,required:true,value:v[key],maxLength:key==='reason'?500:190,onChange:e=>set(key,e.target.value)}));
+            return h('dialog',{className:'ipdams-management-account-dialog',ref:n=>{if(n&&!n.open)n.showModal();},
+                'aria-labelledby':'identity-dialog-title',onCancel:e=>{e.preventDefault();this.closeManagementAccountDialog();}},
+                h('h3',{id:'identity-dialog-title'},({edit:'Edit account',link:'Link employee',deactivate:'Deactivate account'})[d.kind]+' · '+target.full_name),
+                h('p',null,target.email+' · '+target.role),s.error?h('p',{className:'error',role:'alert'},s.error):null,
+                h('form',{onSubmit:async e=>{
+                    const result=await this.submitOrganization(e,'organization.user.identity',{
+                        ...v,organization_id:Number(v.organization_id),target_user_id:Number(d.targetId),action:d.kind.toUpperCase(),
+                        employee_id:Number(s.managementEmployeeId)},'IDENTITY');
+                    if(result&&d===this.state.managementAccountDialog)this.closeManagementAccountDialog(true);
+                }},h('fieldset',{disabled:s.busy},
+                    h('label',{className:'field'},h('span',null,'Authorized office / school'),h('select',{'aria-label':'Authorized office / school',required:true,value:v.organization_id,onChange:e=>{
+                        set('organization_id',e.target.value);if(d.kind==='link'&&e.target.value)this.loadManagementEmployees(e.target.value);
+                    }},h('option',{value:''},'Choose organization'),...(target.organizations||[]).map(o=>h('option',{key:o.id,value:String(o.id)},o.name)))),
+                    d.kind==='edit'?h('div',null,field('username','Username'),field('email','Email','email')):null,
+                    d.kind==='link'?h('label',{className:'field'},h('span',null,'Verified employee'),h('select',{required:true,value:s.managementEmployeeId||'',onChange:this.set('managementEmployeeId')},
+                        h('option',{value:''},s.managementEmployeeLoading?'Loading…':'Choose employee'),...(s.managementEmployees||[]).map(p=>h('option',{key:p.employee_id,value:String(p.employee_id)},p.full_name)))):null,
+                    d.kind==='deactivate'?h('p',null,'This revokes account access. Existing records and official designations are retained.'):null,
+                    field('reason','Authorization reference / reason'),h('button',{type:'submit',className:'primary'},'Confirm '+d.kind)),
+                    h('button',{type:'button',className:'outline',disabled:s.busy,onClick:()=>this.closeManagementAccountDialog()},'Cancel')));
+        };
+        this.managementAccessView = (lockedTarget=null) => {
+            const h=React.createElement;
+                const c=this.state.roleCatalog;
+                const d=this.state.roleDetail;
+                const users=(this.state.orgUsers||[]).filter(u=>Number(u.active)===1&&['DIVISION','SCHOOL'].includes(u.role));
+                const approvedSchools=(this.state.orgHierarchy||[]).filter(o=>o.kind==='SCHOOL').filter(o=>Number(o.active)===1);
+                const chosenUser=users.find(u=>String(u.id)===String(this.state.roleUserId));
+                const templates=c?.role_templates||{};
+                const modules=['ALL',...new Set((c?.functions||[]).map(f=>f.module))];
+                // Only show functions the selected user has NOT been assigned in this school.
+                // The server returns this school-specific, effective/scheduled grant-filtered list.
+                // Role template text is explanatory, not an authoritative code-based permission map.
+                const availableCodes=new Set(d?.available_functions||[]);
+                const availableFunctions=(c?.functions||[]).filter(f=>availableCodes.has(f.code));
+                const visibleFunctions=availableFunctions.filter(f=>(this.state.roleModule==='ALL'||f.module===this.state.roleModule)&&
+                    (f.label+' '+f.module).toLowerCase().includes(this.state.roleFunctionSearch.toLowerCase()));
+                const selectedAvailable=visibleFunctions.some(f=>f.code===this.state.rolePermission);
+                return h('div',{className:'roles-workspace'},
+                    h('p',{className:'roles-warning',role:'status'},'Read-only Special Function registers are active for individually granted PR/RFQ/PO/IAR, Stock on Hand, Asset Register and Textbook VIEW. PR reprint requires another grant. All register and textbook management actions remain configured-only and legacy module write permissions do not change.'),
+                    h('div',{className:'roles-toolbar'},
+                        h('label',null,'Selected user',h('select',{'aria-label':'Selected user',disabled:!!lockedTarget,value:this.state.roleUserId,onChange:e=>this.setState({roleUserId:e.target.value,roleDetail:null,rolePermission:'',roleError:'',roleNotice:''})},
+                            h('option',{value:''},'Choose an existing user'),users.map(u=>h('option',{key:u.id,value:String(u.id)},u.full_name+' · '+u.role)))),
+                        h('label',null,'Assigned school',h('select',{value:this.state.roleSchoolId,onChange:e=>this.setState({roleSchoolId:e.target.value,roleDetail:null,rolePermission:'',roleError:'',roleNotice:''})},
+                            h('option',{value:''},'Select school scope'),approvedSchools.map(o=>h('option',{key:o.id,value:String(o.id)},o.name)))),
+                        h('button',{type:'button',className:'outline',disabled:this.state.roleBusy||!this.state.roleUserId||!this.state.roleSchoolId,
+                            onClick:this.loadRoleUser},'Review Access'),
+                        h('button',{type:'button',className:'outline',disabled:this.state.roleBusy,onClick:this.loadRoleCatalog},'Refresh Functions')),
+                    this.state.roleError?h('p',{role:'alert',className:'error'},this.state.roleError):null,
+                    this.state.roleNotice?h('p',{role:'status',className:'success'},this.state.roleNotice):null,
+                    h('div',{className:'roles-two-column'},
+                        h('section',{className:'surface'},h('h3',null,'Default Functions'),
+                            h('p',{className:'body-muted'},'Role defaults are shown for explanation. Existing authorization and tenant rules remain authoritative.'),
+                            !chosenUser?h('p',{className:'hint'},'Select an individual user to review the role template.'):
+                            h('div',null,h('strong',null,(templates[chosenUser.role]?.title)||chosenUser.role),
+                                h('p',null,(templates[chosenUser.role]?.summary)||'Legacy role rules remain active.'),
+                                ...((templates[chosenUser.role]?.functions)||[]).map((label,i)=>h('p',{key:i,className:'roles-default-row'},'Default · '+label)),
+                                h('p',{className:'hint'},'Source: Default · server-side hard restrictions still apply.'))),
+                        h('section',{className:'surface'},h('h3',null,'Special Functions'),
+                            h('p',{className:'body-muted'},'Choose additional school-specific read-only registers for Stock on Hand, Asset Register and Textbooks, or authorized procurement documents. Manage/edit privileges are displayed as future configuration only and do not activate legacy routes.'),
+                            d?h('div',null,
+                                h('h4',null,d.user.full_name+' · selected school'),
+                                ...(d.grants||[]).filter(g=>g.status==='ACTIVE').map(g=>h('div',{key:g.grant_id,className:'roles-grant'},
+                                    h('div',null,h('strong',null,g.label),h('span',{className:'roles-grant-state'},g.effectiveness),
+                                        h('small',null,g.starts_on+' to '+(g.ends_on||'No expiry')+' · school-scoped')),
+                                    h('button',{type:'button',disabled:this.state.roleBusy,onClick:()=>this.removeRoleFunction(g)},'Revoke'))),
+                                !(d.grants||[]).some(g=>g.status==='ACTIVE')?h('p',{className:'hint'},'No configured Special Functions for this user and school.'):null,
+                                h('form',{onSubmit:this.addRoleFunction},
+                                    h('div',{className:'roles-function-filter'},
+                                        h('label',null,'Search functions',h('input',{type:'search',value:this.state.roleFunctionSearch,
+                                            onChange:e=>this.setState({roleFunctionSearch:e.target.value,rolePermission:''}),placeholder:'Search by module or action'})),
+                                        h('label',null,'Module',h('select',{value:this.state.roleModule,onChange:e=>this.setState({roleModule:e.target.value,rolePermission:''})},
+                                            ...modules.map(m=>h('option',{key:m,value:m},m==='ALL'?'All modules':m))))),
+                                    h('label',null,'Add Special Function',h('select',{required:true,disabled:this.state.roleBusy||!visibleFunctions.length,
+                                        value:selectedAvailable?this.state.rolePermission:'',
+                                        onChange:e=>this.setState({rolePermission:e.target.value})},
+                                        h('option',{value:''},visibleFunctions.length?'Choose an unassigned function':'No unassigned functions available'),
+                                        ...visibleFunctions.map(f=>h('option',{key:f.code,value:f.code},f.module+' · '+f.label)))),
+                                    !availableFunctions.length?h('p',{className:'hint'},'All available Special Functions have already been assigned to this user for this school. Revoke a function to make it selectable again.'):null,
+                                    availableFunctions.length&&!visibleFunctions.length?h('p',{className:'hint'},'No unassigned functions match the selected search or module.'):null,
+                                    h('div',{className:'roles-date-row'},
+                                        h('label',null,'Effective from',h('input',{type:'date',required:true,value:this.state.roleStartsOn,min:localToday(),onChange:e=>this.setState({roleStartsOn:e.target.value})})),
+                                        h('label',null,'Ends (optional)',h('input',{type:'date',value:this.state.roleEndsOn,min:this.state.roleStartsOn,onChange:e=>this.setState({roleEndsOn:e.target.value})}))),
+                                    h('label',null,'Authority and justification',h('textarea',{required:true,minLength:15,maxLength:500,rows:2,value:this.state.roleReason,onChange:e=>this.setState({roleReason:e.target.value}),placeholder:'Reference the approved scope and reason'})),
+                                    h('button',{type:'submit',className:'primary',disabled:this.state.roleBusy||!selectedAvailable},'Record Special Function')),
+                                h('button',{type:'button',className:'outline',onClick:()=>this.setState({roleAuditOpen:!this.state.roleAuditOpen})},this.state.roleAuditOpen?'Hide Audit History':'View Audit History'),
+                                this.state.roleAuditOpen?h('div',{className:'roles-history'},
+                                    ...(d.history||[]).map(event=>h('p',{key:event.id},event.event_type+' · '+event.permission+' · '+event.created_at+' · '+(event.actor_name||'Authorized administrator')+' · '+event.reason)),
+                                    !(d.history||[]).length?h('p',{className:'hint'},'No recorded grant or revoke events.'):null):null
+                            ):h('p',{className:'hint'},'Select a user and currently authorized school, then choose Review Access.'))));
+        };
+        this.managementReconciliationView = () => {
+            const h=React.createElement,s=this.state,rows=(s.staffData?.employees||[]).filter(e=>!e.account_user_id);
+            return h('section',{className:'surface'},h('h3',null,'Link Required'),
+                h('p',null,'Review employees in the selected workspace. Verify the person before linking an existing account or creating an account. Historical documents are retained; names are never matched automatically.'),
+                this.table('Employees without a linked account',['employee_id','full_name','designation'],rows),
+                this.table('Configured officials requiring review',['source','version_id','employee_id','issue'],s.staffData?.identity_review||[]),
+                ['SUPER_ADMIN','DIVISION'].includes(s.user?.role)?h('button',{type:'button',className:'outline',onClick:()=>this.setState({organizationSection:'users',managementLinkRequired:true})},'Review unlinked accounts'):h('p',null,'Request account reconciliation from your Division administrator.'),
+                h('button',{type:'button',className:'outline',onClick:()=>this.setState({organizationSection:'officials'})},'Review current official designations'));
         };
         this.organizationView = () => {
             const h = React.createElement;
@@ -5868,9 +6078,18 @@ h('div',{className:'employee-claim-actions'},
                     processing?'Processing…':label);
             };
             const surface = (...children) => h('section',{className:'surface'},...children);
-            const tabs = (role === 'SCHOOL' || role === 'VIEWER')
+            const legacyTabs = (role === 'SCHOOL' || role === 'VIEWER')
                 ? [['school','School Profile'],...(role==='SCHOOL'?[['myfunctions','My Special Functions']]:[]),['account','My Account']]
                 : [['division','Division Profile'],['schools','Schools'],['users','User Accounts'],...(role==='SUPER_ADMIN'?[['roles','Role Functions']]:[]),...(role==='DIVISION'?[['myfunctions','My Special Functions']]:[]),['account','My Account']];
+            const groups=[
+                {id:'directory',label:'Organization Directory',description:'Office profiles and schools',tabs:legacyTabs.filter(t=>['school','division','schools'].includes(t[0]))},
+                ...(role!=='VIEWER'?[
+                    {id:'personnel',label:'Personnel & Access',description:'Employees, accounts and permissions',tabs:[['employees','Employees'],['links','Link Required'],...(['SUPER_ADMIN','DIVISION'].includes(role)?[['reviewers','Reviewer Accounts'],...(role==='SUPER_ADMIN'?[['custodians','Custodian Access']]:[])]:[]),...legacyTabs.filter(t=>['users','roles'].includes(t[0]))]},
+                    {id:'officials',label:'Official Designations',description:'Appointments and signatories',tabs:[['officials','BAC, Heads & Custodians'],['travel_signatories','Division Signatories'],['division_mooe','MOOE Assignments']]},
+                    {id:'documents',label:'Document Configuration',description:'Letterhead and templates',tabs:[['letterhead','Document Letterhead']]}]:[]),
+                {id:'account',label:'My Account',description:'Password and assigned functions',tabs:legacyTabs.filter(t=>['myfunctions','account'].includes(t[0]))}
+            ];
+            const tabs=groups.flatMap(g=>g.tabs);
             const section = tabs.some(([id]) => id === this.state.organizationSection) ? this.state.organizationSection : tabs[0][0];
             const editor = (choices,label) => {
                 if (!choices.length) return null;
@@ -6027,15 +6246,15 @@ h('div',{className:'employee-claim-actions'},
                 const s=this.state,all=s.orgUsers||[];
                 const writable=!s.superAdminViewOnly&&!s.workspaceLoading&&['SUPER_ADMIN','DIVISION'].includes(role);
                 const query=String(s.managementUserSearch||'').trim().toLowerCase(),filter=s.managementRoleFilter||'ALL';
-                const visible=all.filter(u=>(filter==='ALL'||u.role===filter)&&
-                    (!query||[u.full_name,u.email,u.role].join(' ').toLowerCase().includes(query)));
+                const visible=all.filter(u=>(filter==='ALL'||u.role===filter)&&(!s.managementLinkRequired||!u.employee_id)&&
+                    (!query||[u.full_name,u.email,u.username,u.role,...(u.organizations||[]).map(o=>o.name)].join(' ').toLowerCase().includes(query)));
                 const dialog=s.managementAccountDialog;
                 const target=dialog?.kind==='reset'?all.find(u=>String(u.id)===dialog.targetId):null;
                 const canReset=u=>writable&&role==='SUPER_ADMIN'&&Number(u.active)===1&&
                     ['DIVISION','SCHOOL'].includes(u.role)&&String(u.id)!==String(s.user.id);
                 const canGrant=u=>writable&&role==='SUPER_ADMIN'&&Number(u.active)===1&&['DIVISION','SCHOOL'].includes(u.role);
-                const openRoles=u=>this.setState({organizationSection:'roles',roleUserId:String(u.id),roleSchoolId:'',
-                    roleDetail:null,rolePermission:'',roleError:'',roleNotice:''},()=>{if(!this.state.roleCatalog)this.loadRoleCatalog();});
+                const openRoles=u=>{this.openManagementAccountDialog('access',u);this.setState({roleUserId:String(u.id),roleSchoolId:'',
+                    roleDetail:null,rolePermission:'',roleError:'',roleNotice:''},()=>{if(!this.state.roleCatalog)this.loadRoleCatalog();});};
                 panel.push(surface(
                     h('div',{className:'section-head'},h('div',null,h('h3',null,'User Accounts & Access'),
                         h('p',{className:'body-muted'},'Manage existing scoped Division and School accounts.')),
@@ -6046,18 +6265,22 @@ h('div',{className:'employee-claim-actions'},
                     h('div',{className:'form-grid'},
                         h('label',{className:'field'},h('span',null,'Search name or login email'),h('input',{type:'search',value:s.managementUserSearch||'',onChange:this.set('managementUserSearch')})),
                         h('label',{className:'field'},h('span',null,'Account type'),h('select',{value:filter,onChange:this.set('managementRoleFilter')},
-                            ...[['ALL','All accounts'],['DIVISION','Division Administrator'],['SCHOOL','School']].map(([value,label])=>h('option',{key:value,value},label))))),
-                    h('div',{className:'table-scroll'},h('table',{className:'master-table'},
-                        h('thead',null,h('tr',null,...['Name','Login email','Account type','Status','Actions'].map(label=>h('th',{key:label,scope:'col'},label)))),
-                        h('tbody',null,...visible.map(u=>h('tr',{key:u.id},h('td',null,u.full_name),h('td',null,u.email),
-                            h('td',null,u.role),h('td',null,Number(u.active)===1?'Active':'Disabled'),
+                            ...[['ALL','All accounts'],['DIVISION','Division Administrator'],['SCHOOL','School'],['VIEWER','Restricted reviewer']].map(([value,label])=>h('option',{key:value,value},label))))),
+                    h('div',{className:'table-scroll'},h('table',{className:'master-table management-account-register','aria-label':'User account register'},
+                        h('thead',null,h('tr',null,...['Name','Username / email / organization','Account type','Status / linkage','Actions'].map(label=>h('th',{key:label,scope:'col'},label)))),
+                        h('tbody',null,...visible.map(u=>h('tr',{key:u.id},h('td',null,u.full_name),h('td',null,u.username||'No username',h('br'),u.email,h('br'),(u.organizations||[]).map(o=>o.name).join(' · ')),
+                            h('td',null,u.role),h('td',null,(Number(u.active)===1?'Active':'Disabled')+' · '+(u.employee_id?'Linked employee #'+u.employee_id:'Link Required')),
                             h('td',null,h('div',{className:'inline-actions'},
+                                writable&&s.managementIdentityReady&&String(u.id)!==String(s.user.id)&&(role==='SUPER_ADMIN'||u.role==='SCHOOL')?
+                                    ['edit',...(!u.employee_id?['link']:[]),...(Number(u.active)===1?['deactivate']:[])].map(kind=>h('button',{key:kind,type:'button',className:'outline',disabled:s.busy,onClick:()=>this.openManagementAccountDialog(kind,u)},kind==='link'?'Link Employee':kind==='edit'?'Edit':'Deactivate')):null,
                                 canReset(u)?h('button',{type:'button',className:'outline',disabled:s.busy,
                                     'aria-label':'Reset password for '+u.full_name,onClick:()=>this.openManagementAccountDialog('reset',u)},'Reset Password'):null,
                                 canGrant(u)?h('button',{type:'button',className:'outline',disabled:s.busy,
-                                    'aria-label':'Review role functions for '+u.full_name,onClick:()=>openRoles(u)},'Role Functions'):null,
+                                    'aria-label':'Manage Access for '+u.full_name,onClick:()=>openRoles(u)},'Manage Access'):null,
                                 !canReset(u)&&!canGrant(u)?h('span',{className:'muted'},'—'):null)))),
                             !visible.length?h('tr',null,h('td',{colSpan:5},'No matching accounts.')):null)))));
+                if(dialog?.kind==='access'&&this.managementAccountContextValid(dialog))panel.push(h('dialog',{className:'ipdams-management-account-dialog',ref:n=>{if(n&&!n.open)n.showModal();},'aria-label':'Manage Access',onCancel:e=>{e.preventDefault();if(!s.roleWriting)this.closeManagementAccountDialog();}},h('h3',null,'Manage Access'),this.managementAccessView(dialog.targetId),h('button',{type:'button',disabled:s.roleWriting,onClick:()=>this.closeManagementAccountDialog()},'Close')));
+                panel.push(h('label',{style:{display:'inline-flex',alignItems:'center',gap:'8px'}},h('input',{type:'checkbox',style:{width:'16px',height:'16px',margin:0},checked:!!s.managementLinkRequired,onChange:e=>this.setState({managementLinkRequired:e.target.checked})}),'Link Required only'),this.managementIdentityDialogView());
                 if(dialog&&dialog.org===String(s.organization_id)&&dialog.actor===String(s.user.id)&&
                     !s.superAdminViewOnly&&(dialog.kind==='create'||(target&&canReset(target)))){
                     const accountType=role==='SUPER_ADMIN'&&s.managementAccountType==='DIVISION'?'DIVISION':'SCHOOL';
@@ -6066,7 +6289,9 @@ h('div',{className:'employee-claim-actions'},
                     const input=(key,label,type='text',extra={})=>h('label',{className:'field'},h('span',null,label),
                         h('input',{type,required:true,value:s[key]||'',onChange:this.set(key),...extra}));
                     const selection=(key,label,choices)=>h('label',{className:'field'},h('span',null,label),
-                        h('select',{required:true,value:s[key]||'',onChange:e=>this.setState({[key]:e.target.value,...(key==='selected_division_id'?{new_user_school_id:''}:{})})},
+                        h('select',{'aria-label':label,required:true,value:s[key]||'',onChange:e=>{const value=e.target.value;this.setState({[key]:value,managementEmployeeId:'',managementEmployees:[],...(key==='selected_division_id'?{new_user_school_id:''}:{})},()=>{
+                            if(value&&(key==='new_user_school_id'||accountType==='DIVISION'))this.loadManagementEmployees(value);
+                        });}},
                             h('option',{value:''},'Choose'),...choices.map(x=>h('option',{key:x.id,value:String(x.id)},x.name))));
                     panel.push(h('dialog',{key:dialog.kind,className:'ipdams-management-account-dialog',
                         'aria-labelledby':'management-account-dialog-title',
@@ -6079,14 +6304,21 @@ h('div',{className:'employee-claim-actions'},
                         dialog.kind==='create'?h('form',{autoComplete:'off',onSubmit:async e=>{if(await this.makeOrganizationUser(e,accountType))this.closeManagementAccountDialog(true);}},
                             h('fieldset',{disabled:s.busy,style:{border:0,padding:0,minWidth:0}},
                                 h('label',{className:'field'},h('span',null,'Account type *'),
-                                    h('select',{value:accountType,onChange:e=>this.setState({managementAccountType:e.target.value,new_division_user_password:'',new_school_user_password:'',error:''})},
+                                    h('select',{value:accountType,onChange:e=>{const type=e.target.value;this.setState({managementAccountType:type,managementEmployeeId:'',managementEmployees:[],new_user_school_id:'',new_division_user_password:'',new_school_user_password:'',error:''},()=>{
+                                        if(type==='DIVISION'&&this.state.selected_division_id)this.loadManagementEmployees(this.state.selected_division_id);
+                                    });}},
                                         h('option',{value:'SCHOOL'},'School account'),role==='SUPER_ADMIN'?h('option',{value:'DIVISION'},'Division Administrator'):null)),
                                 h('div',{className:'form-grid'},
                                     selection('selected_division_id','Division Office *',divisionOptions),
                                     accountType==='SCHOOL'?selection('new_user_school_id','School *',schoolOptions):null,
-                                    input(prefix+'_name','Full name *','text',{maxLength:150,autoComplete:'off'}),
+                                    h('label',{className:'field'},h('span',null,'Verified employee *'),h('select',{'aria-label':'Verified employee *',required:true,value:s.managementEmployeeId||'',onChange:e=>{
+                                        const person=(s.managementEmployees||[]).find(p=>String(p.employee_id)===e.target.value);
+                                        this.setState({managementEmployeeId:e.target.value,[prefix+'_name']:person?.full_name||''});
+                                    }},h('option',{value:''},s.managementEmployeeLoading?'Loading…':'Choose employee'),...(s.managementEmployees||[]).map(p=>h('option',{key:p.employee_id,value:String(p.employee_id)},p.full_name)))),
+                                    input('managementUsername','Username *','text',{minLength:3,maxLength:64,pattern:'[A-Za-z0-9][A-Za-z0-9._-]{2,63}',autoComplete:'off'}),
                                     input(prefix+'_email','Login email *','email',{maxLength:190,autoComplete:'off'}),
                                     input(prefix+'_password','Initial password (12+ characters) *','password',{minLength:12,maxLength:256,autoComplete:'new-password'}))),
+                            h('label',{style:{display:'flex',alignItems:'center',gap:'8px'}},h('input',{type:'checkbox',style:{width:'16px',height:'16px'},checked:!!s.managementSignatoryOnly,onChange:e=>this.setState({managementSignatoryOnly:e.target.checked})}),'Create inactive account for official identity only (no login access)'),
                             h('p',{className:'hint'},'Share initial credentials privately. Only the selected role and authorized organization will be assigned.'),
                             formButton('Create account',accountType==='DIVISION'?'DIVISION_USER':'SCHOOL_USER')):
                             h('form',{autoComplete:'off',onSubmit:async e=>{if(await this.resetOrganizationUserPassword(e))this.closeManagementAccountDialog(true);}},
@@ -6104,73 +6336,7 @@ h('div',{className:'employee-claim-actions'},
                                 formButton('Reset Selected User Password','ADMIN_PASSWORD_RESET'))));
                 }
             } else if(section === 'roles' && role==='SUPER_ADMIN') {
-                const c=this.state.roleCatalog;
-                const d=this.state.roleDetail;
-                const users=(this.state.orgUsers||[]).filter(u=>Number(u.active)===1&&['DIVISION','SCHOOL'].includes(u.role));
-                const approvedSchools=schools.filter(o=>Number(o.active)===1);
-                const chosenUser=users.find(u=>String(u.id)===String(this.state.roleUserId));
-                const templates=c?.role_templates||{};
-                const modules=['ALL',...new Set((c?.functions||[]).map(f=>f.module))];
-                // Only show functions the selected user has NOT been assigned in this school.
-                // The server returns this school-specific, effective/scheduled grant-filtered list.
-                // Role template text is explanatory, not an authoritative code-based permission map.
-                const availableCodes=new Set(d?.available_functions||[]);
-                const availableFunctions=(c?.functions||[]).filter(f=>availableCodes.has(f.code));
-                const visibleFunctions=availableFunctions.filter(f=>(this.state.roleModule==='ALL'||f.module===this.state.roleModule)&&
-                    (f.label+' '+f.module).toLowerCase().includes(this.state.roleFunctionSearch.toLowerCase()));
-                const selectedAvailable=visibleFunctions.some(f=>f.code===this.state.rolePermission);
-                panel.push(h('div',{className:'roles-workspace'},
-                    h('p',{className:'roles-warning',role:'status'},'Read-only Special Function registers are active for individually granted PR/RFQ/PO/IAR, Stock on Hand, Asset Register and Textbook VIEW. PR reprint requires another grant. All register and textbook management actions remain configured-only and legacy module write permissions do not change.'),
-                    h('div',{className:'roles-toolbar'},
-                        h('label',null,'Selected user',h('select',{value:this.state.roleUserId,onChange:e=>this.setState({roleUserId:e.target.value,roleDetail:null,rolePermission:'',roleError:'',roleNotice:''})},
-                            h('option',{value:''},'Choose an existing user'),users.map(u=>h('option',{key:u.id,value:String(u.id)},u.full_name+' · '+u.role)))),
-                        h('label',null,'Assigned school',h('select',{value:this.state.roleSchoolId,onChange:e=>this.setState({roleSchoolId:e.target.value,roleDetail:null,rolePermission:'',roleError:'',roleNotice:''})},
-                            h('option',{value:''},'Select school scope'),approvedSchools.map(o=>h('option',{key:o.id,value:String(o.id)},o.name)))),
-                        h('button',{type:'button',className:'outline',disabled:this.state.roleBusy||!this.state.roleUserId||!this.state.roleSchoolId,
-                            onClick:this.loadRoleUser},'Review Access'),
-                        h('button',{type:'button',className:'outline',disabled:this.state.roleBusy,onClick:this.loadRoleCatalog},'Refresh Functions')),
-                    this.state.roleError?h('p',{role:'alert',className:'error'},this.state.roleError):null,
-                    this.state.roleNotice?h('p',{role:'status',className:'success'},this.state.roleNotice):null,
-                    h('div',{className:'roles-two-column'},
-                        h('section',{className:'surface'},h('h3',null,'Default Functions'),
-                            h('p',{className:'body-muted'},'Role defaults are shown for explanation. Existing authorization and tenant rules remain authoritative.'),
-                            !chosenUser?h('p',{className:'hint'},'Select an individual user to review the role template.'):
-                            h('div',null,h('strong',null,(templates[chosenUser.role]?.title)||chosenUser.role),
-                                h('p',null,(templates[chosenUser.role]?.summary)||'Legacy role rules remain active.'),
-                                ...((templates[chosenUser.role]?.functions)||[]).map((label,i)=>h('p',{key:i,className:'roles-default-row'},'Default · '+label)),
-                                h('p',{className:'hint'},'Source: Default · server-side hard restrictions still apply.'))),
-                        h('section',{className:'surface'},h('h3',null,'Special Functions'),
-                            h('p',{className:'body-muted'},'Choose additional school-specific read-only registers for Stock on Hand, Asset Register and Textbooks, or authorized procurement documents. Manage/edit privileges are displayed as future configuration only and do not activate legacy routes.'),
-                            d?h('div',null,
-                                h('h4',null,d.user.full_name+' · selected school'),
-                                ...(d.grants||[]).filter(g=>g.status==='ACTIVE').map(g=>h('div',{key:g.grant_id,className:'roles-grant'},
-                                    h('div',null,h('strong',null,g.label),h('span',{className:'roles-grant-state'},g.effectiveness),
-                                        h('small',null,g.starts_on+' to '+(g.ends_on||'No expiry')+' · school-scoped')),
-                                    h('button',{type:'button',disabled:this.state.roleBusy,onClick:()=>this.removeRoleFunction(g)},'Revoke'))),
-                                !(d.grants||[]).some(g=>g.status==='ACTIVE')?h('p',{className:'hint'},'No configured Special Functions for this user and school.'):null,
-                                h('form',{onSubmit:this.addRoleFunction},
-                                    h('div',{className:'roles-function-filter'},
-                                        h('label',null,'Search functions',h('input',{type:'search',value:this.state.roleFunctionSearch,
-                                            onChange:e=>this.setState({roleFunctionSearch:e.target.value,rolePermission:''}),placeholder:'Search by module or action'})),
-                                        h('label',null,'Module',h('select',{value:this.state.roleModule,onChange:e=>this.setState({roleModule:e.target.value,rolePermission:''})},
-                                            ...modules.map(m=>h('option',{key:m,value:m},m==='ALL'?'All modules':m))))),
-                                    h('label',null,'Add Special Function',h('select',{required:true,disabled:this.state.roleBusy||!visibleFunctions.length,
-                                        value:selectedAvailable?this.state.rolePermission:'',
-                                        onChange:e=>this.setState({rolePermission:e.target.value})},
-                                        h('option',{value:''},visibleFunctions.length?'Choose an unassigned function':'No unassigned functions available'),
-                                        ...visibleFunctions.map(f=>h('option',{key:f.code,value:f.code},f.module+' · '+f.label)))),
-                                    !availableFunctions.length?h('p',{className:'hint'},'All available Special Functions have already been assigned to this user for this school. Revoke a function to make it selectable again.'):null,
-                                    availableFunctions.length&&!visibleFunctions.length?h('p',{className:'hint'},'No unassigned functions match the selected search or module.'):null,
-                                    h('div',{className:'roles-date-row'},
-                                        h('label',null,'Effective from',h('input',{type:'date',required:true,value:this.state.roleStartsOn,min:localToday(),onChange:e=>this.setState({roleStartsOn:e.target.value})})),
-                                        h('label',null,'Ends (optional)',h('input',{type:'date',value:this.state.roleEndsOn,min:this.state.roleStartsOn,onChange:e=>this.setState({roleEndsOn:e.target.value})}))),
-                                    h('label',null,'Authority and justification',h('textarea',{required:true,minLength:15,maxLength:500,rows:2,value:this.state.roleReason,onChange:e=>this.setState({roleReason:e.target.value}),placeholder:'Reference the approved scope and reason'})),
-                                    h('button',{type:'submit',className:'primary',disabled:this.state.roleBusy||!selectedAvailable},'Record Special Function')),
-                                h('button',{type:'button',className:'outline',onClick:()=>this.setState({roleAuditOpen:!this.state.roleAuditOpen})},this.state.roleAuditOpen?'Hide Audit History':'View Audit History'),
-                                this.state.roleAuditOpen?h('div',{className:'roles-history'},
-                                    ...(d.history||[]).map(event=>h('p',{key:event.id},event.event_type+' · '+event.permission+' · '+event.created_at+' · '+(event.actor_name||'Authorized administrator')+' · '+event.reason)),
-                                    !(d.history||[]).length?h('p',{className:'hint'},'No recorded grant or revoke events.'):null):null
-                            ):h('p',{className:'hint'},'Select a user and currently authorized school, then choose Review Access.')))));
+                panel.push(this.managementAccessView());
             } else if(section === 'myfunctions' && (role==='SCHOOL'||role==='DIVISION')) {
                 const data=this.state.myFunctions;
                 const eligible=data?.schools||[];
@@ -6217,21 +6383,34 @@ h('div',{className:'employee-claim-actions'},
                         this.field('own_new_password','New password (at least 8 characters)','','password'),
                         this.field('own_confirm_password','Confirm new password','','password')),formButton('Change My Password'))));
             }
-            const tabBar=h('div',{className:'org-tabbar',role:'tablist','aria-label':'Organization sections'},
-                tabs.map(([id,label])=>h('button',{type:'button',key:id,id:'org-tab-'+id,role:'tab',
-                    className:'org-tab'+(section===id?' is-active':''),'aria-selected':section===id,
+            if(section==='custodians'&&role==='SUPER_ADMIN')panel.push(h('section',{className:'surface'},h('h3',null,'Custodian receiving access'),h('p',null,'Create or link the verified employee account in User Accounts and appoint the custodian in Official Designations before binding receiving access.'),h('iframe',{title:'Custodian receiving access',src:'api/property-transfer-intake.php?embedded=1&view=binding&organization_id='+encodeURIComponent(this.state.organization_id),style:{width:'100%',height:'650px',border:0}})));
+            const embedded=['employees','officials','travel_signatories','division_mooe','letterhead','reviewers','links'].includes(section);
+            if(embedded)panel.push(h('div',{className:'reference-current'},
+                ['employees','officials'].includes(section)?this.staffDirectoryView():
+                section==='travel_signatories'?this.travelSignatoriesView():
+                section==='division_mooe'?this.divisionMooeView():section==='reviewers'?this.managementReviewerView():section==='links'?this.managementReconciliationView():this.travelBrandingView()));
+            const activeGroup=groups.find(g=>g.tabs.some(t=>t[0]===section));
+            const changeSection=id=>this.setState({organizationSection:id,
+                ...(['employees','officials','travel_signatories','division_mooe','letterhead','reviewers','links'].includes(id)?{masterSection:id}:{}),error:'',success:''},
+                ()=>{if(id==='roles'&&!this.state.roleCatalog)this.loadRoleCatalog();if(id==='myfunctions')this.loadMyFunctions();});
+            const tabBar=h('div',{className:'property-workspace-subtabs',role:'tablist','aria-label':activeGroup.label},
+                activeGroup.tabs.map(([id,label])=>h('button',{type:'button',key:id,id:'org-tab-'+id,role:'tab',
+                    className:'property-workspace-subtab'+(section===id?' is-active':''),'aria-selected':section===id,
                     'aria-controls':'org-tab-panel',tabIndex:section===id?0:-1,
-                    onClick:()=>this.setState({organizationSection:id,error:'',success:''},()=>{if(id==='roles'&&!this.state.roleCatalog)this.loadRoleCatalog();if(id==='myfunctions')this.loadMyFunctions();}),
+                    onClick:()=>changeSection(id),
                     onKeyDown:e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-                        e.preventDefault();const i=tabs.findIndex(t=>t[0]===id);
-                        const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:
-                            (i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
-                        const key=tabs[next][0];this.setState({organizationSection:key,error:'',success:''},
-                            ()=>document.getElementById('org-tab-'+key)?.focus());}},label)));
-            return h('div',{className:'section-stack org-section'},
+                        e.preventDefault();const i=activeGroup.tabs.findIndex(t=>t[0]===id),n=activeGroup.tabs.length;
+                        const next=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:-1)+n)%n;
+                        const key=activeGroup.tabs[next][0];changeSection(key);
+                        document.getElementById('org-tab-'+key)?.focus();}},label)));
+            return h('div',{className:'section-stack org-section reference-workspace inventory-workspace ipdams-property-modern'},
                 this.header('Organization Management','Division, school, user accounts and scoped role functions.'),
-                h('p',{className:'org-build-marker'},'Organization tabs · interface v0.2.5'),
-                tabBar,h('div',{className:'org-tab-panel',id:'org-tab-panel',role:'tabpanel',
+                h('div',{className:'property-workspace-navigation'},
+                    h('nav',{className:'property-workspace-groups','aria-label':'Organization workflow groups'},
+                        ...groups.map(g=>h('button',{key:g.id,type:'button',className:'property-group-tab'+(g===activeGroup?' is-active':''),
+                            'aria-pressed':g===activeGroup,onClick:()=>changeSection(g.tabs[0][0])},
+                            h('span',{className:'property-group-name'},g.label),h('span',{className:'property-group-description'},g.description)))),
+                    h('div',{className:'property-workspace-subnav'},tabBar)),h('div',{className:'inventory-tab-panel property-workspace-panel',id:'org-tab-panel',role:'tabpanel',
                     'aria-labelledby':'org-tab-'+section},...panel));
         };
         this.dashboardView = () => { const v = this.state.dashboard; const groups = [['Purchase requests', v.pr, '▤'], ['Purchase orders', v.po, '▥'], ['Inspections & acceptance', v.iar, '◫'], ['Disbursement vouchers', v.dv, '▣'], ['Requisition & issues', v.ris, '▧']]; return React.createElement("div", { className: "section-stack ipdams-dashboard-page" },
@@ -6848,20 +7027,20 @@ h('div',{className:'employee-claim-actions'},
         };
         // MOOE assignments are Division-owned, school-specific, and read-only to school users.
         this.loadDivisionMooe = async () => {
-            const org=String(this.state.organization_id||'');
+            const org=String(this.state.organization_id||''),epoch=this.managementContextEpoch||0;
             if(!org)return;
             const token=(this.mooeLoadToken||0)+1;
             this.mooeLoadToken=token;
             this.setState({mooeLoading:true,mooeError:''});
             try{
                 const data=await this.get('division.mooe.assignments',{organization_id:org});
-                if(token!==this.mooeLoadToken||org!==String(this.state.organization_id))return;
+                if(epoch!==(this.managementContextEpoch||0)||token!==this.mooeLoadToken||org!==String(this.state.organization_id))return;
                 const schools=data.schools||[];
                 const selected=schools.find(x=>String(x.id)===String(this.state.mooeSchoolId))||schools[0]||null;
                 this.setState({mooeData:data,mooeLoading:false,mooeSchoolId:selected?String(selected.id):'',
                     mooeEmployeeId:selected?.current?.employee_id?String(selected.current.employee_id):'',
                     mooeDate:localToday(),mooeHistoricalConfirmed:false,mooeAppointmentReference:'',mooeNotice:''});
-            }catch(e){if(token===this.mooeLoadToken&&org===String(this.state.organization_id))
+            }catch(e){if(epoch===(this.managementContextEpoch||0)&&token===this.mooeLoadToken&&org===String(this.state.organization_id))
                 this.setState({mooeError:e.message||'Division school assignments could not load.',mooeLoading:false});}
         };
         this.saveDivisionMooe = async e => {
@@ -6898,20 +7077,42 @@ h('div',{className:'employee-claim-actions'},
         };
         this.createMooeViewer = async e => {
             e.preventDefault();
-            const s=this.state,org=String(s.organization_id||'');
+            const s=this.state,org=String(s.organization_id||''),epoch=this.managementContextEpoch||0;
+            const valid=()=>epoch===(this.managementContextEpoch||0)&&org===String(this.state.organization_id)&&this.state.sessionStatus==='ready'&&this.state.organizationSection==='reviewers';
+            if(!valid())return;
             if(!s.mooeData?.can_manage||!s.mooeEmployeeId||s.mooeViewerBusy)return;
             this.setState({mooeViewerBusy:true,mooeError:'',mooeNotice:''});
             try{
                 await this.api('organization.mooe.viewer.create',{
                     organization_id:Number(org),employee_id:Number(s.mooeEmployeeId),
-                    email:s.mooeViewerEmail.trim(),password:s.mooeViewerPassword
+                    email:s.mooeViewerEmail.trim(),username:s.mooeViewerUsername,password:s.mooeViewerPassword
                 });
-                if(org!==String(this.state.organization_id))return;
+                if(!valid())return;
                 await this.loadDivisionMooe();
-                this.setState({mooeViewerEmail:'',mooeViewerPassword:'',
+                if(!valid())return;
+                this.setState({mooeViewerEmail:'',mooeViewerUsername:'',mooeViewerPassword:'',
                     mooeNotice:'School-scoped read-only account provisioned. Share the password securely; it is never displayed again.'});
-            }catch(error){if(org===String(this.state.organization_id))this.setState({mooeError:error.message||'Unable to provision account.'});}
-            finally{if(org===String(this.state.organization_id))this.setState({mooeViewerBusy:false});}
+            }catch(error){if(valid())this.setState({mooeError:error.message||'Unable to provision account.'});}
+            finally{if(valid())this.setState({mooeViewerBusy:false});}
+        };
+        this.managementReviewerView = () => {
+            const h=React.createElement,s=this.state,d=s.mooeData,staff=(d?.division_employees||[]).filter(x=>x.active),canEdit=!!d?.can_manage&&!s.workspaceLoading;
+            return h('div',null,s.mooeError?h('p',{role:'alert'},s.mooeError):null,s.mooeNotice?h('p',{role:'status'},s.mooeNotice):null,canEdit?h('section',{className:'surface'},h('h3',null,'Read-only Division MOOE login'),
+                    h('p',{className:'hint'},'Provision one verified Division employee before assigning schools in Official Designations. This restricted account has no school access until assigned; it never permits transactions or editing.'),
+                    h('form',{onSubmit:this.createMooeViewer},
+                        h('div',{className:'form-grid'},h('label',{className:'field'},h('span',null,'Verified Division employee'),h('select',{required:true,value:s.mooeEmployeeId,onChange:this.set('mooeEmployeeId')},h('option',{value:''},'Choose employee'),...staff.filter(x=>!x.account_user_id).map(x=>h('option',{key:x.employee_id,value:String(x.employee_id)},x.full_name)))),h('label',{className:'field'},h('span',null,'Username'),h('input',{required:true,value:s.mooeViewerUsername||'',onChange:this.set('mooeViewerUsername')})),
+                            h('label',{className:'field'},h('span',null,'Login email'),
+                                h('input',{type:'email',required:true,maxLength:190,value:s.mooeViewerEmail,onChange:this.set('mooeViewerEmail')})),
+                            h('label',{className:'field'},h('span',null,'Initial password (16+ characters)'),
+                                h('input',{type:'password',required:true,minLength:16,maxLength:256,
+                                    autoComplete:'new-password',value:s.mooeViewerPassword,onChange:this.set('mooeViewerPassword')}))),
+                        h('button',{type:'submit',className:'primary',disabled:s.mooeViewerBusy||s.mooeBusy||!s.mooeEmployeeId},
+                            s.mooeViewerBusy?'Creating account…':'Create restricted read-only login')),
+                    (d?.viewer_accounts||[]).length?h('div',{className:'table-scroll'},h('table',{className:'master-table'},
+                        h('thead',null,h('tr',null,...['Employee','Login email','Status'].map(x=>h('th',{key:x},x)))),
+                        h('tbody',null,...(d.viewer_accounts||[]).map(x=>h('tr',{key:x.user_id},
+                            h('td',null,(staff.find(e=>e.employee_id===x.employee_id)?.full_name)||'Division employee #'+x.employee_id),
+                            h('td',null,x.email),h('td',null,x.active?'Active':'Disabled')))))):null):null);
         };
         this.divisionMooeView = () => {
             const h=React.createElement,s=this.state,d=s.mooeData,schools=d?.schools||[];
@@ -6966,22 +7167,7 @@ h('div',{className:'employee-claim-actions'},
                                         placeholder:'Official Division memorandum number / date'}))):null,
                         h('p',{className:'hint'},'Use the date supported by the actual Division assignment. A new effective date must follow the preceding record. Prior assignments remain in the audit history.'),
                         h('button',{className:'primary',type:'submit',disabled:s.mooeBusy||s.busy||!s.mooeEmployeeId},s.mooeBusy?'Saving…':'Save assignment'))):null,
-                canEdit&&school?h('section',{className:'surface'},h('h3',null,'Read-only Division MOOE login'),
-                    h('p',{className:'hint'},'The employee must first be assigned to at least one school. Their login can switch ONLY between their currently assigned schools, view school records and print existing documents. No transactions or editing.'),
-                    h('form',{onSubmit:this.createMooeViewer},
-                        h('div',{className:'form-grid'},
-                            h('label',{className:'field'},h('span',null,'Login email'),
-                                h('input',{type:'email',required:true,maxLength:190,value:s.mooeViewerEmail,onChange:this.set('mooeViewerEmail')})),
-                            h('label',{className:'field'},h('span',null,'Initial password (16+ characters)'),
-                                h('input',{type:'password',required:true,minLength:16,maxLength:256,
-                                    autoComplete:'new-password',value:s.mooeViewerPassword,onChange:this.set('mooeViewerPassword')}))),
-                        h('button',{type:'submit',className:'primary',disabled:s.mooeViewerBusy||s.mooeBusy||!s.mooeEmployeeId},
-                            s.mooeViewerBusy?'Creating account…':'Create restricted read-only login')),
-                    (d?.viewer_accounts||[]).length?h('div',{className:'table-scroll'},h('table',{className:'master-table'},
-                        h('thead',null,h('tr',null,...['Employee','Login email','Status'].map(x=>h('th',{key:x},x)))),
-                        h('tbody',null,...(d.viewer_accounts||[]).map(x=>h('tr',{key:x.user_id},
-                            h('td',null,(staff.find(e=>e.employee_id===x.employee_id)?.full_name)||'Division employee #'+x.employee_id),
-                            h('td',null,x.email),h('td',null,x.active?'Active':'Disabled')))))):null):null,
+                canEdit?h('button',{type:'button',className:'outline',onClick:()=>this.setState({organizationSection:'reviewers'})},'Manage reviewer accounts in Personnel & Access'):null,
                 school?.history?.length?h('section',{className:'surface'},h('h3',null,'Assignment history'),
                     h('div',{className:'table-scroll'},h('table',{className:'master-table'},
                         h('thead',null,h('tr',null,...['Effective from','Division officer','Official designation'].map(x=>h('th',{key:x},x)))),
@@ -6995,8 +7181,6 @@ h('div',{className:'employee-claim-actions'},
             const groups=[
                 {key:'catalog',label:'Catalog & Suppliers',sections:[
                     ['suppliers','Suppliers'],['items','Item Catalog'],['requesting_units','Requesting Units'],['units','Units of Measure']]},
-                {key:'people',label:'People & Documents',sections:[
-                    ['employees','Employees'],['officials','BAC & Heads'],['travel_signatories','Division Signatories'],['division_mooe','Division MOOE Assignments'],['letterhead','Document Letterhead']]},
                 {key:'classification',label:'Classification & Tax',sections:[
                     ['classifications','Item Classifications'],['property_registry','Property Registry'],['uacs','UACS Accounts'],
                     ['atcs','Withholding Tax / ATC'],['vat_config','VAT Configuration']]}
@@ -10925,48 +11109,6 @@ h('div',{className:'employee-claim-actions'},
                     }})());
             };
 
-            const reportAnnexes=[
-                ['A1','Semi-Expendable Property Card'],
-                ['A4','Registry of Property Issued'],
-                ['A5','Inventory Transfer Report'],
-                ['A6','Receipt of Returned Property'],
-                ['A7','Report of Property Issued'],
-                ['A8','Physical Count of Property'],
-                ['A9','Lost / Stolen / Damaged Property'],
-                ['A10','Inspection of Unserviceable Property']
-            ];
-            const validReportPeriod=()=>validPrDate(this.state.propertyReportFrom)&&validPrDate(this.state.propertyReportThrough)
-                && this.state.propertyReportFrom<=this.state.propertyReportThrough;
-            const reportModal=()=>{
-                const annex=this.state.propertyReportModal;
-                if(!annex||!canWrite)return null;
-                const close=()=>this.setState({propertyReportModal:null},()=>{
-                    if(typeof document!=='undefined')document.getElementById('property-annex-'+annex)?.focus();
-                });
-                const annexTitle=reportAnnexes.find(([code])=>code===annex)?.[1]||'Property report';
-                const reportId='ipdams-semi-expendable-report-frame';
-                return h('div',{className:'ipdams-report-modal-backdrop',role:'presentation',
-                    style:{position:'fixed',inset:0,zIndex:2100,display:'flex',alignItems:'center',justifyContent:'center',padding:'min(2vw,18px)',background:'rgba(12,31,51,.70)'},
-                    onMouseDown:event=>{if(event.target===event.currentTarget)close();}},
-                    h('section',{className:'ipdams-report-modal',role:'dialog','aria-modal':'true','aria-labelledby':'ipdams-report-modal-title',
-                        onKeyDown:event=>{if(event.key==='Escape'){event.preventDefault();close();}},
-                        style:{width:'min(1500px,98vw)',maxWidth:'98vw',height:'min(94vh,980px)',maxHeight:'94vh',minHeight:0,background:'#f4f6f9',borderRadius:'12px',boxShadow:'0 22px 65px rgba(0,0,0,.4)',display:'flex',flexDirection:'column',overflow:'hidden'}},
-                        h('header',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',padding:'10px 16px',background:'#173d67',color:'#fff',flex:'0 0 auto'}},
-                            h('div',{style:{display:'grid',gap:'2px'}},
-                                h('strong',{id:'ipdams-report-modal-title'},'Annex '+annex.replace('A','A.')+' · '+annexTitle),
-                                h('small',{style:{fontSize:'11px',opacity:0.9}},this.state.propertyReportFrom+' through '+this.state.propertyReportThrough)),
-                            h('div',{style:{display:'flex',gap:'8px',alignItems:'center'}},
-                                h('button',{type:'button',className:'outline',style:{background:'#fff',color:'#173d67'},
-                                    onClick:()=>{const frame=document.getElementById(reportId);try{frame?.contentWindow?.print();}catch(_){this.setState({propertyError:'Printing unavailable. Refresh report and retry.'});}}},'Print'),
-                                h('button',{type:'button',className:'outline',autoFocus:true,style:{background:'#fff',color:'#173d67'},
-                                    'aria-label':'Close Property Reports window',onClick:close},'Close ✕'))),
-                        h('iframe',{id:reportId,title:'IPDAMS Semi-Expendable Property Reports',
-                            src:'api/semi_expendable_reports.php?embedded=1&preview=1&organization_id='+encodeURIComponent(this.state.organization_id)+'&from='+encodeURIComponent(this.state.propertyReportFrom)+'&through='+encodeURIComponent(this.state.propertyReportThrough)+'&annex='+encodeURIComponent(annex),
-                            onLoad:event=>{try{const doc=event.currentTarget.contentDocument;
-                                doc?.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
-                            }catch(_){/* Parent cannot read a cross-origin page; iframe access is same-origin only. */}},
-                            style:{width:'100%',flex:'1 1 auto',minHeight:0,display:'block',border:'none',background:'#f4f6f9'}})));
-            };
             const panel={
                 special_assets:()=>this.divisionContextPanel('ASSET'),
                 assets:()=>h('div',{className:'inventory-tab-content'},
@@ -11234,28 +11376,7 @@ h('div',{className:'employee-claim-actions'},
                                 r.doc_type==='ICS'?h('button',{type:'button',className:'outline',onClick:()=>this.printCombinedIcsRis(r)},'Print RIS + ICS'):null,
                                 r.doc_type==='ICS'?h('button',{type:'button',className:'outline',onClick:()=>this.printCombinedIcsRis(r,false,true)},'Report of Semi-Expendable Property Issued'):null):'—'))),
                             !accountability.length?h('tr',{key:'none'},h('td',{colSpan:6},'No accountability slips recorded for this organization.')):null)))),
-                reports:()=>h('section',{className:'surface'},
-                    h('h3',null,'Semi-Expendable Property Reports'),
-                    h('p',{className:'body-muted'},'Choose a reporting period, then click an annex below to open just that report in a floating preview. The Report Center remains in IPDAMS.'),
-                    h('div',{className:'property-report-filter-row',style:{display:'flex',alignItems:'end',flexWrap:'wrap',gap:'12px',padding:'12px 14px',border:'1px solid #d9e2ea',borderRadius:'10px',background:'#f7fafc',marginBottom:'14px'}},
-                        h('label',{style:{display:'grid',gap:'4px',fontSize:'13px',fontWeight:600}},'From',
-                            h('input',{type:'date',value:this.state.propertyReportFrom,required:true,
-                                onChange:e=>this.setState({propertyReportFrom:e.target.value})})),
-                        h('label',{style:{display:'grid',gap:'4px',fontSize:'13px',fontWeight:600}},'Through',
-                            h('input',{type:'date',value:this.state.propertyReportThrough,required:true,
-                                onChange:e=>this.setState({propertyReportThrough:e.target.value})})),
-                        h('span',{className:'hint',style:{maxWidth:'440px',alignSelf:'center',margin:0}},
-                            'A.4, A.5 and other movement-based reports show events within these dates. A.1 includes registered-asset evidence and is not yet a certified balance ledger.')),
-                    !validReportPeriod()?h('p',{className:'warning',role:'alert'},'Choose valid reporting dates. From must not be later than Through.'):null,
-                    h('div',{className:'property-report-annex-grid',role:'group','aria-label':'Choose an annex to preview',
-                        style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:'10px'}},
-                        ...reportAnnexes.map(([code,name])=>h('button',{type:'button',key:code,id:'property-annex-'+code,
-                            className:'outline',disabled:!validReportPeriod(),
-                            onClick:()=>this.setState({propertyReportModal:code}),
-                            style:{textAlign:'left',display:'flex',flexDirection:'column',alignItems:'start',gap:'4px',padding:'12px',height:'auto',minHeight:'64px'}},
-                            h('strong',{style:{fontSize:'14px'}},'Annex '+code.replace('A','A.')),
-                            h('span',{style:{fontSize:'12px',fontWeight:400}},name)))),
-                    h('p',{className:'hint',style:{marginTop:'12px'}},'Only the selected annex opens in the floating window. Close the preview to choose another report or change the dates. These are preliminary review reports, not certified COA forms.')),
+                reports:()=>h('button',{type:'button',className:'primary',onClick:()=>this.setState({tab:'Reports',reportSection:'property'})},'Open COA Property Reports'),
                 stickers:()=>h('section',{className:'surface ipdams-property-stickers-workspace'},
                     h('div',{className:'ipdams-action-top'},h('div',null,
                         h('h3',null,'Property Sticker Printing'),
@@ -11344,7 +11465,7 @@ h('div',{className:'employee-claim-actions'},
                     h('span',null,'Finalizing a new IAR auto-registers eligible physical property (up to 100 whole units per receipt) with unique permanent tags. Review physical details before ICS/PAR. Older and larger IAR receipts remain in Earlier IAR Receipts. Supplies/RIS are separate.'),
                     h('div',{className:'inventory-guide-actions'},
                         h('button',{type:'button',className:'outline inventory-property-link',disabled:this.state.propertyBusy,onClick:this.loadAccountableProperty},this.state.propertyBusy?'Loading…':'Refresh'),
-                        h('button',{type:'button',className:'outline inventory-property-link',onClick:()=>changeTab('reports')},'Property Reports'),
+                        h('button',{type:'button',className:'outline inventory-property-link',onClick:()=>this.setState({tab:'Reports',reportSection:'property'})},'Property Reports'),
                         h('button',{type:'button',className:'outline inventory-property-link',onClick:()=>this.setState({tab:'Inventory Management',error:'',success:''})},'← Supplies Inventory'))),
                 h('div',{className:'property-workspace-navigation'},
                     h('nav',{className:'property-workspace-groups','aria-label':'Property Accountability workflow groups'},
@@ -11379,7 +11500,7 @@ h('div',{className:'employee-claim-actions'},
                 h('section',{className:'inventory-tab-panel property-workspace-panel',id:'property-panel',role:'tabpanel',
                     'aria-labelledby':activePropertyGroup.tabs.length>1?'property-subtab-'+section:'property-group-'+activePropertyGroup.id,
                     key:section},panel[section]()),
-                reportModal());
+                null);
         };
         this.loadMooeIssuedDocs = async (month=this.state.mooeIssuedMonth) => {
             if(this.state.user?.role!=='VIEWER')return;
@@ -15115,12 +15236,9 @@ h('div',{className:'employee-claim-actions'},
                         current==='inventory'?inventoryCard():current==='register'?registerCard():
                         current==='reconciliation'?reconciliationCard():current==='ledger'?bankBookCard():current==='funds'?fundBookCard():
                         current==='reports'?h('div',{className:'surface'},
-                            h('div',{className:'cb-panel-header'},h('h3',null,'Financial Reports'),
-                                h('a',{href:'api/cash-fund-reports.php?organization_id='+encodeURIComponent(s.organization_id),target:'_blank',rel:'noopener noreferrer'},'Open printable reports')),
-                            h('p',{className:'hint'},'Six read-only draft workpapers · Review before certification.'),
-                            h('iframe',{title:'Cash and Fund Liquidation Reports',key:'cash-reports-'+s.organization_id,
-                                src:'api/cash-fund-reports.php?organization_id='+encodeURIComponent(s.organization_id),
-                                loading:'lazy',style:{width:'100%',height:'1020px',maxWidth:'100%',border:'1px solid #d6e4eb',borderRadius:'12px'}})):bankCard(),
+                            h('h3',null,'Financial Reports'),
+                            h('p',{className:'hint'},'Open the central Reports workspace for the same scoped workpapers, filters and printable output.'),
+                            h('button',{type:'button',className:'primary',onClick:()=>this.setState({tab:'Reports',reportSection:'cash'})},'Open Financial Reports')):bankCard(),
                         s.checkProofIssued&&window.IpdamsCheckProof?h(window.IpdamsCheckProof,{
                             organizationId:Number(s.organization_id),
                             dv:(s.lists.dv||[]).find(d=>String(d.id)===String(s.checkProofIssued.dv_id))||null,
@@ -15235,8 +15353,8 @@ h('div',{className:'employee-claim-actions'},
                         React.createElement("h2", null, "Welcome back"),
                         React.createElement("p", null, "Sign in with your authorized IPDAMS account."),
                         React.createElement("label", { className: "field" },
-                            React.createElement("span", null, "Email address"),
-                            React.createElement("input", { type: "email", name: "loginEmail", autoComplete: "username", value: this.state.loginEmail, placeholder: "name@school.gov.ph", required: true, onChange: this.set('loginEmail') })),
+                            React.createElement("span", null, "Username or email"),
+                            React.createElement("input", { type: "text", name: "loginEmail", autoComplete: "username", value: this.state.loginEmail, placeholder: "Username or email", required: true, onChange: this.set('loginEmail') })),
                         React.createElement("label", { className: "field" },
                             React.createElement("span", null, "Password"),
                             React.createElement("div", { className: "ipdams-password-wrap" },

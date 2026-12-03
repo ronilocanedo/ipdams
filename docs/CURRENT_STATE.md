@@ -1,5 +1,24 @@
 # IPDAMS - Current development state / active handoff
 
+## Consolidated review 03 — 2026-12-03 (Asia/Manila)
+
+Branch develop/v0.2.469-management-workspace; base
+9d6bc9b7ca8fcf5348cac5c79d8d2dda7d86fc11. Changes remain local and uncommitted.
+See MANAGEMENT_REVIEW_03_2026-12-03.md for the current handoff, superseding review 02 QA gaps.
+Fresh reconstructed synthetic run: 153 lifecycle steps, 82 report/export/access checks,
+four real desktop/mobile print actions, 80 artifact/read-only checks and matching restore
+checksums for all 77 synthetic tables. Identity, fixture, PHP and report rules also pass.
+Source fixes cover IAR dependency loading, property subcategory selection and CSV escaping.
+No install, push, merge, deployment, downloads or production financial access occurred.
+
+Remaining boundaries: historical integration.php is incompatible and superseded, not passing;
+production schema parity and interrupted installer rollback untested; synthetic financial
+reports retain provisional classification/reconciliation warnings, not certified balances.
+Legacy recovery/security and ambiguous identity issues remain in the handoff.
+NEXT ACTION: review consolidated source/evidence and independently assess migration/security
+acceptance. No commit, push, install or deploy without explicit owner approval.
+## Preserved stable baseline
+
 **As of:** 2026-11-28 (Asia/Manila)
 **Stable source:** v0.2.468, owner-confirmed installed and working; GitHub promotion explicitly approved. Live hashes and full post-installation reconciliation independently unverified.
 

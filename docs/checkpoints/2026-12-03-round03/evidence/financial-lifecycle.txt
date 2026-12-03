@@ -1,0 +1,1139 @@
+PASS synthetic seed
+PASS direct PR draft
+PASS direct PR finalized
+PASS direct DV draft
+PASS verified fictional bank download
+PASS duplicate source rejected
+PASS direct DV finalized with assigned physical check
+PASS check issuance is not payment
+PASS direct check SIGNED
+PASS direct check RELEASED
+PASS direct check CLEARED
+PASS exactly one net payment
+PASS procurement PR
+PASS procurement PR finalized
+PASS RFQ issued
+PASS supplier quotation
+PASS award recorded
+PASS PO issued
+PASS first partial IAR received
+PASS second partial IAR received
+PASS over delivery rejected
+PASS documented employee advance
+PASS reimbursement DV draft
+PASS reimbursement DV finalized
+PASS reimbursement check SIGNED
+PASS reimbursement check RELEASED
+PASS reimbursement check STOPPED
+PASS stopped check replacement
+PASS replacement check SIGNED
+PASS replacement check RELEASED
+PASS replacement check CLEARED
+PASS replacement does not duplicate payment
+PASS synthetic tax policy and schema
+PASS taxable procurement PR
+PASS taxable procurement PR numbered
+PASS taxable procurement RFQ
+PASS taxable procurement quote
+PASS taxable procurement award
+PASS taxable procurement PO
+PASS taxable procurement IAR
+PASS regular taxable DV
+PASS tax arithmetic exact
+PASS regular taxable DV finalized
+PASS taxable check SIGNED
+PASS taxable check RELEASED
+PASS taxable check CLEARED
+PASS RIS draft from procurement
+PASS RIS issue consumes stock once
+PASS duplicate RIS issue rejected
+PASS synthetic remittance prerequisites
+PASS tax transfer DV from original component
+PASS synthetic remittance workpaper account
+PASS tax transfer finalized without new allocation
+PASS tax transfer check SIGNED
+PASS tax transfer check RELEASED
+PASS Division acknowledges exact remittance
+PASS duplicate Division receipt rejected
+PASS Division JEV reconciliation
+PASS synthetic travel and property report prerequisites
+PASS travel Activity Request
+PASS travel Authority from paper review
+PASS duplicate Travel Authority rejected
+PASS textbook opening
+PASS textbook distribution
+PASS textbook excess distribution rejected
+PASS textbook return
+PASS synthetic six-digit property numbering code
+PASS ICS property PR
+PASS ICS property PR numbered
+PASS ICS property RFQ
+PASS ICS property quote
+PASS ICS property award
+PASS ICS property PO
+PASS ICS property IAR
+PASS ICS physical property verified
+PASS ICS issued
+PASS PAR property PR
+PASS PAR property PR numbered
+PASS PAR property RFQ
+PASS PAR property quote
+PASS PAR property award
+PASS PAR property PO
+PASS PAR property IAR
+PASS PAR physical property verified
+PASS PAR issued
+PASS employee claim 1 PR
+PASS employee claim 1 PR finalized
+PASS employee claim 1 recorded
+PASS employee claim 1 documentary review
+PASS employee claim 1 finalized authority
+PASS employee claim 2 PR
+PASS employee claim 2 PR finalized
+PASS employee claim 2 recorded
+PASS employee claim 2 documentary review
+PASS employee claim 2 finalized authority
+PASS employee voucher schema
+PASS two claims one employee DV
+PASS employee claims cannot be reserved twice
+PASS employee consolidated DV finalized
+PASS consolidated employee check SIGNED
+PASS consolidated employee check RELEASED
+PASS consolidated employee check CLEARED
+PASS textbook serviceable transfer seed
+PASS textbook physical dispatch
+PASS textbook receiving conserves stock
+PASS travel Appendix 45 claim
+PASS travel Appendix 47 certificate
+PASS travel paper compliance checklist
+PASS travel chronological allowance review
+PASS travel signed reimbursement finalization
+PASS travel DV from finalized claim
+PASS travel DV finalized
+PASS travel payment SIGNED
+PASS travel payment RELEASED
+PASS travel payment CLEARED
+PASS verified synthetic bank opening
+PASS completed prior-month bank close and snapshot
+PASS closed period rejects backdated bank download
+PASS audited bank reopening retains snapshot
+PASS void scenario PR
+PASS void scenario PR numbered
+PASS void scenario DV
+PASS failed finalization rolls back journal numbering and leaf
+PASS void scenario finalized
+PASS unsigned unusable check and DV void
+PASS paid DV void rejected
+PASS foreign School financial write rejected
+PASS second school PR
+PASS second school PR finalized
+PASS school document counters isolated
+PASS current financial totals reconcile
+PASS synthetic retained-tax policy revision
+PASS retained-tax procurement PR
+PASS retained-tax procurement PR numbered
+PASS retained-tax procurement RFQ
+PASS retained-tax procurement quote
+PASS retained-tax procurement award
+PASS retained-tax procurement PO
+PASS retained-tax procurement IAR
+PASS retained-tax DV draft
+PASS retained-tax DV finalized
+PASS retained-tax check SIGNED
+PASS retained-tax check RELEASED
+PASS retained-tax check CLEARED
+PASS retained tax confirmation is not bank credit or remittance
+PASS duplicate retained confirmation rejected
+PASS race 1 PR
+PASS race 1 PR finalized
+PASS race 1 DV
+PASS race 2 PR
+PASS race 2 PR finalized
+PASS race 2 DV
+PASS concurrent physical leaf exactly one committed winner
+{
+    "status": "PASS",
+    "completed_steps": [
+        "synthetic seed",
+        "direct PR draft",
+        "direct PR finalized",
+        "direct DV draft",
+        "verified fictional bank download",
+        "duplicate source rejected",
+        "direct DV finalized with assigned physical check",
+        "check issuance is not payment",
+        "direct check SIGNED",
+        "direct check RELEASED",
+        "direct check CLEARED",
+        "exactly one net payment",
+        "procurement PR",
+        "procurement PR finalized",
+        "RFQ issued",
+        "supplier quotation",
+        "award recorded",
+        "PO issued",
+        "first partial IAR received",
+        "second partial IAR received",
+        "over delivery rejected",
+        "documented employee advance",
+        "reimbursement DV draft",
+        "reimbursement DV finalized",
+        "reimbursement check SIGNED",
+        "reimbursement check RELEASED",
+        "reimbursement check STOPPED",
+        "stopped check replacement",
+        "replacement check SIGNED",
+        "replacement check RELEASED",
+        "replacement check CLEARED",
+        "replacement does not duplicate payment",
+        "synthetic tax policy and schema",
+        "taxable procurement PR",
+        "taxable procurement PR numbered",
+        "taxable procurement RFQ",
+        "taxable procurement quote",
+        "taxable procurement award",
+        "taxable procurement PO",
+        "taxable procurement IAR",
+        "regular taxable DV",
+        "tax arithmetic exact",
+        "regular taxable DV finalized",
+        "taxable check SIGNED",
+        "taxable check RELEASED",
+        "taxable check CLEARED",
+        "RIS draft from procurement",
+        "RIS issue consumes stock once",
+        "duplicate RIS issue rejected",
+        "synthetic remittance prerequisites",
+        "tax transfer DV from original component",
+        "synthetic remittance workpaper account",
+        "tax transfer finalized without new allocation",
+        "tax transfer check SIGNED",
+        "tax transfer check RELEASED",
+        "Division acknowledges exact remittance",
+        "duplicate Division receipt rejected",
+        "Division JEV reconciliation",
+        "synthetic travel and property report prerequisites",
+        "travel Activity Request",
+        "travel Authority from paper review",
+        "duplicate Travel Authority rejected",
+        "textbook opening",
+        "textbook distribution",
+        "textbook excess distribution rejected",
+        "textbook return",
+        "synthetic six-digit property numbering code",
+        "ICS property PR",
+        "ICS property PR numbered",
+        "ICS property RFQ",
+        "ICS property quote",
+        "ICS property award",
+        "ICS property PO",
+        "ICS property IAR",
+        "ICS physical property verified",
+        "ICS issued",
+        "PAR property PR",
+        "PAR property PR numbered",
+        "PAR property RFQ",
+        "PAR property quote",
+        "PAR property award",
+        "PAR property PO",
+        "PAR property IAR",
+        "PAR physical property verified",
+        "PAR issued",
+        "employee claim 1 PR",
+        "employee claim 1 PR finalized",
+        "employee claim 1 recorded",
+        "employee claim 1 documentary review",
+        "employee claim 1 finalized authority",
+        "employee claim 2 PR",
+        "employee claim 2 PR finalized",
+        "employee claim 2 recorded",
+        "employee claim 2 documentary review",
+        "employee claim 2 finalized authority",
+        "employee voucher schema",
+        "two claims one employee DV",
+        "employee claims cannot be reserved twice",
+        "employee consolidated DV finalized",
+        "consolidated employee check SIGNED",
+        "consolidated employee check RELEASED",
+        "consolidated employee check CLEARED",
+        "textbook serviceable transfer seed",
+        "textbook physical dispatch",
+        "textbook receiving conserves stock",
+        "travel Appendix 45 claim",
+        "travel Appendix 47 certificate",
+        "travel paper compliance checklist",
+        "travel chronological allowance review",
+        "travel signed reimbursement finalization",
+        "travel DV from finalized claim",
+        "travel DV finalized",
+        "travel payment SIGNED",
+        "travel payment RELEASED",
+        "travel payment CLEARED",
+        "verified synthetic bank opening",
+        "completed prior-month bank close and snapshot",
+        "closed period rejects backdated bank download",
+        "audited bank reopening retains snapshot",
+        "void scenario PR",
+        "void scenario PR numbered",
+        "void scenario DV",
+        "failed finalization rolls back journal numbering and leaf",
+        "void scenario finalized",
+        "unsigned unusable check and DV void",
+        "paid DV void rejected",
+        "foreign School financial write rejected",
+        "second school PR",
+        "second school PR finalized",
+        "school document counters isolated",
+        "current financial totals reconcile",
+        "synthetic retained-tax policy revision",
+        "retained-tax procurement PR",
+        "retained-tax procurement PR numbered",
+        "retained-tax procurement RFQ",
+        "retained-tax procurement quote",
+        "retained-tax procurement award",
+        "retained-tax procurement PO",
+        "retained-tax procurement IAR",
+        "retained-tax DV draft",
+        "retained-tax DV finalized",
+        "retained-tax check SIGNED",
+        "retained-tax check RELEASED",
+        "retained-tax check CLEARED",
+        "retained tax confirmation is not bank credit or remittance",
+        "duplicate retained confirmation rejected",
+        "race 1 PR",
+        "race 1 PR finalized",
+        "race 1 DV",
+        "race 2 PR",
+        "race 2 PR finalized",
+        "race 2 DV",
+        "concurrent physical leaf exactly one committed winner"
+    ],
+    "fixtures": {
+        "synthetic seed": {
+            "organizations": [
+                11,
+                12
+            ],
+            "funds": [
+                11,
+                12
+            ],
+            "items": [
+                900,
+                901,
+                902,
+                903
+            ],
+            "bank": 900
+        },
+        "direct PR draft": {
+            "id": 1,
+            "transaction_id": 1,
+            "status": "DRAFT",
+            "total": "1000.00"
+        },
+        "direct PR finalized": {
+            "id": 1,
+            "number": "2026-12-0001"
+        },
+        "direct DV draft": {
+            "id": 1,
+            "type": "DIRECT",
+            "status": "DRAFT",
+            "gross": "1000.00",
+            "net": "1000.00"
+        },
+        "verified fictional bank download": {
+            "id": 3,
+            "fund_id": 11,
+            "bank_account_id": 900,
+            "credit_date": "2026-12-01",
+            "amount": "100000.00",
+            "status": "UNRECONCILED"
+        },
+        "duplicate source rejected": true,
+        "direct DV finalized with assigned physical check": {
+            "id": 1,
+            "number": "2026-12-0001",
+            "document_date": "2026-12-02",
+            "gross": "1000.00",
+            "net": "1000.00",
+            "check_id": 1,
+            "check_number": "990001",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "check issuance is not payment": true,
+        "direct check SIGNED": {
+            "id": 1,
+            "status": "SIGNED"
+        },
+        "direct check RELEASED": {
+            "id": 1,
+            "status": "RELEASED"
+        },
+        "direct check CLEARED": {
+            "id": 1,
+            "status": "CLEARED"
+        },
+        "exactly one net payment": true,
+        "procurement PR": {
+            "id": 2,
+            "transaction_id": 2,
+            "status": "DRAFT",
+            "total": "500.00"
+        },
+        "procurement PR finalized": {
+            "id": 2,
+            "number": "2026-12-0002"
+        },
+        "RFQ issued": {
+            "id": 1,
+            "number": "2026-12-0001",
+            "issued_at": "2026-12-01"
+        },
+        "supplier quotation": {
+            "id": 1
+        },
+        "award recorded": {
+            "id": 1,
+            "number": "2026-12-0001"
+        },
+        "PO issued": {
+            "id": 1,
+            "number": "2026-12-0001"
+        },
+        "first partial IAR received": {
+            "id": 1,
+            "number": "2026-12-0001",
+            "auto_registered_property_units": 0,
+            "property_review_required": 0,
+            "deferred_property_iar_lines": []
+        },
+        "second partial IAR received": {
+            "id": 2,
+            "number": "2026-12-0002",
+            "auto_registered_property_units": 0,
+            "property_review_required": 0,
+            "deferred_property_iar_lines": []
+        },
+        "over delivery rejected": true,
+        "documented employee advance": {
+            "id": 1
+        },
+        "reimbursement DV draft": {
+            "id": 2,
+            "type": "REIMBURSEMENT",
+            "status": "DRAFT",
+            "gross": "250.00",
+            "net": "250.00"
+        },
+        "reimbursement DV finalized": {
+            "id": 2,
+            "number": "2026-12-0002",
+            "document_date": "2026-12-02",
+            "gross": "250.00",
+            "net": "250.00",
+            "check_id": 2,
+            "check_number": "990002",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "reimbursement check SIGNED": {
+            "id": 2,
+            "status": "SIGNED"
+        },
+        "reimbursement check RELEASED": {
+            "id": 2,
+            "status": "RELEASED"
+        },
+        "reimbursement check STOPPED": {
+            "id": 2,
+            "status": "STOPPED"
+        },
+        "stopped check replacement": {
+            "id": 3,
+            "replaces": 2
+        },
+        "replacement check SIGNED": {
+            "id": 3,
+            "status": "SIGNED"
+        },
+        "replacement check RELEASED": {
+            "id": 3,
+            "status": "RELEASED"
+        },
+        "replacement check CLEARED": {
+            "id": 3,
+            "status": "CLEARED"
+        },
+        "replacement does not duplicate payment": true,
+        "synthetic tax policy and schema": true,
+        "taxable procurement PR": {
+            "id": 3,
+            "transaction_id": 3,
+            "status": "DRAFT",
+            "total": "500.00"
+        },
+        "taxable procurement PR numbered": {
+            "id": 3,
+            "number": "2026-12-0003"
+        },
+        "taxable procurement RFQ": {
+            "id": 2,
+            "number": "2026-12-0002",
+            "issued_at": "2026-12-01"
+        },
+        "taxable procurement quote": {
+            "id": 2
+        },
+        "taxable procurement award": {
+            "id": 2,
+            "number": "2026-12-0002"
+        },
+        "taxable procurement PO": {
+            "id": 2,
+            "number": "2026-12-0002"
+        },
+        "taxable procurement IAR": {
+            "id": 4,
+            "number": "2026-12-0003",
+            "auto_registered_property_units": 0,
+            "property_review_required": 0,
+            "deferred_property_iar_lines": []
+        },
+        "regular taxable DV": {
+            "id": 3,
+            "type": "REGULAR",
+            "status": "DRAFT",
+            "gross": "500.00",
+            "net": "475.00"
+        },
+        "tax arithmetic exact": true,
+        "regular taxable DV finalized": {
+            "id": 3,
+            "number": "2026-12-0003",
+            "document_date": "2026-12-02",
+            "gross": "500.00",
+            "net": "475.00",
+            "check_id": 4,
+            "check_number": "990004",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "taxable check SIGNED": {
+            "id": 4,
+            "status": "SIGNED"
+        },
+        "taxable check RELEASED": {
+            "id": 4,
+            "status": "RELEASED"
+        },
+        "taxable check CLEARED": {
+            "id": 4,
+            "status": "CLEARED"
+        },
+        "RIS draft from procurement": {
+            "id": 1,
+            "status": "DRAFT"
+        },
+        "RIS issue consumes stock once": {
+            "id": 1,
+            "number": "2026-12-0001"
+        },
+        "duplicate RIS issue rejected": true,
+        "synthetic remittance prerequisites": true,
+        "tax transfer DV from original component": {
+            "id": 4,
+            "transfer_id": 1,
+            "status": "DRAFT",
+            "gross": "25.00",
+            "net": "25.00",
+            "source_count": 1
+        },
+        "synthetic remittance workpaper account": true,
+        "tax transfer finalized without new allocation": {
+            "id": 4,
+            "number": "2026-12-0004",
+            "document_date": "2026-12-02",
+            "gross": "25.00",
+            "net": "25.00",
+            "check_id": 5,
+            "check_number": "990005",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "tax transfer check SIGNED": {
+            "id": 5,
+            "status": "SIGNED"
+        },
+        "tax transfer check RELEASED": {
+            "id": 5,
+            "status": "RELEASED"
+        },
+        "Division acknowledges exact remittance": {
+            "transfer_id": 1,
+            "status": "DO_ACCOUNTING_PENDING",
+            "receipt_reference": "SYNTHETIC-DIVISION-RECEIPT"
+        },
+        "duplicate Division receipt rejected": true,
+        "Division JEV reconciliation": {
+            "transfer_id": 1,
+            "status": "RECONCILED",
+            "jev_reference": "SYNTHETIC-JEV-ONLY"
+        },
+        "synthetic travel and property report prerequisites": true,
+        "travel Activity Request": {
+            "id": 18,
+            "number": "2026-12-0001",
+            "version": 1,
+            "status": "DRAFT_FOR_MANUAL_SIGNATURE"
+        },
+        "travel Authority from paper review": {
+            "id": 19,
+            "number": "2026-12-0001",
+            "version": 1,
+            "status": "DRAFT_FOR_MANUAL_SIGNATURE"
+        },
+        "duplicate Travel Authority rejected": true,
+        "textbook opening": {
+            "batch_id": 1
+        },
+        "textbook distribution": {
+            "id": 2,
+            "on_hand": 7
+        },
+        "textbook excess distribution rejected": true,
+        "textbook return": {
+            "id": 3,
+            "on_hand": 8
+        },
+        "synthetic six-digit property numbering code": true,
+        "ICS property PR": {
+            "id": 4,
+            "transaction_id": 4,
+            "status": "DRAFT",
+            "total": "500.00"
+        },
+        "ICS property PR numbered": {
+            "id": 4,
+            "number": "2026-12-0004"
+        },
+        "ICS property RFQ": {
+            "id": 3,
+            "number": "2026-12-0003",
+            "issued_at": "2026-12-01"
+        },
+        "ICS property quote": {
+            "id": 3
+        },
+        "ICS property award": {
+            "id": 3,
+            "number": "2026-12-0003"
+        },
+        "ICS property PO": {
+            "id": 3,
+            "number": "2026-12-0003"
+        },
+        "ICS property IAR": {
+            "id": 5,
+            "number": "2026-12-0004",
+            "auto_registered_property_units": 2,
+            "property_review_required": 2,
+            "deferred_property_iar_lines": []
+        },
+        "ICS physical property verified": {
+            "corrected_asset_ids": [
+                1
+            ],
+            "mode": "UNIT",
+            "batch_key": "a34bc217d89fbee2a3377108fb6437c4",
+            "note": "No property number, IAR, custody, DV, cost, stock or accounting movement was changed"
+        },
+        "ICS issued": {
+            "id": 1,
+            "number": "2026-12-0001",
+            "asset_ids": [
+                1
+            ],
+            "item_count": 1
+        },
+        "PAR property PR": {
+            "id": 5,
+            "transaction_id": 5,
+            "status": "DRAFT",
+            "total": "500.00"
+        },
+        "PAR property PR numbered": {
+            "id": 5,
+            "number": "2026-12-0005"
+        },
+        "PAR property RFQ": {
+            "id": 4,
+            "number": "2026-12-0004",
+            "issued_at": "2026-12-01"
+        },
+        "PAR property quote": {
+            "id": 4
+        },
+        "PAR property award": {
+            "id": 4,
+            "number": "2026-12-0004"
+        },
+        "PAR property PO": {
+            "id": 4,
+            "number": "2026-12-0004"
+        },
+        "PAR property IAR": {
+            "id": 6,
+            "number": "2026-12-0005",
+            "auto_registered_property_units": 2,
+            "property_review_required": 2,
+            "deferred_property_iar_lines": []
+        },
+        "PAR physical property verified": {
+            "corrected_asset_ids": [
+                3
+            ],
+            "mode": "UNIT",
+            "batch_key": "03706ecbcb9991447d3aab6c81f31640",
+            "note": "No property number, IAR, custody, DV, cost, stock or accounting movement was changed"
+        },
+        "PAR issued": {
+            "id": 2,
+            "number": "2026-12-0001",
+            "asset_ids": [
+                3
+            ],
+            "item_count": 1
+        },
+        "employee claim 1 PR": {
+            "id": 6,
+            "transaction_id": 6,
+            "status": "DRAFT",
+            "total": "250.00"
+        },
+        "employee claim 1 PR finalized": {
+            "id": 6,
+            "number": "2026-12-0006"
+        },
+        "employee claim 1 recorded": {
+            "claim_id": 21,
+            "status": "REVIEW_PENDING"
+        },
+        "employee claim 1 documentary review": {
+            "claim_id": 21,
+            "status": "READY_FOR_DRAFT_DV"
+        },
+        "employee claim 1 finalized authority": {
+            "claim_id": 21,
+            "reference": "ER-21",
+            "status": "FINALIZED_READY_FOR_DV",
+            "approved_amount": "250.00",
+            "payment_created": false
+        },
+        "employee claim 2 PR": {
+            "id": 7,
+            "transaction_id": 7,
+            "status": "DRAFT",
+            "total": "250.00"
+        },
+        "employee claim 2 PR finalized": {
+            "id": 7,
+            "number": "2026-12-0007"
+        },
+        "employee claim 2 recorded": {
+            "claim_id": 26,
+            "status": "REVIEW_PENDING"
+        },
+        "employee claim 2 documentary review": {
+            "claim_id": 26,
+            "status": "READY_FOR_DRAFT_DV"
+        },
+        "employee claim 2 finalized authority": {
+            "claim_id": 26,
+            "reference": "ER-26",
+            "status": "FINALIZED_READY_FOR_DV",
+            "approved_amount": "250.00",
+            "payment_created": false
+        },
+        "employee voucher schema": true,
+        "two claims one employee DV": {
+            "id": 5,
+            "type": "TRAVEL_REIMBURSEMENT",
+            "employee_reimbursement_draft": true,
+            "status": "DRAFT",
+            "gross": "500.00",
+            "net": "500.00",
+            "travel_claim_ids": [],
+            "other_claim_ids": [
+                21,
+                26
+            ]
+        },
+        "employee claims cannot be reserved twice": true,
+        "employee consolidated DV finalized": {
+            "id": 5,
+            "number": "2026-12-0005",
+            "document_date": "2026-12-02",
+            "gross": "500.00",
+            "net": "500.00",
+            "check_id": 6,
+            "check_number": "990006",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "consolidated employee check SIGNED": {
+            "id": 6,
+            "status": "SIGNED"
+        },
+        "consolidated employee check RELEASED": {
+            "id": 6,
+            "status": "RELEASED"
+        },
+        "consolidated employee check CLEARED": {
+            "id": 6,
+            "status": "CLEARED"
+        },
+        "textbook serviceable transfer seed": {
+            "batch_id": 2
+        },
+        "textbook physical dispatch": {
+            "id": 35,
+            "number": "2026-12-0001",
+            "status": "IN_TRANSIT",
+            "ris_number": "2026-12-0002",
+            "itr_number": "2026-12-0001"
+        },
+        "textbook receiving conserves stock": {
+            "id": 35,
+            "number": "2026-12-0001",
+            "status": "RECEIVED",
+            "received_now": 3,
+            "still_in_transit": 0
+        },
+        "travel Appendix 45 claim": {
+            "id": 36,
+            "number": "2026-12-0001",
+            "version": 1,
+            "status": "DRAFT_DOCUMENTS_PENDING"
+        },
+        "travel Appendix 47 certificate": {
+            "id": 36,
+            "number": "2026-12-0001",
+            "version": 2,
+            "status": "UNSIGNED_PAPER_DRAFT",
+            "checklist_reconfirmation_required": true
+        },
+        "travel paper compliance checklist": {
+            "id": 36,
+            "version": 3,
+            "status": "DRAFT_DOCUMENTS_PENDING",
+            "confirmed_count": 5,
+            "required_count": 5
+        },
+        "travel chronological allowance review": {
+            "claim_id": 36,
+            "claim_version": 3,
+            "review_version": 1,
+            "totals": {
+                "claimed": "100.00",
+                "reviewed_allowed": "100.00",
+                "unreviewed": "0.00",
+                "reviewed_disallowed": "0.00"
+            },
+            "notice": "Chronological documentary findings saved; no reimbursement entitlement, DV, or payment was approved."
+        },
+        "travel signed reimbursement finalization": {
+            "claim_id": 36,
+            "reference": "REIM-2026-12-0001",
+            "itinerary_number": "AIT-2026-12-0001",
+            "approved_amount": "100.00",
+            "status": "FINALIZED_READY_FOR_DV",
+            "dv_created": false,
+            "paid": false
+        },
+        "travel DV from finalized claim": {
+            "id": 6,
+            "type": "TRAVEL_REIMBURSEMENT",
+            "employee_reimbursement_draft": true,
+            "status": "DRAFT",
+            "gross": "100.00",
+            "net": "100.00",
+            "travel_claim_ids": [
+                36
+            ],
+            "other_claim_ids": []
+        },
+        "travel DV finalized": {
+            "id": 6,
+            "number": "2026-12-0006",
+            "document_date": "2026-12-02",
+            "gross": "100.00",
+            "net": "100.00",
+            "check_id": 7,
+            "check_number": "990007",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "travel payment SIGNED": {
+            "id": 7,
+            "status": "SIGNED"
+        },
+        "travel payment RELEASED": {
+            "id": 7,
+            "status": "RELEASED"
+        },
+        "travel payment CLEARED": {
+            "id": 7,
+            "status": "CLEARED"
+        },
+        "verified synthetic bank opening": {
+            "version_id": 33,
+            "opening": {
+                "schema": 2,
+                "bank_account_id": 900,
+                "start_date": "2026-11-01",
+                "opening_cents": 0,
+                "maintaining_cents": 0,
+                "statement_evidence": "SYNTHETIC-OPENING",
+                "book_evidence": "SYNTHETIC-BOOK",
+                "verification_reference": "SYNTHETIC-REVIEW",
+                "actor_id": 1,
+                "captured_at": "2026-12-03T10:37:32+08:00",
+                "provenance": "VERIFIED_ONBOARDING_OPENING"
+            }
+        },
+        "completed prior-month bank close and snapshot": {
+            "version_id": 34,
+            "draft": {
+                "schema": 2,
+                "report_version": "0.2.456-development-R2",
+                "status": "CLOSED",
+                "bank_account_id": 900,
+                "period": "2026-11",
+                "statement_cents": 0,
+                "book_cents": 0,
+                "statement_evidence": "SYNTHETIC-NOV-STATEMENT",
+                "book_evidence": "SERVER_ACCOUNT_LEDGER_FROM_OPENING_33",
+                "opening_version_id": 33,
+                "maintaining_cents": 0,
+                "lines": [],
+                "totals": {
+                    "adjusted_bank_cents": 0,
+                    "adjusted_book_cents": 0,
+                    "difference_cents": 0,
+                    "balanced": true
+                },
+                "predecessor_id": 0,
+                "legacy_id": null,
+                "actor_id": 1,
+                "reason": "Synthetic month-end reconciliation",
+                "captured_at": "2026-12-03T10:37:32+08:00",
+                "book_completeness": "VERIFIED_FROM_OPENING",
+                "certified": false,
+                "closed_at": "2026-12-03T10:37:32+08:00"
+            },
+            "closed": true,
+            "snapshot_id": 35
+        },
+        "closed period rejects backdated bank download": true,
+        "audited bank reopening retains snapshot": {
+            "version_id": 36,
+            "draft": {
+                "schema": 2,
+                "report_version": "0.2.456-development-R2",
+                "status": "REOPENED",
+                "bank_account_id": 900,
+                "period": "2026-11",
+                "statement_cents": 0,
+                "book_cents": 0,
+                "statement_evidence": "SYNTHETIC-NOV-STATEMENT",
+                "book_evidence": "SERVER_ACCOUNT_LEDGER_FROM_OPENING_33",
+                "opening_version_id": 33,
+                "maintaining_cents": 0,
+                "lines": [],
+                "totals": {
+                    "adjusted_bank_cents": 0,
+                    "adjusted_book_cents": 0,
+                    "difference_cents": 0,
+                    "balanced": true
+                },
+                "predecessor_id": 34,
+                "legacy_id": null,
+                "actor_id": 1,
+                "reason": "Synthetic audit-approved reopening for regression test",
+                "captured_at": "2026-12-03T10:37:32+08:00",
+                "book_completeness": "VERIFIED_FROM_OPENING",
+                "certified": false,
+                "closed_at": "2026-12-03T10:37:32+08:00",
+                "reopened_at": "2026-12-03T10:37:32+08:00"
+            },
+            "closed": false,
+            "historical_snapshots_preserved": true
+        },
+        "void scenario PR": {
+            "id": 8,
+            "transaction_id": 8,
+            "status": "DRAFT",
+            "total": "100.00"
+        },
+        "void scenario PR numbered": {
+            "id": 8,
+            "number": "2026-12-0008"
+        },
+        "void scenario DV": {
+            "id": 7,
+            "type": "DIRECT",
+            "status": "DRAFT",
+            "gross": "100.00",
+            "net": "100.00"
+        },
+        "failed finalization rolls back journal numbering and leaf": true,
+        "void scenario finalized": {
+            "id": 7,
+            "number": "2026-12-0007",
+            "document_date": "2026-12-02",
+            "gross": "100.00",
+            "net": "100.00",
+            "check_id": 8,
+            "check_number": "990008",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "unsigned unusable check and DV void": {
+            "id": 7,
+            "status": "CANCELLED",
+            "number": "2026-12-0007"
+        },
+        "paid DV void rejected": true,
+        "foreign School financial write rejected": true,
+        "second school PR": {
+            "id": 9,
+            "transaction_id": 9,
+            "status": "DRAFT",
+            "total": "100.00"
+        },
+        "second school PR finalized": {
+            "id": 9,
+            "number": "2026-12-0001"
+        },
+        "school document counters isolated": true,
+        "current financial totals reconcile": true,
+        "synthetic retained-tax policy revision": true,
+        "retained-tax procurement PR": {
+            "id": 10,
+            "transaction_id": 10,
+            "status": "DRAFT",
+            "total": "500.00"
+        },
+        "retained-tax procurement PR numbered": {
+            "id": 10,
+            "number": "2026-12-0009"
+        },
+        "retained-tax procurement RFQ": {
+            "id": 5,
+            "number": "2026-12-0005",
+            "issued_at": "2026-12-01"
+        },
+        "retained-tax procurement quote": {
+            "id": 5
+        },
+        "retained-tax procurement award": {
+            "id": 5,
+            "number": "2026-12-0005"
+        },
+        "retained-tax procurement PO": {
+            "id": 5,
+            "number": "2026-12-0005"
+        },
+        "retained-tax procurement IAR": {
+            "id": 7,
+            "number": "2026-12-0006",
+            "auto_registered_property_units": 0,
+            "property_review_required": 0,
+            "deferred_property_iar_lines": []
+        },
+        "retained-tax DV draft": {
+            "id": 8,
+            "type": "REGULAR",
+            "status": "DRAFT",
+            "gross": "500.00",
+            "net": "475.00"
+        },
+        "retained-tax DV finalized": {
+            "id": 8,
+            "number": "2026-12-0008",
+            "document_date": "2026-12-02",
+            "gross": "500.00",
+            "net": "475.00",
+            "check_id": 9,
+            "check_number": "990009",
+            "check_status": "ASSIGNED_FOR_PRINTING"
+        },
+        "retained-tax check SIGNED": {
+            "id": 9,
+            "status": "SIGNED"
+        },
+        "retained-tax check RELEASED": {
+            "id": 9,
+            "status": "RELEASED"
+        },
+        "retained-tax check CLEARED": {
+            "id": 9,
+            "status": "CLEARED"
+        },
+        "retained tax confirmation is not bank credit or remittance": {
+            "component_id": 2,
+            "state": "CONFIRMED_CREDIT"
+        },
+        "duplicate retained confirmation rejected": true,
+        "race 1 PR": {
+            "id": 11,
+            "transaction_id": 11,
+            "status": "DRAFT",
+            "total": "10.00"
+        },
+        "race 1 PR finalized": {
+            "id": 11,
+            "number": "2026-12-0010"
+        },
+        "race 1 DV": {
+            "id": 9,
+            "type": "DIRECT",
+            "status": "DRAFT",
+            "gross": "10.00",
+            "net": "10.00"
+        },
+        "race 2 PR": {
+            "id": 12,
+            "transaction_id": 12,
+            "status": "DRAFT",
+            "total": "10.00"
+        },
+        "race 2 PR finalized": {
+            "id": 12,
+            "number": "2026-12-0011"
+        },
+        "race 2 DV": {
+            "id": 10,
+            "type": "DIRECT",
+            "status": "DRAFT",
+            "gross": "10.00",
+            "net": "10.00"
+        },
+        "concurrent physical leaf exactly one committed winner": [
+            {
+                "status": "FINALIZED",
+                "result": {
+                    "id": 9,
+                    "number": "2026-12-0009",
+                    "document_date": "2026-12-02",
+                    "gross": "10.00",
+                    "net": "10.00",
+                    "check_id": 10,
+                    "check_number": "990010",
+                    "check_status": "ASSIGNED_FOR_PRINTING"
+                }
+            },
+            {
+                "status": "REJECTED",
+                "code": 409,
+                "error": "Next available physical serial changed. Refresh and compare with the actual checkbook."
+            }
+        ]
+    }
+}

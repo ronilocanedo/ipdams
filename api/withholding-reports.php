@@ -213,8 +213,8 @@ try {
         wrRender($data,$org);
     }
     header('Content-Type: text/csv; charset=UTF-8');header('Content-Disposition: attachment; filename="IPDAMS_Withholding_'.date('Ymd').'.csv"');
-    $out=fopen('php://output','wb');fputcsv($out,['School','DV','Date','Payee','Fund','ATC','Gross DV','Withheld','Disposition','Status','Legacy matched','Legacy unmatched confirmed','Receipt / remittance ref','JEV','Fiscal year']);
-    foreach($data['rows'] as $r)fputcsv($out,array_map('wrCsvCell',[$r['school_name'],$r['dv_number'],$r['document_date'],$r['payee'],$r['fund_code'],$r['atc_code'],$r['dv_gross'],$r['amount'],$r['disposition'],$r['report_status'],$r['applied_amount'],$r['remaining_amount'],$r['division_receipt']??$r['remittance_reference']??'',$r['jev_reference']??'',$r['fiscal_year']]));
+    $out=fopen('php://output','wb');fputcsv($out,['School','DV','Date','Payee','Fund','ATC','Gross DV','Withheld','Disposition','Status','Legacy matched','Legacy unmatched confirmed','Receipt / remittance ref','JEV','Fiscal year'],',','"','\\');
+    foreach($data['rows'] as $r)fputcsv($out,array_map('wrCsvCell',[$r['school_name'],$r['dv_number'],$r['document_date'],$r['payee'],$r['fund_code'],$r['atc_code'],$r['dv_gross'],$r['amount'],$r['disposition'],$r['report_status'],$r['applied_amount'],$r['remaining_amount'],$r['division_receipt']??$r['remittance_reference']??'',$r['jev_reference']??'',$r['fiscal_year']]),',','"','\\');
     fclose($out);exit;
 }catch(DomainError $e){http_response_code($e->status);header('Content-Type: text/plain; charset=UTF-8');echo $e->getMessage();}
 catch(Throwable $e){http_response_code(500);header('Content-Type: text/plain; charset=UTF-8');error_log('IPDAMS withholding report: '.get_class($e).' '. $e->getMessage());echo 'Withholding report unavailable; finance review required.';}

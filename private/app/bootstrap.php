@@ -73,8 +73,9 @@ function currentUser(PDO $db): array {
     // Each PHP entrypoint calls currentUser(); compare the login credential epoch
     // with the current password hash on every authenticated request. A password
     // reset invalidates all *other* sessions for that account on their next request.
-    $u=one($db,'SELECT id,email,full_name,role,active,password_hash FROM users WHERE id=?',[(int)$_SESSION['uid']]);
+    $u=one($db,'SELECT * FROM users WHERE id=?',[(int)$_SESSION['uid']]);
     demand($u!==null&&(int)$u['active']===1,'Session expired',401);
+    demand((int)($_SESSION['identity_version']??0)===(int)($u['identity_version']??0),'Account changed. Sign in again.',401);
     $expected=ipdamsCredentialStamp((string)$u['password_hash']);
     demand(is_string($_SESSION['credential_stamp']??null) &&
         hash_equals($expected,$_SESSION['credential_stamp']),
@@ -90,6 +91,7 @@ function currentUser(PDO $db): array {
             'Change the temporary password before accessing IPDAMS records',403);
     }
     unset($u['password_hash']); // Never include credential hashes in API/domain user payloads.
+    $u=array_intersect_key($u,array_flip(['id','email','full_name','role','active','username','identity_version']));
     maintenanceGuard($db,$u); // Global lock: all entrypoints using currentUser(), not UI-only.
     return $u;
 }

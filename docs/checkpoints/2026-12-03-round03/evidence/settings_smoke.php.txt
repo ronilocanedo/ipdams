@@ -1,0 +1,1 @@
+PASS settings update policy: 4 ordinary allowed, 5 critical allowed/review-gated, 12 blocked; server and UI acknowledgement guards present

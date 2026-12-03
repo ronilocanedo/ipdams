@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/ronilocanedo/ipdams",
+  "branch": "develop/v0.2.469-management-workspace",
+  "head": "9d6bc9b7ca8fcf5348cac5c79d8d2dda7d86fc11",
+  "stable_main": "6532cc6f2cc99025a687abf33e3915933d678df7",
+  "base_files": [
+    {
+      "path": "api/index.php",
+      "sha256": "dad7439ab58b9266c391e866b335a2a1431260f4a0456a461d4c9c7c83fff886"
+    },
+    {
+      "path": "api/property-transfer-intake.php",
+      "sha256": "2b9b2f1262830dbf1e38453ecdeeadedfd4c5110d4caac1cec85c131fb922a1f"
+    },
+    {
+      "path": "api/withholding-reports.php",
+      "sha256": "2b92cfc767e4028b857abea5541b21a9996c29d1ee46d2779a98e3bc74ed672c"
+    },
+    {
+      "path": "assets/app.js",
+      "sha256": "33355a319c5215b4a8ea5ac918f60f3befb3dc57c42cee185c10b2f6417d26a6"
+    },
+    {
+      "path": "assets/organization-tabs.css",
+      "sha256": "29fcea41e754481fd0d2b471819e7512f6eb6ff295ce16ede3bc24abcb7b5a8f"
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "sha256": "4c2b6b8dbd547d30b9088dd96516ae00a080de7035221f41f72b1789fa2eb62c"
+    },
+    {
+      "path": "private/app/Domain.php",
+      "sha256": "66ffaf29db42dfe7fd3ee067303bf7960c7ae068b2477580fea5afe9968805c7"
+    },
+    {
+      "path": "private/app/PropertyTransferAcceptance.php",
+      "sha256": "7880acfc0ee1be0065e26fc65619894e29eb20b134e5ec606157ac2107ac3859"
+    },
+    {
+      "path": "private/app/TravelWorkflow.php",
+      "sha256": "334a068155d56933ff23de9ff2c9d4dd62ea56a259e02e3c03d33371a418c56d"
+    },
+    {
+      "path": "private/app/bootstrap.php",
+      "sha256": "3c5e9ceebf02668704b6a8761c4d0d84bf70fcc6090e6524d3a83ca7dfbd35ae"
+    }
+  ],
+  "input_zip_sha256": "0de9b5a0d101fecd808a0a908d1465455520f64f19a4c2266fb3e823f1a95386"
+}

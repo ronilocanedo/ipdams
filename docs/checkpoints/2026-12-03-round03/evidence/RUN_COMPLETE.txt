@@ -1,0 +1,1 @@
+PASS complete fresh synthetic lifecycle, print/export, integrity and restore run

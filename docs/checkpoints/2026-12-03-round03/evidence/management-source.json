@@ -1,0 +1,45 @@
+{
+  "scope": "Actual full app.js evaluated with DOM/React state mocks; not authenticated browser coverage",
+  "results": [
+    {
+      "name": "Actual source: create clears selected school and credentials",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source: Division cannot open direct reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source: unknown dialog rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source rejects hierarchy response after session invalidation",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source rejects hierarchy response after scope round-trip",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source rejects hierarchy response after same-user logout/login",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source rejects hierarchy response after role revocation",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source ignores out-of-order response",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source rejects wrong-target reset before API call",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual source discards stale successful write callback",
+      "status": "PASS"
+    }
+  ]
+}

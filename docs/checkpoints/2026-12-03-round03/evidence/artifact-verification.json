@@ -1,0 +1,325 @@
+{
+  "results": [
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves account_employee_links"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves accountability_documents"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves accountability_movement_links"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves advances"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves asset_movements"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves assets"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves attachments"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves audit_events"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves awards"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves bac_members"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves bac_terms"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves bank_accounts"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves bank_reconciliation_sources"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves bank_reconciliations"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves checkbook_leaves"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves checks"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves configuration_versions"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves departments"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves disbursement_vouchers"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves document_counters"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves document_links"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves document_registry"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves document_versions"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves dv_accounting_versions"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves dv_allocation_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves employee_assignments"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves employees"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves finance_allocation_events"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves finance_allocation_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves finance_allocation_sets"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves fund_events"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves funds"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves iar_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves iars"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves idempotency_keys"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves inventory_lots"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves item_account_mappings"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves item_catalog"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves organizations"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves password_reset_attempts"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves password_reset_requests"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves payment_events"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves po_amendments"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves po_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves pr_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves procurement_transactions"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves purchase_orders"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves purchase_requests"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves quote_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves reconciliation_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves requisition_issue_slips"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves rfqs"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves ris_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves school_tax_transfer_components"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves school_tax_transfers"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves stock_events"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves supplier_atcs"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves supplier_quotes"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves suppliers"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves tax_atcs"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves tax_disposition_events"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves tax_rate_versions"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves textbook_batches"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves textbook_movements"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves textbook_titles"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves travel_claim_expense_review_versions"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves travel_claim_expense_reviews"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves travel_dv_accounting_approvals"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves travel_dv_claim_links"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves travel_itinerary_plan_versions"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves travel_itinerary_plans"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves uacs_accounts"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves units"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves user_organization_scopes"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves users"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves voucher_accounting_lines"
+    },
+    {
+      "status": "PASS",
+      "name": "Read-only print/export preserves withholding_components"
+    },
+    {
+      "status": "PASS",
+      "name": "Valid OOXML package and XML AR-Word.docx"
+    },
+    {
+      "status": "PASS",
+      "name": "Valid OOXML package and XML PR-XLSX.xlsx"
+    },
+    {
+      "status": "PASS",
+      "name": "Valid OOXML package and XML TA-Word.docx"
+    }
+  ],
+  "scope": "Every synthetic database table unchanged by reporting; all exported OOXML parts parsed with DTD prohibited"
+}

@@ -1,0 +1,94 @@
+{
+  "status": "SYNTHETIC_CURRENT_CONTRACT_QA_PASS_OWNER_ACCEPTANCE_PENDING",
+  "fresh_suites": [
+    {
+      "file": "financial-prints.json",
+      "pass": 82,
+      "fail": 0
+    },
+    {
+      "file": "financial-ui-prints.json",
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "file": "artifact-verification.json",
+      "pass": 80,
+      "fail": 0
+    },
+    {
+      "file": "identity-database.json",
+      "pass": 34,
+      "fail": 0
+    },
+    {
+      "file": "management-source.json",
+      "pass": 10,
+      "fail": 0
+    }
+  ],
+  "lifecycle_successful_steps": 153,
+  "full_synthetic_restore_tables": 77,
+  "prior_management_and_rule_evidence": [
+    {
+      "file": "identity-database.json",
+      "scope": "Actual AccountIdentity, Domain and authenticated API against disposable synthetic MariaDB; no finance workflow regression",
+      "pass": 34,
+      "fail": 0
+    },
+    {
+      "file": "management-source.json",
+      "scope": "Actual full app.js evaluated with DOM/React state mocks; not authenticated browser coverage",
+      "pass": 10,
+      "fail": 0
+    },
+    {
+      "file": "management-browser.json",
+      "scope": "Actual React Chromium desktop/mobile with intercepted synthetic API responses. Does not establish HTTP authorization or database integration.",
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "file": "management-live.json",
+      "scope": "Actual app, authenticated PHP HTTP and disposable MariaDB; no intercepted API responses",
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "file": "report-rules.json",
+      "scope": "Executed current pure report, date, bank, textbook and travel rules; not full financial transaction or print-export acceptance",
+      "pass": 21,
+      "fail": 0
+    },
+    {
+      "file": "management-web-fixture.txt",
+      "pass": 24,
+      "fail": 0,
+      "scope": "Empty source-based list contracts, actual reviewer/custodian/identity/history services and scoped legacy reconciliation"
+    },
+    {
+      "file": "recovered-financial-rules.json",
+      "pass": 32,
+      "fail": 0,
+      "scope": "Unchanged recovered pure financial-rule tests against current source"
+    }
+  ],
+  "other_fresh_checks": {
+    "php_unit": 9,
+    "settings_policy_cases": 21,
+    "php_lint_files": 19,
+    "report_rules": 21,
+    "management_fixture": 24,
+    "javascript_syntax": "PASS",
+    "git_whitespace": "PASS with cr-at-eol"
+  },
+  "legacy_integration": "Prior failed precondition; superseded by current-contract suite, not passing",
+  "limitations": [
+    "Reconstructed schema, not production parity",
+    "No interrupted installer rollback or production acceptance",
+    "Provisional synthetic cash report classification/reconciliation warnings remain",
+    "Report render/access tests do not certify accounting balances or all pagination variants",
+    "Existing legacy recovery security and ambiguous historical identity issues require owner review"
+  ],
+  "historical_and_exploratory_evidence_not_current_acceptance": true
+}

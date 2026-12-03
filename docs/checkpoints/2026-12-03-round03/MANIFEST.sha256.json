@@ -1,0 +1,1242 @@
+[
+  {
+    "path": "BASE.json",
+    "bytes": 1734,
+    "sha256": "22f70b35cd39156e81530ac82b7201cfac72b6073f9619dc01f3dc5da15a23a8"
+  },
+  {
+    "path": "changes.patch",
+    "bytes": 324583,
+    "sha256": "bbf9f209bc35bdd11d96037fcbca0ec13543e0eafd6f7003bd0884f6c6e7b2cb"
+  },
+  {
+    "path": "DEVELOPMENT_HANDOFF.md",
+    "bytes": 8704,
+    "sha256": "e047e696f1e7ae7f1b3e4032c209f0b825af11e86007a2ca06f71766765a0e32"
+  },
+  {
+    "path": "evidence/backup-restore.txt",
+    "bytes": 668,
+    "sha256": "475b9d60003de9870ca01769f2304c645494eca9d94e40a39ccf657c9e748c4d"
+  },
+  {
+    "path": "evidence/failure-desktop.png",
+    "bytes": 160375,
+    "sha256": "583a41907fb674d1e3908b30a7462601ecce598cd992868645dbf690c0e98fa8"
+  },
+  {
+    "path": "evidence/failure-mobile.png",
+    "bytes": 64874,
+    "sha256": "4bba5d7f37f35ba271aabf45e3dc1c2a54d12d023f3879b40ab19161f2d4228c"
+  },
+  {
+    "path": "evidence/financial-exploratory/Actual-APP.pdf",
+    "bytes": 39907,
+    "sha256": "a9017119f32312523ee528451259b9e149904ef0995237e112fb787ac1957105"
+  },
+  {
+    "path": "evidence/financial-exploratory/Actual-APP.png",
+    "bytes": 135900,
+    "sha256": "ec758002395749c6016d7ad6ef2ff073c54b453ffe26feffe1a6631b08617c26"
+  },
+  {
+    "path": "evidence/financial-exploratory/after-prints.json",
+    "bytes": 10601,
+    "sha256": "22aa8b99dd75fbe8c62d51ab2ff9ceae241a974e43febac1d9166cb4efdb7212"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix45-desktop.pdf",
+    "bytes": 32738,
+    "sha256": "24fc3ba8912df51e70dc6c82488909bcb555141247f2074fc070fe308b4bc136"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix45-desktop.png",
+    "bytes": 49123,
+    "sha256": "2d3abe801ab26885faa8ded918e5c3e1a00ab15ea04b4fe741257ff45231f5b0"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix45-mobile.pdf",
+    "bytes": 32738,
+    "sha256": "482e94daf0665859fa9e70373479b223864584a22ad84a9baa5bfc5c2816d898"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix45-mobile.png",
+    "bytes": 44552,
+    "sha256": "749d3f0301ba421802426a9c92fe9f85fb35e40067e04209f963fc66cd92870d"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix47-desktop.pdf",
+    "bytes": 22584,
+    "sha256": "f29fc5df852db4f995a9fab30e666a63a9f0b7f757304d438a0aaf3693c9315f"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix47-desktop.png",
+    "bytes": 78029,
+    "sha256": "4a3f2c682eaf6a7175e9a12d351f5ad6ba95d98ae8186567fa23c003da48a221"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix47-mobile.pdf",
+    "bytes": 22584,
+    "sha256": "e162fefedb967162e4cee4ba1ec8ad52ba7de640962add252f3f29abba1cde94"
+  },
+  {
+    "path": "evidence/financial-exploratory/Appendix47-mobile.png",
+    "bytes": 69301,
+    "sha256": "34da89e73d323095ea2fdd228d78807341528363c9806e0d80af2e7eee602ea2"
+  },
+  {
+    "path": "evidence/financial-exploratory/AR-print.pdf",
+    "bytes": 33990,
+    "sha256": "0b8f110974bbe4310b2f1ef2bf44bbe9ab50e38b8cb99dc0d0c8c3b2658eacc0"
+  },
+  {
+    "path": "evidence/financial-exploratory/AR-print.png",
+    "bytes": 86170,
+    "sha256": "ec3a6b70ae06168b97b7a557397c8399c11103559e4d86d4261e0b839e071b3f"
+  },
+  {
+    "path": "evidence/financial-exploratory/AR-Word.docx",
+    "bytes": 3308,
+    "sha256": "def8d21cabc7e2a8dbda2609010b7f9e6bab9585b1cc39df0f942543f62366d9"
+  },
+  {
+    "path": "evidence/financial-exploratory/AWARD-ABSTRACT.pdf",
+    "bytes": 34508,
+    "sha256": "fcc6365273cb54a19038650a1d3b10be7dba537bb1a25f0a527c5466ae946a9a"
+  },
+  {
+    "path": "evidence/financial-exploratory/AWARD-RESOLUTION.pdf",
+    "bytes": 38685,
+    "sha256": "e2e9609c3541835810cb7833540a75aafe1d9a800e1ae84b117effc58f69a1e2"
+  },
+  {
+    "path": "evidence/financial-exploratory/before-prints.json",
+    "bytes": 10601,
+    "sha256": "22aa8b99dd75fbe8c62d51ab2ff9ceae241a974e43febac1d9166cb4efdb7212"
+  },
+  {
+    "path": "evidence/financial-exploratory/Cash-A35.pdf",
+    "bytes": 56145,
+    "sha256": "b1d48dae28a87661a75fc86233d51122ec1f7a6f190fdc6a44ccd2f418bde5b5"
+  },
+  {
+    "path": "evidence/financial-exploratory/Cash-A40.pdf",
+    "bytes": 57254,
+    "sha256": "fe521dc1bc597f9eee115d394d8bff0a165a9a686c752c97495875b4d26ae6f1"
+  },
+  {
+    "path": "evidence/financial-exploratory/Cash-A43.pdf",
+    "bytes": 56499,
+    "sha256": "e1cac4f9d38632e087809ce77ec9be889df7e3c84df7391ac3c3b22f933be83a"
+  },
+  {
+    "path": "evidence/financial-exploratory/Cash-A43.png",
+    "bytes": 125763,
+    "sha256": "1518d7114574ab1a48cfe475372faac4861fdd9a88401f642abab9e30de23da6"
+  },
+  {
+    "path": "evidence/financial-exploratory/Cash-A67.pdf",
+    "bytes": 50955,
+    "sha256": "4b949c739486cb2b46a9652a2130d4b1987dde72d171fe2a0746f21f07b05513"
+  },
+  {
+    "path": "evidence/financial-exploratory/Cash-A80.pdf",
+    "bytes": 55634,
+    "sha256": "4861e96a142afb38bd05381ade414f2623bcfdf68f47251884b9381008560680"
+  },
+  {
+    "path": "evidence/financial-exploratory/Cash-S1.pdf",
+    "bytes": 50969,
+    "sha256": "4c7059873b681fa2610caf2c56708d45d9c9fa86474ebe0596ba753cc2af2855"
+  },
+  {
+    "path": "evidence/financial-exploratory/DV-direct-DV-finalized-with-assigned-physical-check.pdf",
+    "bytes": 43664,
+    "sha256": "e2898e7a063a879abf35c1f0fd57e6d80cfd254632f2b2e994923d3bfc87b0ae"
+  },
+  {
+    "path": "evidence/financial-exploratory/DV-direct-DV-finalized-with-assigned-physical-check.png",
+    "bytes": 103243,
+    "sha256": "5034b745ed08a4e4ba3f4865a9737bfed7440a160d8b91deb208444df89a42b7"
+  },
+  {
+    "path": "evidence/financial-exploratory/DV-regular-taxable-DV-finalized.pdf",
+    "bytes": 45960,
+    "sha256": "3d747cc18fc29d21710f29ff33032559ebd58662030a1b2cf6423b2e3493c52c"
+  },
+  {
+    "path": "evidence/financial-exploratory/DV-reimbursement-DV-finalized.pdf",
+    "bytes": 43742,
+    "sha256": "b45b3f641c73b9dc8c58b7051e86c9fe4bdfafc0e177aabb449ce524fd6713e8"
+  },
+  {
+    "path": "evidence/financial-exploratory/employee-consolidated-DV-finalized.pdf",
+    "bytes": 43504,
+    "sha256": "bf2225626ad3f791ab1c28ff80efafc23c79fa6598b5d54889205086f9365b28"
+  },
+  {
+    "path": "evidence/financial-exploratory/financial-prints-before-environment-fix.json",
+    "bytes": 6179,
+    "sha256": "73c54fe40e7fbdeb0f526b7ebe14b8d98bc55c3d73cb7de9503e2dba794245e4"
+  },
+  {
+    "path": "evidence/financial-exploratory/financial-prints.json",
+    "bytes": 10976,
+    "sha256": "22b3f071970e082a504d8063de52e82eb28dfd5f26efa63e396a0b56c232dbdf"
+  },
+  {
+    "path": "evidence/financial-exploratory/financial-state.json",
+    "bytes": 22441,
+    "sha256": "fd0ee4b8ae882cc977147e0c4c75a98df29d284a7b3e57813abaa8808ecc0c7e"
+  },
+  {
+    "path": "evidence/financial-exploratory/financial-ui-prints.json",
+    "bytes": 395,
+    "sha256": "cecadb51a5bc0acb913ed60c5ee7770d450aef12231d5920bae7edc16daac3b2"
+  },
+  {
+    "path": "evidence/financial-exploratory/IAR-first-partial-IAR-received.pdf",
+    "bytes": 42955,
+    "sha256": "c88795e4fc7695646e828702f15f50655d86b2598d0b9b07153dfccb0e193efc"
+  },
+  {
+    "path": "evidence/financial-exploratory/ICS-ICS-issued.pdf",
+    "bytes": 34222,
+    "sha256": "8043b952369ad7725d87638cb4ec55c226f7728cdda6ac72614854dfa07036cb"
+  },
+  {
+    "path": "evidence/financial-exploratory/identity-database.json",
+    "bytes": 17436,
+    "sha256": "1bbb4b2a483792d5aecf4c0f7e024ea3d9bc993421f6a2058d6b482afbca8086"
+  },
+  {
+    "path": "evidence/financial-exploratory/lifecycle-progress.txt",
+    "bytes": 31869,
+    "sha256": "7c5465396dbd53648372e621ae577a40826867965194522c475a4e7f6b4f4396"
+  },
+  {
+    "path": "evidence/financial-exploratory/management-web-fixture.txt",
+    "bytes": 5572,
+    "sha256": "43b73cba0d8857e60337c445512e381fcd4e9ac313181ff8679db14891127f0e"
+  },
+  {
+    "path": "evidence/financial-exploratory/Monthly-issuances.pdf",
+    "bytes": 32959,
+    "sha256": "175165eb9e231d21b33cd92cf9270710d5a6c7fdd62f8c6eda0f6acd81d7db6d"
+  },
+  {
+    "path": "evidence/financial-exploratory/PAR-PAR-issued.pdf",
+    "bytes": 23735,
+    "sha256": "3de071fdb998f981a2579335e98a4f02cf57e19c18e846c94501ae5e34e59348"
+  },
+  {
+    "path": "evidence/financial-exploratory/php-before-image-correction.txt",
+    "bytes": 26027,
+    "sha256": "4c7c77df2fbaf5382b200cc673c5c9f74ef7c76415490fdb26d8780de47aca98"
+  },
+  {
+    "path": "evidence/financial-exploratory/php-exploratory-server.txt",
+    "bytes": 136426,
+    "sha256": "c46b5ad891a51c1de695160a7e727f2174a3c933c45bdfa9f940df4c64eaaca3"
+  },
+  {
+    "path": "evidence/financial-exploratory/PO-PO-issued.pdf",
+    "bytes": 35674,
+    "sha256": "fd2811259e05419ae7ae0bee29818ff140319560e43c614f2cc5883ac9033e44"
+  },
+  {
+    "path": "evidence/financial-exploratory/PR-direct-PR-finalized.pdf",
+    "bytes": 44409,
+    "sha256": "eb51998bcfe54b1c8637fcb4151e281909d766351c82a629d04f43a0e27dac7e"
+  },
+  {
+    "path": "evidence/financial-exploratory/PR-XLSX.xlsx",
+    "bytes": 3970,
+    "sha256": "93b7c8e45b26b4cacb0b65635f6bbd3ade05fe537b0ab8a9e65af68d861c18a8"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A1.pdf",
+    "bytes": 28029,
+    "sha256": "f390fe767301a7cfeafb2e8b0009be1512d28bb4596d35792199119cc52314a5"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A10.pdf",
+    "bytes": 26562,
+    "sha256": "2e8ba4af3d27d825df0d055f2aa12ed02d660225e8a667919454507e992e1be5"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A4.pdf",
+    "bytes": 28173,
+    "sha256": "c88beb155848bfc66ebbc923660b89f48900d5db5d18cbebcd71c90cb457351e"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A5.pdf",
+    "bytes": 25725,
+    "sha256": "598851755bad0232d3269c18d27eeadb13ae0b8bf18b1e176897fc97e6433ad9"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A6.pdf",
+    "bytes": 26403,
+    "sha256": "08bf2a58ca14dcfabb16a48e22bf7cc22495eb5b5cc3ed546b9c4629fff10ef9"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A7.pdf",
+    "bytes": 28092,
+    "sha256": "19df2f439563ab0e566203e392b95a8d78e7eed6765126a96aee1b3fe1379605"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A7.png",
+    "bytes": 101254,
+    "sha256": "7907f13b55b488eb9b0567ef895a2481897774349d64264a067dfb60fdac354c"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A8.pdf",
+    "bytes": 28616,
+    "sha256": "becda68c4ea0566f7c29c4249e753a342c23969bdeb8cbf0538ae2c6ff2e0693"
+  },
+  {
+    "path": "evidence/financial-exploratory/Property-A9.pdf",
+    "bytes": 26280,
+    "sha256": "046056a86e0fe1376cfa8fcb5e4302846a0c09f25fe9f2810afd2c252a2356ed"
+  },
+  {
+    "path": "evidence/financial-exploratory/reimbursement-desktop.png",
+    "bytes": 234345,
+    "sha256": "bc5db9fcee71ea07c853937e3a2c59d040c153d3aed3552b89b0e3ca5bd06a36"
+  },
+  {
+    "path": "evidence/financial-exploratory/reimbursement-mobile.png",
+    "bytes": 198947,
+    "sha256": "86c9ac91020f102e40bc3542303699a973a9b7e5bea35a80d5241b562a037e7f"
+  },
+  {
+    "path": "evidence/financial-exploratory/RFQ-RFQ-issued.pdf",
+    "bytes": 47911,
+    "sha256": "1d8387faaccedf099fba90c81d8c3b13367998b1d878528086d293d8b067ba3c"
+  },
+  {
+    "path": "evidence/financial-exploratory/RIS-RIS-issue-consumes-stock-once.pdf",
+    "bytes": 35684,
+    "sha256": "1080b4f10ab26172caf91974731df99f51948881b5fb8559ed7ac4134cd2bb86"
+  },
+  {
+    "path": "evidence/financial-exploratory/TA-print.pdf",
+    "bytes": 37844,
+    "sha256": "0e0e3ecd6c54838c234dbfda5498e0adaf62d7eefd796711ce7992272b4f3ff2"
+  },
+  {
+    "path": "evidence/financial-exploratory/TA-Word.docx",
+    "bytes": 3537,
+    "sha256": "388f7353df2a5b704d95bf1290d167fd376289380fb5328a9a8be62e7f78f861"
+  },
+  {
+    "path": "evidence/financial-exploratory/tax-transfer-finalized-without-new-allocation.pdf",
+    "bytes": 43580,
+    "sha256": "6b7a6062052e12ce452cf5043ff87fe0739d12a21fcaa3d087e4ab39ec3866b8"
+  },
+  {
+    "path": "evidence/financial-exploratory/Textbook-itr.pdf",
+    "bytes": 28804,
+    "sha256": "0c1ab8cc839b1160de328833170fd7a1caa866f81f06b9e5de8959a2bbdb35d3"
+  },
+  {
+    "path": "evidence/financial-exploratory/Textbook-ris.pdf",
+    "bytes": 28866,
+    "sha256": "8c75bb4ced5a8dd9e54ea51a362ccba667dd3fb3a48232ce30d2052e9503cccd"
+  },
+  {
+    "path": "evidence/financial-exploratory/travel-DV-finalized.pdf",
+    "bytes": 43408,
+    "sha256": "eae591cee9702293b2c63d101109c9ba2aeae38549845327ed61ee05eabc2f0f"
+  },
+  {
+    "path": "evidence/financial-exploratory/Withholding-CSV.csv",
+    "bytes": 374,
+    "sha256": "a2d3fae18ecc065b2c619019a74135dc452ddcd7d7807302ff68e36a8f1b4298"
+  },
+  {
+    "path": "evidence/financial-exploratory/Withholding.pdf",
+    "bytes": 24729,
+    "sha256": "2399a95a4d2cdddd46d26dce25e8bf033a8bbf45369b550c9ea3386cbc79a07d"
+  },
+  {
+    "path": "evidence/financial-fresh/Actual-APP.pdf",
+    "bytes": 39987,
+    "sha256": "102f369b01748d2bc9a58200d6d3eeb8ac6690d6b67e6498df02a86d82d8bcf8"
+  },
+  {
+    "path": "evidence/financial-fresh/Actual-APP.png",
+    "bytes": 135817,
+    "sha256": "016adb7688de2ea63dffe0fe060eb46a8f795538970bb0065e8a5c9bc7aa81c2"
+  },
+  {
+    "path": "evidence/financial-fresh/after-prints.json",
+    "bytes": 10919,
+    "sha256": "d9900c9eed90e09067b965d3b6cb3a4d10aa2ee06854da725cc1ea7af9f5216f"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix45-desktop.pdf",
+    "bytes": 32738,
+    "sha256": "a11fb10a19dd6564dafa6137946a211fab6e828294f2b9d789925ad95fba98e9"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix45-desktop.png",
+    "bytes": 49123,
+    "sha256": "2d3abe801ab26885faa8ded918e5c3e1a00ab15ea04b4fe741257ff45231f5b0"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix45-mobile.pdf",
+    "bytes": 32738,
+    "sha256": "93db28d511010eb74557f9540fca4a4e626b6629d0bae9aac300ab2cd5da6c31"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix45-mobile.png",
+    "bytes": 44552,
+    "sha256": "749d3f0301ba421802426a9c92fe9f85fb35e40067e04209f963fc66cd92870d"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix47-desktop.pdf",
+    "bytes": 22584,
+    "sha256": "549aa8ad81b01b312474710a70d3eabd0b52bc9a9fa1dc09c782188250a036ee"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix47-desktop.png",
+    "bytes": 78029,
+    "sha256": "4a3f2c682eaf6a7175e9a12d351f5ad6ba95d98ae8186567fa23c003da48a221"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix47-mobile.pdf",
+    "bytes": 22584,
+    "sha256": "0388dd05730dbb5e1f160c424602b6599335d553ac0fcde8940bd1bee3c7a2bf"
+  },
+  {
+    "path": "evidence/financial-fresh/Appendix47-mobile.png",
+    "bytes": 69301,
+    "sha256": "34da89e73d323095ea2fdd228d78807341528363c9806e0d80af2e7eee602ea2"
+  },
+  {
+    "path": "evidence/financial-fresh/AR-print.pdf",
+    "bytes": 33990,
+    "sha256": "349986f3adcc63cde88f2c1986eceb6ea1aa0f2b0138fb58800f61ccb3832a6b"
+  },
+  {
+    "path": "evidence/financial-fresh/AR-print.png",
+    "bytes": 86170,
+    "sha256": "ec3a6b70ae06168b97b7a557397c8399c11103559e4d86d4261e0b839e071b3f"
+  },
+  {
+    "path": "evidence/financial-fresh/AR-Word.docx",
+    "bytes": 3308,
+    "sha256": "60ad5731ba4f163e692583ea6f4ad99b32b2e07c01bde52e94f20e383255d6eb"
+  },
+  {
+    "path": "evidence/financial-fresh/artifact-verification.json",
+    "bytes": 8717,
+    "sha256": "eb4bb033bfecf145ce13541337860423cfdec392817d43a143001a3c92ed8b86"
+  },
+  {
+    "path": "evidence/financial-fresh/AWARD-ABSTRACT.pdf",
+    "bytes": 34508,
+    "sha256": "72859ab23bdeaccfa358c8ea2208ef6a335ec074c48a59bb34aed1b74f5b64a9"
+  },
+  {
+    "path": "evidence/financial-fresh/AWARD-RESOLUTION.pdf",
+    "bytes": 38685,
+    "sha256": "252544908377603cd757d45227d2ae7e6bd84d59b1073ab633986f5b1edb6b78"
+  },
+  {
+    "path": "evidence/financial-fresh/before-prints.json",
+    "bytes": 10919,
+    "sha256": "d9900c9eed90e09067b965d3b6cb3a4d10aa2ee06854da725cc1ea7af9f5216f"
+  },
+  {
+    "path": "evidence/financial-fresh/Cash-A35.pdf",
+    "bytes": 57024,
+    "sha256": "2e2b9540bdf10b4f247a1fe6825205387eebcda19ae96d4d28f8277f51675648"
+  },
+  {
+    "path": "evidence/financial-fresh/Cash-A40.pdf",
+    "bytes": 57574,
+    "sha256": "1d279c58c1560cc8180e3ef035f2084ef8f6263b32c9c68109015baf2fd194de"
+  },
+  {
+    "path": "evidence/financial-fresh/Cash-A43.pdf",
+    "bytes": 57318,
+    "sha256": "7b0152c8df9eb111fdaae6d9e675e240ed4f3107821d9c9fe64473e13cc5fe9d"
+  },
+  {
+    "path": "evidence/financial-fresh/Cash-A43.png",
+    "bytes": 135520,
+    "sha256": "6e99bd226292fac850df3a04de9bf8d5fa87590392816980ea0d0aee545c39cf"
+  },
+  {
+    "path": "evidence/financial-fresh/Cash-A67.pdf",
+    "bytes": 50863,
+    "sha256": "6891984394af0972078eecdb6d91ce6924206e1bb14953d582aa17c99775b8ed"
+  },
+  {
+    "path": "evidence/financial-fresh/Cash-A80.pdf",
+    "bytes": 55954,
+    "sha256": "ccbccceb2d7b06066c3c6228f15a1ff84b6888a5e701ed122acb7d6f1d3dfac0"
+  },
+  {
+    "path": "evidence/financial-fresh/Cash-S1.pdf",
+    "bytes": 50969,
+    "sha256": "e898ac71841acc37a97d385bfb771d08611607b2f597a8f55751e275ea99c093"
+  },
+  {
+    "path": "evidence/financial-fresh/DV-direct-DV-finalized-with-assigned-physical-check.pdf",
+    "bytes": 43664,
+    "sha256": "e06215d91386330fc40b5de6934d2ace4fd37e5c0600df23a0b2654160074a87"
+  },
+  {
+    "path": "evidence/financial-fresh/DV-direct-DV-finalized-with-assigned-physical-check.png",
+    "bytes": 103243,
+    "sha256": "5034b745ed08a4e4ba3f4865a9737bfed7440a160d8b91deb208444df89a42b7"
+  },
+  {
+    "path": "evidence/financial-fresh/DV-regular-taxable-DV-finalized.pdf",
+    "bytes": 45960,
+    "sha256": "704a86f4840a247fa25f478b1a046e870d23a50dc38bf05541631d8568e2d600"
+  },
+  {
+    "path": "evidence/financial-fresh/DV-reimbursement-DV-finalized.pdf",
+    "bytes": 43742,
+    "sha256": "41537048f3a49b4f8bab13b1abfcbff5f8064a59091b1aaf7cc6eadd8bab6d88"
+  },
+  {
+    "path": "evidence/financial-fresh/employee-consolidated-DV-finalized.pdf",
+    "bytes": 43504,
+    "sha256": "2457b922a0551a7da54dca4c17c0ed6834e9c29c6cfc4bc9ea770abf0e0673db"
+  },
+  {
+    "path": "evidence/financial-fresh/financial-lifecycle.txt",
+    "bytes": 37794,
+    "sha256": "c77070a0eb065f4d55d983fafbaf9e2c3b79f95a1fda5a2014c21654e4e4c84c"
+  },
+  {
+    "path": "evidence/financial-fresh/financial-prints.json",
+    "bytes": 11266,
+    "sha256": "eb77c1472a4c666af4dad1cbd229ab9125266456dc2c8d39f46d562a778751a1"
+  },
+  {
+    "path": "evidence/financial-fresh/financial-state.json",
+    "bytes": 22437,
+    "sha256": "7e7ecdfef8d551eb9cf77cb4b723f819bfec1d95fb7c8ce3545de0205cb71eaa"
+  },
+  {
+    "path": "evidence/financial-fresh/financial-ui-prints.json",
+    "bytes": 395,
+    "sha256": "cecadb51a5bc0acb913ed60c5ee7770d450aef12231d5920bae7edc16daac3b2"
+  },
+  {
+    "path": "evidence/financial-fresh/full-synthetic-restore.json",
+    "bytes": 7464,
+    "sha256": "e4c08f0ff9d7b699ac5da297e38e5159c3071a610d47d4d457e8ca2948e89b59"
+  },
+  {
+    "path": "evidence/financial-fresh/IAR-first-partial-IAR-received.pdf",
+    "bytes": 42955,
+    "sha256": "58b64c90a97c44172d02d9a35513ce76584683e79599739b5115b3b22d930ce3"
+  },
+  {
+    "path": "evidence/financial-fresh/ICS-ICS-issued.pdf",
+    "bytes": 34222,
+    "sha256": "c2d67d421e345a804c8b0deb683ee2888e17f0a090b94f6b252135170d45815c"
+  },
+  {
+    "path": "evidence/financial-fresh/identity-database.json",
+    "bytes": 8717,
+    "sha256": "45c0e95ef4a97cb6d649967662a6ecaf0438b6ffeb61a881ec0834accbac0503"
+  },
+  {
+    "path": "evidence/financial-fresh/lint-php.php.txt",
+    "bytes": 1198,
+    "sha256": "1b07dc7a7457fe69d8823369d3eaa4dfaf3f5766d5d7b88196070925c1b58f29"
+  },
+  {
+    "path": "evidence/financial-fresh/management-source.json",
+    "bytes": 1273,
+    "sha256": "9e78bf4f8e0937eed6f676d388a5872e36b8281fcf9aca49e6c5c516408aa576"
+  },
+  {
+    "path": "evidence/financial-fresh/management-web-fixture.txt",
+    "bytes": 2785,
+    "sha256": "0344bccf569f31720ef25e8f152ded1c2b4e2d3a6ec6f126aa0eb4c535fc58af"
+  },
+  {
+    "path": "evidence/financial-fresh/Monthly-issuances.pdf",
+    "bytes": 33771,
+    "sha256": "9094bd75003d872727b935674d6e953f6877332d50cf2686a809a8ebd4fd72e0"
+  },
+  {
+    "path": "evidence/financial-fresh/PAR-PAR-issued.pdf",
+    "bytes": 23735,
+    "sha256": "8fde716e0b07c3657f218900a817b814d82f43b12937c085dd2e8dd8e22a5983"
+  },
+  {
+    "path": "evidence/financial-fresh/php-server.txt",
+    "bytes": 103101,
+    "sha256": "ac37d501d47e60f476c47cc27a785d9f43a5d35b45e42c0621289565eeb155a7"
+  },
+  {
+    "path": "evidence/financial-fresh/PO-PO-issued.pdf",
+    "bytes": 35674,
+    "sha256": "f82c9198ce25db872909f2718d22e906290b2fab9da9e7f099a97793c2dde771"
+  },
+  {
+    "path": "evidence/financial-fresh/PR-direct-PR-finalized.pdf",
+    "bytes": 44409,
+    "sha256": "cda33f09c2a3637fcc281c3afb4be430b54b9cc64c903a1242d4035507a42718"
+  },
+  {
+    "path": "evidence/financial-fresh/PR-XLSX.xlsx",
+    "bytes": 3970,
+    "sha256": "435e9a756d228fdfe9ce1350d00b8a5e7c69b8ffb6964f82146f50844bf5ca69"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A1.pdf",
+    "bytes": 28112,
+    "sha256": "017943c6767545416ed26646f504729f770068b0e8ac306a6a139f020e3d24a6"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A10.pdf",
+    "bytes": 26644,
+    "sha256": "d0962853e02806c9c13ba048d46eeda1bc50f331811b2ff7eb8b3600475a35ab"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A4.pdf",
+    "bytes": 28255,
+    "sha256": "3833f70d93016fb62d712dc42979252142abfe4b0b75862cfd380c7513450f82"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A5.pdf",
+    "bytes": 25800,
+    "sha256": "6ea6b98932760578bb12c7496499da1471a96279f8a4b3119f2e57e1be820660"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A6.pdf",
+    "bytes": 26485,
+    "sha256": "b91f52ff9748fd1b61ff1680bab0c88b449e654e82dfcfa6c1c377f2e5966ada"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A7.pdf",
+    "bytes": 28091,
+    "sha256": "585a3e3f3bd7bd02ef4ad431930dd89b45b1a911ed2bebbfee592690f859cf10"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A7.png",
+    "bytes": 101311,
+    "sha256": "5268993afc38acbaa8f3e56ed7764f1e8b69ac9577e200a41b86fbf49774e0c6"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A8.pdf",
+    "bytes": 28684,
+    "sha256": "4dc6f14c4792b3e31a964fc1d61d1692faf4855982f7efcb4c0233d2fb2ef88f"
+  },
+  {
+    "path": "evidence/financial-fresh/Property-A9.pdf",
+    "bytes": 26369,
+    "sha256": "8d6135a0f1502862c1c2ac5f28473c1f7ebb5532d6b2e10e93ab56d52f636f04"
+  },
+  {
+    "path": "evidence/financial-fresh/reimbursement-desktop.png",
+    "bytes": 234345,
+    "sha256": "bc5db9fcee71ea07c853937e3a2c59d040c153d3aed3552b89b0e3ca5bd06a36"
+  },
+  {
+    "path": "evidence/financial-fresh/reimbursement-mobile.png",
+    "bytes": 198947,
+    "sha256": "86c9ac91020f102e40bc3542303699a973a9b7e5bea35a80d5241b562a037e7f"
+  },
+  {
+    "path": "evidence/financial-fresh/report-rules.php.txt",
+    "bytes": 2635,
+    "sha256": "e13d78b2f03d1384a3081c7f79b7024d9bb83b453623ec6405541892a4829579"
+  },
+  {
+    "path": "evidence/financial-fresh/retained-tax-DV-finalized.pdf",
+    "bytes": 45981,
+    "sha256": "87515fe5aa3564d097c17d5e7e9b9c0d46b31d5ab6f93bb49170610413807389"
+  },
+  {
+    "path": "evidence/financial-fresh/RFQ-RFQ-issued.pdf",
+    "bytes": 47911,
+    "sha256": "4436ef330f6b0472bbd2be35be36f508229e3ff3dee4413b5b19677ae6df302d"
+  },
+  {
+    "path": "evidence/financial-fresh/RIS-RIS-issue-consumes-stock-once.pdf",
+    "bytes": 35684,
+    "sha256": "27b5152e4ffc4a613bd3196a0b5c56c0b643296bea5e4c99e4dd9c0f32700023"
+  },
+  {
+    "path": "evidence/financial-fresh/RUN_COMPLETE.txt",
+    "bytes": 82,
+    "sha256": "40131cb8a166552508a9f48bff70269b6dd82c8a6908c93e9da1982537c032d5"
+  },
+  {
+    "path": "evidence/financial-fresh/settings_smoke.php.txt",
+    "bytes": 140,
+    "sha256": "3792b8bd228756294d732b142fef52bf3a4ea68e25841617eb31bd10b8171b3b"
+  },
+  {
+    "path": "evidence/financial-fresh/static-validation.txt",
+    "bytes": 77,
+    "sha256": "4c6762bb3a0bea492acb16aec1ad48b7a6dac53b07c9484d7f7f86feafb3c506"
+  },
+  {
+    "path": "evidence/financial-fresh/TA-print.pdf",
+    "bytes": 37844,
+    "sha256": "92b4b10730128b2bb3fa21281a9b509d5f007634e8258583d29295334b0af3d4"
+  },
+  {
+    "path": "evidence/financial-fresh/TA-Word.docx",
+    "bytes": 3537,
+    "sha256": "7c74843a1ddf5ff9a680c3dfba0caf138932c5cab58649c4348668912810bd27"
+  },
+  {
+    "path": "evidence/financial-fresh/tax-transfer-finalized-without-new-allocation.pdf",
+    "bytes": 43580,
+    "sha256": "c66c52c63d21020ac2bf72895a9c2a7bd3ab90aabcaf776680dae98ec47d716f"
+  },
+  {
+    "path": "evidence/financial-fresh/Textbook-itr.pdf",
+    "bytes": 28804,
+    "sha256": "0bf256123b775a4361bb682d2ae0aa5369f409c3123fdd08f391080a558e2210"
+  },
+  {
+    "path": "evidence/financial-fresh/Textbook-ris.pdf",
+    "bytes": 28866,
+    "sha256": "5ca3d7fd813c0da3290005a9f032f3c43367b3852ed061ca2e6ba63131393ccd"
+  },
+  {
+    "path": "evidence/financial-fresh/travel-DV-finalized.pdf",
+    "bytes": 43408,
+    "sha256": "af736c386eb6e867f312ac6799bfdcc0cc0d317c7b19452b4a41f4c03b4786cf"
+  },
+  {
+    "path": "evidence/financial-fresh/unit.php.txt",
+    "bytes": 321,
+    "sha256": "d8bd783befdccaa406ac8307e196abcbf7dd4af694439e85a16b4c933f31eae0"
+  },
+  {
+    "path": "evidence/financial-fresh/Withholding-CSV.csv",
+    "bytes": 531,
+    "sha256": "539c51f28c818554e42c30ec8a58ab3c32b2165ed2ddb2ff4436bb657df59fb9"
+  },
+  {
+    "path": "evidence/financial-fresh/Withholding.pdf",
+    "bytes": 25383,
+    "sha256": "b011cbf3947ed8b6761ad49da6956d65d2cc7cf2677b73530856e585e6ce0365"
+  },
+  {
+    "path": "evidence/financial-fresh-run.txt",
+    "bytes": 12233,
+    "sha256": "eec910c9276200561117fe99aa08d0a5aa204295e3d382e8c0e351ff7f6d3880"
+  },
+  {
+    "path": "evidence/identity-database-before-status-fix.json",
+    "bytes": 3423,
+    "sha256": "72207abffd7af8db3c5a7463a63d5100da04efc40133296a4b176bd323bc07ca"
+  },
+  {
+    "path": "evidence/identity-database.json",
+    "bytes": 17436,
+    "sha256": "1bbb4b2a483792d5aecf4c0f7e024ea3d9bc993421f6a2058d6b482afbca8086"
+  },
+  {
+    "path": "evidence/integrated-before-audit-width-fix.txt",
+    "bytes": 11810,
+    "sha256": "3fa4eda794409e5d56e9adb265cb56a47d4d6a0adc8042873eb36ac1989b1621"
+  },
+  {
+    "path": "evidence/integrated-run.txt",
+    "bytes": 12695,
+    "sha256": "040eb89ad95929e8aad8a3aa3ecee5237b80b6ceb76b959f7d298aaf8eab9651"
+  },
+  {
+    "path": "evidence/legacy-financial-integration-status.txt",
+    "bytes": 114,
+    "sha256": "92e0dab354532f423af12186b25e433cdac9053138439afff1f4c05753789dec"
+  },
+  {
+    "path": "evidence/legacy-financial-integration.txt",
+    "bytes": 918,
+    "sha256": "28aa93a138694c38fe186d6917d2771d70447b178000de49974ecc38087bee46"
+  },
+  {
+    "path": "evidence/management-browser-before-label-fix.json",
+    "bytes": 772,
+    "sha256": "7ef1e045bb1468f971993f94d3b88464d55ff10a72f6fdc293c334ea420824a7"
+  },
+  {
+    "path": "evidence/management-browser-run.txt",
+    "bytes": 418,
+    "sha256": "10dc1a48ce179c6ebc9ef95619035929f4610ad01f8284e1812e51fc72246f1f"
+  },
+  {
+    "path": "evidence/management-browser.json",
+    "bytes": 598,
+    "sha256": "caf981baa707468aebbfdb4f76c8eed101e49cf188c8d97e2adb254c5a89b307"
+  },
+  {
+    "path": "evidence/management-desktop.png",
+    "bytes": 145505,
+    "sha256": "543a49fd589f991bb133861e4b20f1d3974057f8b2f30601e3cf4b52e730d2b1"
+  },
+  {
+    "path": "evidence/management-live-before-access-label-fix.json",
+    "bytes": 7790,
+    "sha256": "74fd6f303afa4f0fda835d71e65f89a19e92caee88b25ed19973db867bad154d"
+  },
+  {
+    "path": "evidence/management-live-before-navigation-fix.json",
+    "bytes": 3304,
+    "sha256": "5a71e191a68ba294d91ce2a2ef75c9d48a5df32802cf92e21605d6de8400630f"
+  },
+  {
+    "path": "evidence/management-live-before-read-dismissal-fix.json",
+    "bytes": 4552,
+    "sha256": "5b51219ceb3ae37de2aab53c712dcdaa09bec68df032abcb228f1bb5e1531f9d"
+  },
+  {
+    "path": "evidence/management-live-before-select-label-fix.json",
+    "bytes": 7853,
+    "sha256": "fb23ec6b7183952641c5913f22eb3fcbe8f9ad7646383ab71856e873a49c7f63"
+  },
+  {
+    "path": "evidence/management-live-before-selector-fix.json",
+    "bytes": 2298,
+    "sha256": "b897cdd3d7b3054f874b541f6ea26163e606152690ec916650b69b755e321f70"
+  },
+  {
+    "path": "evidence/management-live-before-session-fix.json",
+    "bytes": 4320,
+    "sha256": "cfb48b8eab978a01aaa77692feaf9a9bc9d343d3bdf28f2357c5bc8ead0939f6"
+  },
+  {
+    "path": "evidence/management-live-desktop-failure.png",
+    "bytes": 289196,
+    "sha256": "5b25dee6209ef6773b1a6bf975aa04f38194b32f3148c33f5f4db4cd9f29c60f"
+  },
+  {
+    "path": "evidence/management-live-desktop.png",
+    "bytes": 250806,
+    "sha256": "ca8362855012bbb878cb261161d80f2c853049153c67b257764d20c47bbcb859"
+  },
+  {
+    "path": "evidence/management-live-mobile-failure.png",
+    "bytes": 183226,
+    "sha256": "01ed23335ed8d29e90ad7a784191685f5bde0e1eb1055799969bb8d5a063f67e"
+  },
+  {
+    "path": "evidence/management-live-mobile.png",
+    "bytes": 142962,
+    "sha256": "a001e4ca138d205fc2f9eea2ef4f8b325ce755cf6effec95f2ba91954cb64a27"
+  },
+  {
+    "path": "evidence/management-live-server.txt",
+    "bytes": 66329,
+    "sha256": "3bb8a8997e8aa2d7df70e0264b952925b4d3530f07e19218f5ab94d0f26f84ac"
+  },
+  {
+    "path": "evidence/management-live.json",
+    "bytes": 1059,
+    "sha256": "0db99c650a01d29b88477ec4cee731c40fb3814b3d1f29bea7c9ab586b1f94d1"
+  },
+  {
+    "path": "evidence/management-mobile.png",
+    "bytes": 85683,
+    "sha256": "44dbbfc5855c83a38fcd52cc443e6a5606fe93e44824d37043d92924732ea339"
+  },
+  {
+    "path": "evidence/management-source-run.txt",
+    "bytes": 1228,
+    "sha256": "3f8a5ef6486eea80773c5e22371926f18001e240700d9a661be87e6ba2b4d100"
+  },
+  {
+    "path": "evidence/management-source.json",
+    "bytes": 1273,
+    "sha256": "9e78bf4f8e0937eed6f676d388a5872e36b8281fcf9aca49e6c5c516408aa576"
+  },
+  {
+    "path": "evidence/management-web-fixture.txt",
+    "bytes": 5572,
+    "sha256": "43b73cba0d8857e60337c445512e381fcd4e9ac313181ff8679db14891127f0e"
+  },
+  {
+    "path": "evidence/patch-application.txt",
+    "bytes": 95,
+    "sha256": "be13f367f2e0f0c42668ff58e0738a9d2e23d9fc2b7838cd92b0cad950a72552"
+  },
+  {
+    "path": "evidence/php-lint.txt",
+    "bytes": 617,
+    "sha256": "ab18cad0a924689777f1c3a1dacd6078cb124ba992bf4eda9269e868254e6363"
+  },
+  {
+    "path": "evidence/php-unit.txt",
+    "bytes": 321,
+    "sha256": "d8bd783befdccaa406ac8307e196abcbf7dd4af694439e85a16b4c933f31eae0"
+  },
+  {
+    "path": "evidence/preflight-runner-before-fix.txt",
+    "bytes": 547,
+    "sha256": "e815dd7f4e6817e6b6367b954f2dea9de91acf69b1658bc6bbb0afba347ac496"
+  },
+  {
+    "path": "evidence/recovered-financial-rules.json",
+    "bytes": 3900,
+    "sha256": "ee66c5439b60b4959b958311e31caed729750e583fe1090c866b2b1d5da3f9d8"
+  },
+  {
+    "path": "evidence/report-rules.json",
+    "bytes": 2635,
+    "sha256": "e13d78b2f03d1384a3081c7f79b7024d9bb83b453623ec6405541892a4829579"
+  },
+  {
+    "path": "evidence/settings-smoke.txt",
+    "bytes": 140,
+    "sha256": "3792b8bd228756294d732b142fef52bf3a4ea68e25841617eb31bd10b8171b3b"
+  },
+  {
+    "path": "evidence/static-build-tests.txt",
+    "bytes": 657,
+    "sha256": "62e0fa159f6d4cdab6af60e3d2ee067d2f7c5d26b43b02617c4f336ab6329ed1"
+  },
+  {
+    "path": "evidence/supplied-patch-review/executed-additional-tests.json",
+    "bytes": 1255,
+    "sha256": "37d014f0c832fe3a139b68bf2492b7501d06eda98baafdad50cc7c401dd9df7d"
+  },
+  {
+    "path": "evidence/supplied-patch-review/executed-supplied-tests.json",
+    "bytes": 1206,
+    "sha256": "e73b0c6976e53aa433bf89faee60ac56b2535ef3c27993b3a208c9a28b07360c"
+  },
+  {
+    "path": "evidence/supplied-patch-review/test-additional-hardening.cjs",
+    "bytes": 2334,
+    "sha256": "3142bbe4c26060728bbce23795ff831f041da0dc8c58f88d69ae423877d66301"
+  },
+  {
+    "path": "evidence/working-tree.txt",
+    "bytes": 618,
+    "sha256": "f295e1f173e409484f3313432a30ba22e4ca2ce10806681ad72ecdfbb62175e5"
+  },
+  {
+    "path": "milestone-review-diffs/469-presentation.patch",
+    "bytes": 117783,
+    "sha256": "933f1ad8a2829102415fc9a90c550a33dcf6e2993b1e9b6d23e66f8fef39a8e0"
+  },
+  {
+    "path": "milestone-review-diffs/470-identity-domain.patch",
+    "bytes": 44589,
+    "sha256": "ad05a459e7a4ec0ffabc5529c7b9ee90049b6ad946e11188b37e3dc0e38a645b"
+  },
+  {
+    "path": "milestone-review-diffs/471-official-services.patch",
+    "bytes": 7049,
+    "sha256": "64600238acc17fba70b7b44977ef5c52d4a21b9d02dd282342482c6b9cadac93"
+  },
+  {
+    "path": "milestone-review-diffs/472-qa-handoff.patch",
+    "bytes": 155162,
+    "sha256": "806945ed7c415a1cef3e96e70dd8c9c00d4ecab2fb6bc36f63f59aa6d279cd3f"
+  },
+  {
+    "path": "milestone-review-diffs/index.json",
+    "bytes": 1739,
+    "sha256": "ef24d3cf949e3cd4ab9c2212e0a09ebaf291dc4701447d908caa2f5f6feee465"
+  },
+  {
+    "path": "milestone-review-diffs/README.md",
+    "bytes": 390,
+    "sha256": "d77d9e3b05541f3a9dcf39aedd5db0ea0b27e962e3ec9e8dbdc8e5fac4027a53"
+  },
+  {
+    "path": "README.md",
+    "bytes": 1020,
+    "sha256": "53793341be249e84b368eb7c2f0097c63ece3c2132bca767c666ff55eb6f78e0"
+  },
+  {
+    "path": "recovered-qa/compose.reference.yaml",
+    "bytes": 2303,
+    "sha256": "660926f8c8a6e3c3e10a893f3d70d4c053a692135aef1d2e63e05f5913f42dfc"
+  },
+  {
+    "path": "recovered-qa/DVTax-PureRules-QA.php",
+    "bytes": 6520,
+    "sha256": "0f6e16bb80a042650fdd4df80b1b1200250b55c0e271dc0787e057ef9e8da363"
+  },
+  {
+    "path": "recovered-qa/executed-pure-rules.json",
+    "bytes": 4040,
+    "sha256": "8a775b22c6bb9a44715302c6f35a2d4cd743dd7f8c6af7d602eb3b6199ad1105"
+  },
+  {
+    "path": "recovered-qa/HOSTINGER_GITHUB_SYNC_REVIEW_2026-11-17.md",
+    "bytes": 2816,
+    "sha256": "6683bb1b405fe9d7c916c2389c34032364954a80037fddfcd4e0515220ee1187"
+  },
+  {
+    "path": "recovered-qa/playwright-inventory.json",
+    "bytes": 4967,
+    "sha256": "0f4b3cfb04ea550e507ec3a387b7ac240d3e6ffe1e31f544e2bf2e0b5632c335"
+  },
+  {
+    "path": "recovered-qa/QA_BASELINE_2026-11-16.md",
+    "bytes": 8534,
+    "sha256": "6024269d1fccfb096d33232e26deef70465948bf9acfbb7734338810d5692c47"
+  },
+  {
+    "path": "recovered-qa/README-comprehensive.md",
+    "bytes": 4301,
+    "sha256": "8eadb1bc1fb9db3c99a0763b44401e699e63a65495ffc635ec65105f5861d2e1"
+  },
+  {
+    "path": "recovered-qa/README-DVTAX-FINANCIAL-QA.md",
+    "bytes": 2895,
+    "sha256": "d7a5ef68af5952020279122a0948eb3f2e744176b9d439290d73617c985053d3"
+  },
+  {
+    "path": "recovered-qa/README-FIRST.md",
+    "bytes": 5132,
+    "sha256": "56e948a4cc08237e9965a7501c357d70ef427932ff0b1f04891c1e1df7d9c45f"
+  },
+  {
+    "path": "recovered-qa/README-PLAYWRIGHT.md",
+    "bytes": 4617,
+    "sha256": "5264c0e70864d455cc6a30ffcd238fb21b11c8fb3b6baecba6e0f8673b0fbdc3"
+  },
+  {
+    "path": "recovered-qa/README-synthetic-local.md",
+    "bytes": 5641,
+    "sha256": "d55967c28fd17bbc6ad81389ae4dc3ec1c15d58828d3af2ff3c1e881064a50da"
+  },
+  {
+    "path": "recovered-qa/RECOVERY-HANDOFF.md",
+    "bytes": 2269,
+    "sha256": "126a39855b0084da374e7a4bb72de1d3dfcde65ddac3165e1b2f162884d17bc2"
+  },
+  {
+    "path": "recovered-qa/SHA256SUMS.txt",
+    "bytes": 1106,
+    "sha256": "c329aa08fe3a1bc66443701835fd3c7f443a1cd29506432579e703f90e5c5d53"
+  },
+  {
+    "path": "source/api/index.php",
+    "bytes": 46863,
+    "sha256": "6497b3f0869b6fe72ad6c70a64382a05f9e1dd06da337477eb4f2ff087b6c1af"
+  },
+  {
+    "path": "source/api/property-transfer-intake.php",
+    "bytes": 22542,
+    "sha256": "4a8d9abbf2939805ba8fb3e994fae129a8866b4099034ecc2298b63f1e1d8abf"
+  },
+  {
+    "path": "source/api/withholding-reports.php",
+    "bytes": 22644,
+    "sha256": "1ebd21247a582e201104f30d9a85dc4361085207016b48a592c08afe95b2e4bd"
+  },
+  {
+    "path": "source/assets/app.js",
+    "bytes": 1648604,
+    "sha256": "d56afea36c75b63014784c88e9990ddab1dbf14fed459a00cb37a33b94e4613f"
+  },
+  {
+    "path": "source/assets/organization-tabs.css",
+    "bytes": 1641,
+    "sha256": "c867b1b6a754469a5b761d411d46fd67a79b56d16be459e14308a9b52a6aa75d"
+  },
+  {
+    "path": "source/docs/CURRENT_STATE.md",
+    "bytes": 3497,
+    "sha256": "9cf590e62d07a16333318d86baecc968e86300d9c05236fe4d9e933259f140c9"
+  },
+  {
+    "path": "source/docs/MANAGEMENT_REVIEW_02_2026-12-03.md",
+    "bytes": 12581,
+    "sha256": "60a7196255130b9d02f7f91fd47ad7fd902f8ad4d2ec99bcf600a3d96aa83fb4"
+  },
+  {
+    "path": "source/docs/MANAGEMENT_REVIEW_03_2026-12-03.md",
+    "bytes": 8704,
+    "sha256": "e047e696f1e7ae7f1b3e4032c209f0b825af11e86007a2ca06f71766765a0e32"
+  },
+  {
+    "path": "source/docs/MANAGEMENT_REVIEW_2026-12-03.md",
+    "bytes": 11399,
+    "sha256": "8902d1c1428ad3177b1ce03830dde69f6d3dcb06a33ef9aefcb9fb8c457efaf7"
+  },
+  {
+    "path": "source/private/app/AccountIdentity.php",
+    "bytes": 13427,
+    "sha256": "85a55d92f47a5968c065e2f7a35aeca593128fdbca3206e5153e6dc6c42370ad"
+  },
+  {
+    "path": "source/private/app/bootstrap.php",
+    "bytes": 11934,
+    "sha256": "7a5ee38470abcaaa503dc80a4f9f19cdfa3753d61b45dec3a225bcd47cc0c9d1"
+  },
+  {
+    "path": "source/private/app/Domain.php",
+    "bytes": 684141,
+    "sha256": "8bae498569e96cfb5d57fcffff002b2d013282216654eeb137fd0f58a0d07ea9"
+  },
+  {
+    "path": "source/private/app/PropertyTransferAcceptance.php",
+    "bytes": 44117,
+    "sha256": "1953604404d171630b371849d0d2bf3cb556261b80f20ced364c448c4e0b0378"
+  },
+  {
+    "path": "source/private/app/TravelWorkflow.php",
+    "bytes": 29145,
+    "sha256": "0766bfd86bcba9cf8be48a510da5687a4b9b9fbe664579b8a1a79fdb11370eb8"
+  },
+  {
+    "path": "source/private/db/proposals/20261203_management_identity.sql",
+    "bytes": 1151,
+    "sha256": "b80a55e893e39952a290174d18a799a78ce5193d0857e70870bac90ddbe2ff1b"
+  },
+  {
+    "path": "source/private/db/proposals/20261203_management_identity_preflight.sql",
+    "bytes": 2956,
+    "sha256": "b123199fb9b97a37b8c7610dc1b639beeb1895e7ac11d30e448af286abe58abc"
+  },
+  {
+    "path": "source/qa/playwright/backup-synthetic.sh",
+    "bytes": 249,
+    "sha256": "3bb4964d10b7b1810324dd772e1e28a22bb4c77a0007fce050173f662745e249"
+  },
+  {
+    "path": "source/qa/playwright/financial-claims.php",
+    "bytes": 8529,
+    "sha256": "96b6c9c770ff834c67298c5ddec0dc80ba430d6d93fd4aea54c816bc59bfac36"
+  },
+  {
+    "path": "source/qa/playwright/financial-concurrent.php",
+    "bytes": 680,
+    "sha256": "d43e247948423babcf9d60135c3a1e1da29f5e2ef1300f760725224fecce2c7e"
+  },
+  {
+    "path": "source/qa/playwright/financial-controls.php",
+    "bytes": 9892,
+    "sha256": "669a90746cb6efb491daf2edfa7cdf79b04209127c00380243aafe09d02beb01"
+  },
+  {
+    "path": "source/qa/playwright/financial-extended.php",
+    "bytes": 12083,
+    "sha256": "a7d8b7f506bead29caf0281e3828bbec1861b6c2c9bc18cc4767751ae36d8ac3"
+  },
+  {
+    "path": "source/qa/playwright/financial-invariants.php",
+    "bytes": 732,
+    "sha256": "1a8d33d43c691f6be3ff0bd17d715c4d5984e15735792384c6b216911414c155"
+  },
+  {
+    "path": "source/qa/playwright/financial-lifecycle.php",
+    "bytes": 12072,
+    "sha256": "866b37f8700c1ae934fbe1ee4e1a9c3f3d10eb32f98a28d2ba257ad3a099a72a"
+  },
+  {
+    "path": "source/qa/playwright/financial-prints.cjs",
+    "bytes": 5718,
+    "sha256": "3658aea429b9dd59e867179b86cff6ae0803a069aafe6ab35d7721097c9d383a"
+  },
+  {
+    "path": "source/qa/playwright/financial-ui-prints.cjs",
+    "bytes": 2774,
+    "sha256": "668b6e02ea8f9a1ae451246c4bcc2c239e7d0e44df230c007ff8672869ae0e81"
+  },
+  {
+    "path": "source/qa/playwright/identity-concurrent.php",
+    "bytes": 385,
+    "sha256": "06704b4e9246e04099348e28320db024e05554b3b18dde89ad19b658ffc38e9c"
+  },
+  {
+    "path": "source/qa/playwright/identity-database.php",
+    "bytes": 13872,
+    "sha256": "31470a439dfd32b7025c4b57170591b6d7175026e8acafa77f4d8c4af0500f7f"
+  },
+  {
+    "path": "source/qa/playwright/lint-php.php",
+    "bytes": 685,
+    "sha256": "1966041ec851454cca1561907df8711f9c6a95e66118f91c903a86dc27442c90"
+  },
+  {
+    "path": "source/qa/playwright/management-browser.cjs",
+    "bytes": 5881,
+    "sha256": "c52ad137bb2a54fcb098f4d43af4a9348980c946e7492ebaf024f8bc71800a35"
+  },
+  {
+    "path": "source/qa/playwright/management-live.cjs",
+    "bytes": 4875,
+    "sha256": "1bb9cae07f7decac2ec41657b9849334f7d115373b9ca310bc21ce8624c52bf5"
+  },
+  {
+    "path": "source/qa/playwright/management-source.test.cjs",
+    "bytes": 4405,
+    "sha256": "4576c7d691d6636cb23e57b637639e6a1bc9cfe43af7bd99f7074a3b4cd76fd8"
+  },
+  {
+    "path": "source/qa/playwright/management-web-fixture.php",
+    "bytes": 8238,
+    "sha256": "678a1d75137c7713383d904913cc5cdd61bd39818d81e653d3374aca4a103c7f"
+  },
+  {
+    "path": "source/qa/playwright/report-rules.php",
+    "bytes": 4783,
+    "sha256": "42c932a3b96dd930145e6de90771a2bde5bb795d116de0ff9e53e191ad443456"
+  },
+  {
+    "path": "source/qa/playwright/run-financial-review.ps1",
+    "bytes": 3621,
+    "sha256": "55b02f69a4a400d4991bf3fd8144fac61a420829610f1fda5c45fd043401e89d"
+  },
+  {
+    "path": "source/qa/playwright/run-integrated-management.ps1",
+    "bytes": 5585,
+    "sha256": "f892fb23f17783b3796c8fc09f372d3786b15283d9cbe3e776868b1e73d09068"
+  },
+  {
+    "path": "source/qa/playwright/run-isolated-identity.ps1",
+    "bytes": 3207,
+    "sha256": "bc3c1a9ce627e7d11c049e47036e2be4c83fb4369fd5bac70e29ddb030abffd9"
+  },
+  {
+    "path": "source/qa/playwright/start-financial-qa.ps1",
+    "bytes": 2958,
+    "sha256": "ab9a44d91115b0d442599b51194c8910f118fd15cb934b7b1b0244dece730d7d"
+  },
+  {
+    "path": "source/qa/playwright/verify-financial-artifacts.ps1",
+    "bytes": 1810,
+    "sha256": "4ce290b4276298baf6f0ee3f58203c6fcfebac1cce9b1a3f4bb5d581075cb1c1"
+  },
+  {
+    "path": "supplied-package/469-dialog-hardening.patch",
+    "bytes": 4236,
+    "sha256": "157fd0b55ee3d5e75f3bc3ef9bb2507ab4e0d3644a61a7a9ca31ca3b08dc720c"
+  },
+  {
+    "path": "supplied-package/README.md",
+    "bytes": 9526,
+    "sha256": "af6bf7e955aa7deaea796f8fb40da7ecaca5ef86f9f0d691b96ef06fbc3a20f0"
+  },
+  {
+    "path": "supplied-package/test-dialog-hardening.cjs",
+    "bytes": 7695,
+    "sha256": "c62b4b2d2d6f62bae7d41b8ad9783f46f2143604452a5a3b8777e204d796e4e9"
+  },
+  {
+    "path": "supplied-package/test-results.json",
+    "bytes": 1157,
+    "sha256": "803cdaf64c86ff5de415437e1a0c0ca0d43c06c5f547d9b38655ee1588123e33"
+  },
+  {
+    "path": "TEST_STATUS.json",
+    "bytes": 3002,
+    "sha256": "44787b9a326c3e220faa05334d6939326f84ca5efb03939f5847f4405f735a36"
+  }
+]

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/AccountIdentity.php';
 /**
  * Two-office receipt for prepared registered external ITR/PTR.
  * Does NOT move the original asset, IAR or procurement records between tenants.
@@ -70,6 +71,7 @@ final class PropertyTransferAcceptance {
         $uid=(int)($p['user_id']??0);self::must($uid>0,'Select an existing receiving-officer login',422);
         $outer=$this->db->inTransaction();if(!$outer)$this->db->beginTransaction();
         try {
+            (new AccountIdentity($this->db,$this->user))->validateActor();
             $row=one($this->db,'SELECT id FROM organizations WHERE id=? AND active=1 FOR UPDATE',[$org]);
             self::must($row!==null,'Receiving organization is inactive',409);
             $a=$this->appointment($org);
@@ -78,6 +80,7 @@ final class PropertyTransferAcceptance {
             self::must(one($this->db,'SELECT 1 FROM user_organization_scopes WHERE user_id=? AND organization_id=?',[$uid,$org])!==null,
                 'The receiving user must have an existing explicit organization scope',403);
             $payload=['user_id'=>$uid,'employee_id'=>$a['employee_id'],'appointment_version'=>$a['appointment_version']];
+            (new AccountIdentity($this->db,$this->user))->link($org,$uid,$a['employee_id'],$reason);
             q($this->db,'INSERT INTO configuration_versions(organization_id,config_key,config_json,effective_from,review_note) VALUES (?,?,?,?,?)',
                 [$org,self::BINDING,json_encode($payload,JSON_THROW_ON_ERROR),self::today(),$reason]);
             q($this->db,'INSERT INTO audit_events(organization_id,actor_id,event_type,entity_type,entity_id,details) VALUES (?,?,?,?,?,?)',
