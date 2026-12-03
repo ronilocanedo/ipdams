@@ -8,6 +8,8 @@ require_once __DIR__.'/DivisionPropertyRegistry.php';
 require_once __DIR__.'/PropertyRegistrationNumbers.php';
 require_once __DIR__.'/PropertyBatchMetadata.php';
 require_once __DIR__.'/IarAutoPropertyPolicy.php';
+require_once __DIR__.'/IarDocumentCorrections.php';
+require_once __DIR__.'/ProcurementDocumentDates.php';
 require_once __DIR__.'/EmployeeClaims.php';
 require_once __DIR__.'/PrUacsInheritance.php';
 require_once __DIR__.'/ReimbursementFinalization.php';
@@ -7395,7 +7397,7 @@ final class Domain {
     /** Edit preview: owner and authorized school writer only. No viewer or Division school write. */
     public function propertyRegistrationDetail(array $d): array {
         $org=$this->org($d);$this->operationalWriteAllowed($org);
-        $asset=one($this->db,'SELECT a.* ,i.name AS item_name,i.category FROM assets a JOIN item_catalog i ON i.id=a.item_id WHERE a.id=? AND a.organization_id=?',
+        $asset=one($this->db,'SELECT a.* ,i.name AS item_name,i.category,i.subcategory FROM assets a JOIN item_catalog i ON i.id=a.item_id WHERE a.id=? AND a.organization_id=?',
             [idOf($d,'asset_id'),$org]);
         demand($asset!==null,'Asset not found for this school',404);
         $key=(string)($asset['registration_batch_key']??'');
