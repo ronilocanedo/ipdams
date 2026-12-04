@@ -61,3 +61,18 @@ body.cenrr-print {
 @media screen {
  body.cenrr-print { max-width: 184mm; margin: 12mm auto; }
 }
+
+/* v0.2.473: independent equal-width signatory columns, original expense grid unchanged. */
+.cenrr-print .cenrr-signature-shell { padding:0; border:0; }
+.cenrr-print .cenrr-signature-table { width:100%; table-layout:fixed; border-collapse:collapse; border-spacing:0; margin:0; }
+.cenrr-print .cenrr-signature-label { width:21%; }
+.cenrr-print .cenrr-signature-person { width:39.5%; }
+.cenrr-print .cenrr-signature-table tr:first-child td { border-top:0; }
+.cenrr-print .cenrr-signature-table tr:last-child td { border-bottom:0; }
+.cenrr-print .cenrr-signature-table td:first-child { border-left:0; }
+.cenrr-print .cenrr-signature-table td:last-child { border-right:0; }
+.cenrr-print .cenrr-signature-table .signature-heading td { text-align:center; }
+.cenrr-print .cenrr-signature-table .signer td { min-height:20px; }
+.cenrr-print .cenrr-fit-name { display:block; max-width:100%; height:auto; margin:0 auto; overflow:visible; }
+.cenrr-print .cenrr-fit-name text { font-family:Arial, Helvetica, sans-serif; font-size:13.333333px; font-weight:700; text-decoration:underline; fill:#101010; }
+.cenrr-print .cenrr-signature-block, .cenrr-print .cenrr-signature-table { break-inside:avoid; page-break-inside:avoid; }

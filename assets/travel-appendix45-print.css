@@ -1,0 +1,67 @@
+/* Appendix 45 — official portrait form, CSP-compatible external stylesheet. */
+@page { size: A4 portrait; margin: 10mm 12mm 12mm; }
+html,body { margin:0; padding:0; background:#fff; color:#111; }
+body { font:9pt/1.2 "Times New Roman", "Liberation Serif", serif; }
+.appendix45-sheet, .appendix45-sheet * { box-sizing:border-box; }
+.appendix45-sheet { width:100%; max-width:186mm; margin:0 auto; overflow-wrap:anywhere; }
+.appendix45-sheet .appendix { text-align:right; font-style:italic; margin:0 0 6mm; }
+.appendix45-sheet h1 { font-size:12pt; text-align:center; margin:0 0 10mm; }
+.appendix45-sheet .meta { margin-bottom:2mm; }
+.appendix45-sheet .fund-number { display:flex; justify-content:space-between; gap:4mm; }
+.appendix45-sheet .field { display:flex; align-items:baseline; gap:1mm; margin:0 0 1mm; min-width:0; }
+.appendix45-sheet .field b { flex:none; }
+.appendix45-sheet .field span { min-width:0; border-bottom:.5pt solid #333; flex:1; }
+.appendix45-sheet .meta .field span { flex:0 1 auto; min-width:24mm; }
+.appendix45-sheet .travel-info { display:grid; grid-template-columns:52% 48%; border:1.2pt solid #111; border-bottom:0; break-inside:avoid; }
+.appendix45-sheet .travel-info>div { padding:1.5mm 2mm; min-width:0; }
+.appendix45-sheet .travel-info>div+div { border-left:1pt solid #111; }
+.appendix45-sheet .travel-info .field { display:block; }
+.appendix45-sheet .travel-info .field span { display:inline; }
+.appendix45-sheet .grid { border-collapse:collapse; table-layout:fixed; width:100%; border:1.2pt solid #111; font-size:8.5pt; }
+.appendix45-sheet .col-date { width:10%; } .appendix45-sheet .col-places { width:22%; }
+.appendix45-sheet .col-departure { width:9%; } .appendix45-sheet .col-arrival { width:8%; }
+.appendix45-sheet .col-means { width:14%; } .appendix45-sheet .col-fare { width:10%; }
+.appendix45-sheet .col-per-diem { width:8%; } .appendix45-sheet .col-others { width:9%; } .appendix45-sheet .col-total { width:10%; }
+.appendix45-sheet .grid th,.appendix45-sheet .grid td { border-left:1pt solid #111; border-right:1pt solid #111; padding:1.3mm .8mm; vertical-align:top; }
+.appendix45-sheet .grid thead th { border:1pt solid #111; text-align:center; vertical-align:middle; padding:1mm .4mm; font-size:8.1pt; }
+.appendix45-sheet .grid thead { display:table-header-group; }
+.appendix45-sheet .grid tr { break-inside:avoid; page-break-inside:avoid; }
+.appendix45-sheet .grid .date,.appendix45-sheet .grid .time { text-align:center; }
+.appendix45-sheet .grid .amount { text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.appendix45-sheet .filler td { padding:0; }
+.appendix45-sheet .filler-0 { height:105mm; } .appendix45-sheet .filler-1 { height:94mm; }
+.appendix45-sheet .filler-2 { height:83mm; } .appendix45-sheet .filler-3 { height:72mm; }
+.appendix45-sheet .filler-4 { height:61mm; } .appendix45-sheet .filler-5 { height:50mm; }
+.appendix45-sheet .filler-6 { height:39mm; } .appendix45-sheet .filler-7 { height:28mm; }
+.appendix45-sheet .filler-8 { height:17mm; }
+.appendix45-sheet .totals th,.appendix45-sheet .totals td { border-top:1.2pt solid #111; font-weight:bold; vertical-align:middle; }
+.appendix45-sheet .totals th { text-align:right; }
+.appendix45-sheet .signatories { display:grid; grid-template-columns:42% 58%; border:1.2pt solid #111; border-top:0; break-inside:avoid; page-break-inside:avoid; }
+.appendix45-sheet .signatories section { padding:2mm; display:flex; flex-direction:column; min-width:0; }
+.appendix45-sheet .certifier { border-right:1pt solid #111; justify-content:space-between; }
+.appendix45-sheet .certifier p { text-align:center; margin:8mm 0 0; font-size:8.5pt; }
+.appendix45-sheet .prepared { min-height:27mm; border-bottom:1pt solid #111; }
+.appendix45-sheet .approved { min-height:36mm; }
+.appendix45-sheet .signature { margin-top:auto; text-align:center; }
+.appendix45-sheet .signature-space { min-height:10mm; }
+.appendix45-sheet .sign-name { border-bottom:.6pt solid #111; margin:0 4mm .7mm; font-weight:bold; min-height:3mm; }
+.appendix45-sheet .sign-caption { font-size:8pt; }
+.appendix45-sheet .sign-position { font-size:8.2pt; font-style:italic; }
+.appendix45-sheet .draft { font-weight:bold; border:1pt dashed #555; text-align:center; padding:1mm; margin-bottom:3mm; font-size:8pt; }
+.appendix45-sheet .screen-note { font:12px/1.4 system-ui,sans-serif; background:#f6f6f6; padding:8px; margin-bottom:12px; }
+.appendix45-sheet .screen-note p { margin:4px 0 0; }
+@media screen { body { padding:12px; } }
+@media print { .appendix45-sheet .screen-note { display:none; } }
+
+/* V3: one indivisible closing table row, including the last leg on long forms. */
+.appendix45-sheet .grid .closing-cell { padding:0; vertical-align:top; border-top:0; }
+.appendix45-sheet .closing-grid { width:100%; table-layout:fixed; border-collapse:collapse; }
+.appendix45-sheet .closing-grid tr > :first-child { border-left:0; }
+.appendix45-sheet .closing-grid tr > :last-child { border-right:0; }
+.appendix45-sheet .closing-block .signatories { border-left:0; border-right:0; border-bottom:0; border-top:1.2pt solid #111; font-size:9pt; }
+@media print {
+  .appendix45-sheet .closing-group, .appendix45-sheet .closing-row,
+  .appendix45-sheet .closing-cell, .appendix45-sheet .closing-block {
+    break-inside:avoid; page-break-inside:avoid;
+  }
+}

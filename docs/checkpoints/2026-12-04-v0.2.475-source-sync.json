@@ -1,0 +1,109 @@
+{
+  "installed_version": "0.2.475",
+  "verified_live_version": "0.2.475",
+  "source_parent": "015f24fb72e6745ca113bcb7e5cb859396e182c6",
+  "application_baseline": "be31999c674bedd27bb83235ef61385c1608c330",
+  "files": {
+    "api/travel_appendix45_preview.php": "13c3eaa385433b315b8a12db35c81324b50de794c03870b6e8178c59293265de",
+    "assets/app.js": "f7e2b447db64c1c14d82688f468228d89c0be0e20ef358987f96ea1a574682db",
+    "assets/travel-appendix45-print.css": "3870e913ed87a66a352837f312211d232745f12f40a83e9cfb8e965d07cbd6e7",
+    "app.html": "0905b07999c16ad7a1f8e5cff8bc7c2271ebf289bcf6cb858c7897ff786967b2",
+    "assets/travel-320-cenrr-print.css": "d06b0d81ec5eea540d37537a1f6ddeb443a052ddb5e12395b3041eace1659374",
+    "api/finance-allocation.php": "8dbcbc85add1ab875554b8d7d7b9ab259518d9bdb79a718e9705940770587447",
+    "assets/financial-allocation-uacs.css": "452b31341f21423ea2a694ec9c55fda3afc4ef93bc6b5936dde549803ea09349",
+    "assets/financial-allocation.js": "2856e13fa99c385c023aafa4ce72d12a344303a7ab24b2bd93d245ae268dc8d5"
+  },
+  "releases": [
+    {
+      "version": "0.2.470",
+      "zip": "IPDAMS_v0.2.470_APPENDIX45_V4_UPDATE.zip",
+      "zip_sha256": "0c19d36e2d6f4db95436c67c0b82f39dd78c811ee48a3dad22ef21b9fe5bda40",
+      "files": {
+        "public/assets/app.js": "1aef8dbdb4a04a178ddf08185d128c98ab7b006cedd12a2d17f8512a60fd23ad",
+        "public/assets/travel-appendix45-print.css": "3870e913ed87a66a352837f312211d232745f12f40a83e9cfb8e965d07cbd6e7",
+        "public/api/travel_appendix45_preview.php": "13c3eaa385433b315b8a12db35c81324b50de794c03870b6e8178c59293265de"
+      }
+    },
+    {
+      "version": "0.2.471",
+      "zip": "IPDAMS_v0.2.471_APPENDIX45_CACHE_FIX.zip",
+      "zip_sha256": "3877cfc55d2e6adf81947e64323c5f05c3682d59a490796b5cdcc296114f270e",
+      "files": {
+        "public/app.html": "b469d210096bc3c92ead84e28e15955a1f2d0f692ba76145b0049260032e4f7c"
+      }
+    },
+    {
+      "version": "0.2.472",
+      "zip": "IPDAMS_v0.2.472_APPENDIX45_DETAILS_ENTITY_STATION.zip",
+      "zip_sha256": "b07aacf2c40fecd3071b32f579f19ac94980a301ae8af32ba7c54fc4d673fdcc",
+      "files": {
+        "public/assets/app.js": "c613c2fbc7943cdf04f7f8f1ece3432fa152d4121ffc52b7be10e866b635010a",
+        "public/app.html": "dedefe4e3f154c0ac321716f71ce1aadf10696bd59061a66f7018d7dc5c9aa79"
+      }
+    },
+    {
+      "version": "0.2.473",
+      "zip": "IPDAMS_v0.2.473_CENRR_SIGNATURE_LAYOUT.zip",
+      "zip_sha256": "4b9bf3c8f65fd2eaade487e90bee7cfe40162e91094fa44bf0a786ff0e1b9583",
+      "files": {
+        "public/assets/app.js": "a41a984ab38bf51c61a4ab4171dddc290324bf2c218ef63c7227ceb1662250b4",
+        "public/assets/travel-320-cenrr-print.css": "d06b0d81ec5eea540d37537a1f6ddeb443a052ddb5e12395b3041eace1659374",
+        "public/app.html": "f7a10da072cfbdad0264e01c0d11c800928ff0ed013d1ec6e91cb7529a45a384"
+      }
+    },
+    {
+      "version": "0.2.474",
+      "zip": "IPDAMS_v0.2.474_ITINERARY_CHRONOLOGY.zip",
+      "zip_sha256": "0195bd6b35f8e406c713a0fe71f9b55f51755b2a2eea5e1ddd75c3009e6eb304",
+      "files": {
+        "public/assets/app.js": "f7e2b447db64c1c14d82688f468228d89c0be0e20ef358987f96ea1a574682db",
+        "public/app.html": "0905b07999c16ad7a1f8e5cff8bc7c2271ebf289bcf6cb858c7897ff786967b2"
+      }
+    },
+    {
+      "version": "0.2.475",
+      "zip": "IPDAMS_v0.2.475_ALLOCATION_SEARCHABLE_UACS.zip",
+      "zip_sha256": "f01170d27974f9ca48152a8dfa1117ff78721ed83b6163b2fdeca3b0a992ec7a",
+      "files": {
+        "public/api/finance-allocation.php": "8dbcbc85add1ab875554b8d7d7b9ab259518d9bdb79a718e9705940770587447",
+        "public/assets/financial-allocation.js": "2856e13fa99c385c023aafa4ce72d12a344303a7ab24b2bd93d245ae268dc8d5",
+        "public/assets/financial-allocation-uacs.css": "452b31341f21423ea2a694ec9c55fda3afc4ef93bc6b5936dde549803ea09349"
+      }
+    }
+  ],
+  "live_public_assets": {
+    "assets/app.js": {
+      "release_sha256": "f7e2b447db64c1c14d82688f468228d89c0be0e20ef358987f96ea1a574682db",
+      "served_sha256": "f7e2b447db64c1c14d82688f468228d89c0be0e20ef358987f96ea1a574682db",
+      "exact_bytes": true
+    },
+    "assets/travel-appendix45-print.css": {
+      "release_sha256": "3870e913ed87a66a352837f312211d232745f12f40a83e9cfb8e965d07cbd6e7",
+      "served_sha256": "3870e913ed87a66a352837f312211d232745f12f40a83e9cfb8e965d07cbd6e7",
+      "exact_bytes": true
+    },
+    "app.html": {
+      "release_sha256": "0905b07999c16ad7a1f8e5cff8bc7c2271ebf289bcf6cb858c7897ff786967b2",
+      "served_sha256": "0905b07999c16ad7a1f8e5cff8bc7c2271ebf289bcf6cb858c7897ff786967b2",
+      "exact_bytes": true
+    },
+    "assets/travel-320-cenrr-print.css": {
+      "release_sha256": "d06b0d81ec5eea540d37537a1f6ddeb443a052ddb5e12395b3041eace1659374",
+      "served_sha256": "d06b0d81ec5eea540d37537a1f6ddeb443a052ddb5e12395b3041eace1659374",
+      "exact_bytes": true
+    },
+    "assets/financial-allocation-uacs.css": {
+      "release_sha256": "452b31341f21423ea2a694ec9c55fda3afc4ef93bc6b5936dde549803ea09349",
+      "served_sha256": "452b31341f21423ea2a694ec9c55fda3afc4ef93bc6b5936dde549803ea09349",
+      "exact_bytes": true
+    },
+    "assets/financial-allocation.js": {
+      "release_sha256": "2856e13fa99c385c023aafa4ce72d12a344303a7ab24b2bd93d245ae268dc8d5",
+      "served_sha256": "2856e13fa99c385c023aafa4ce72d12a344303a7ab24b2bd93d245ae268dc8d5",
+      "exact_bytes": true
+    }
+  },
+  "php_source_verification": "Exact accepted installer bytes; live raw PHP not verified; no unrelated production file inventory available",
+  "v0.2.476": "Excluded \u2014 review only",
+  "no_migrations": true
+}

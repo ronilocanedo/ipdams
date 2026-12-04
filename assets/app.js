@@ -255,38 +255,176 @@ const travelResolveAppendix45Signers = (claim,authority,schoolStaff,organization
         certified:certifier,approved:{...sds,position:sds.position||'Schools Division Superintendent'},
         warnings,source:'Claimant + Travel Authority signatory snapshot + scoped school-head directory'};
 };
+// Appendix 45: external stylesheet is required by the inherited popup CSP.
+// Appendix 45 display only: ISO calendar dates, never local-time conversions.
+const travelAppendix45DateParts = value => {
+    const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value??''));
+    if(!m)return null;
+    const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]);
+    if(y<1900||y>2100||mo<1||mo>12||d<1||d>new Date(Date.UTC(y,mo,0)).getUTCDate())return null;
+    return {year:m[1],month:m[2],day:m[3],iso:m[0]};
+};
+const travelAppendix45ShortDate = value => {
+    const p=travelAppendix45DateParts(value);
+    return p?p.month+'/'+p.day+'/'+p.year:String(value??'');
+};
+const travelAppendix45Purpose = (authority={},plan={},fallback='') => {
+    const ta=authority?.snapshot||{};
+    const clean=v=>typeof v==='string'?v.trim().replace(/\s+/g,' '):'';
+    const first=(...values)=>values.map(clean).find(Boolean)||'';
+    const norm=v=>clean(v).toLowerCase();
+    const contains=(a,b)=>!!norm(b)&&norm(a).includes(norm(b));
+    const title=first(ta.activity_title,fallback),saved=clean(ta.purpose);
+    let action=saved||title;
+    // Use the named activity for a generic attendance request, but retain other recorded purposes.
+    if(title && (!saved || /^(?:to\s+)?attend(?:\s+(?:the\s+)?(?:activity|event|seminar|training|celebration))?[.!]?$/i.test(saved)))
+        action=/^(?:to\s|for\s|attend\b|participat)/i.test(title)?title:'To attend '+title;
+    else if(title && saved && !contains(saved,title) && !contains(title,saved))
+        action=saved.replace(/[.\s]+$/,'')+' ('+title+')';
+    else if(title && saved && contains(title,saved) && !contains(saved,title))
+        action=/^(?:to\s|for\s|attend\b|participat)/i.test(saved)?saved+' ('+title+')':title;
+    action=action.replace(/[.\s]+$/,'');
+    if(/^attend\b/i.test(action))action='To '+action.charAt(0).toLowerCase()+action.slice(1);
+    const venues=[];
+    const explicit=first(ta.venue,ta.activity_venue);
+    if(explicit)venues.push(explicit);
+    for(const session of (Array.isArray(plan?.sessions)?plan.sessions:[])){
+        const venue=clean(session?.venue);
+        if(venue&&!venues.some(v=>contains(v,venue)||contains(venue,v)))venues.push(venue);
+    }
+    const address=first(ta.venue_address,ta.destination);
+    if(address && !venues.some(v=>norm(v)===norm(address)||norm(v).endsWith(', '+norm(address)))){
+        const i=venues.findIndex(v=>contains(address,v));
+        if(i>=0)venues[i]=address;else venues.push(address);
+    }
+    const location=venues.join(', ');
+    if(location && !contains(action,location))action+=(action?' at ':'')+location;
+    // Only explicit activity dates, never the itinerary's travel interval.
+    const usePlan=!!(clean(plan?.activity_from)||clean(plan?.activity_to));
+    const from=usePlan?clean(plan.activity_from):clean(ta.activity_from),to=usePlan?clean(plan.activity_to):clean(ta.activity_to);
+    const a=travelAppendix45DateParts(from),b=travelAppendix45DateParts(to);
+    const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const md=p=>months[Number(p.month)-1]+' '+Number(p.day);
+    const full=p=>md(p)+', '+p.year;
+    let period='';
+    if(a&&b&&a.iso<=b.iso){
+        if(a.iso===b.iso)period='on '+full(a);
+        else if(a.year===b.year&&a.month===b.month)period='from '+md(a)+' to '+Number(b.day)+', '+b.year;
+        else if(a.year===b.year)period='from '+md(a)+' to '+full(b);
+        else period='from '+full(a)+' to '+full(b);
+        if(!contains(action,period) && !(a.iso===b.iso&&contains(action,full(a))))action+=(action?' ':'')+period;
+    }
+    return {text:action?action.replace(/[.\s]+$/,'')+'.':'',hasActivityPeriod:!!period};
+};
+const travelAppendix45Office = (organization, priorStation='') => {
+    if(organization?.kind==='SCHOOL'){
+        const school=String(organization.name??'').trim();
+        if(!school)throw Error('The selected school name is unavailable. Reopen the itinerary.');
+        return {entity:'Department of Education',station:school};
+    }
+    return {entity:'Department of Education',station:priorStation||''};
+};
+// Itinerary presentation and deliberate draft edits use chronological order.
+// Preserve original row indexes for read-only views and indexed edit/remove controls.
+// Missing times stay after timed entries on that date. Equal keys retain source order.
+const travelChronologicalEntries = (rows=[]) => {
+    const dateKey=value=>/^\d{4}-\d{2}-\d{2}$/.test(String(value||''))?String(value):'9999-99-99';
+    const timeKey=value=>{
+        const m=/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(String(value||'').trim());
+        if(!m||Number(m[1])>23||Number(m[2])>59||Number(m[3]||0)>59)return null;
+        return Number(m[1])*3600+Number(m[2])*60+Number(m[3]||0);
+    };
+    return rows.map((row,i)=>({row,i,date:dateKey(row.date),time:timeKey(row.departure)??timeKey(row.arrival)??86400}))
+        .sort((a,b)=>(a.date<b.date?-1:a.date>b.date?1:0)||a.time-b.time||a.i-b.i);
+};
+const travelChronologicalRows = rows => travelChronologicalEntries(rows).map(entry=>entry.row);
 const travelAppendix45Html = (record,options={}) => {
-    const esc=travelPrintEscape,estimated=!!options.estimated,rows=record.rows||[];
+    const esc=travelPrintEscape,estimated=!!options.estimated,rows=travelChronologicalRows(record.rows||[]);
     const amt=v=>Number(v)>0?travelPeso(v):'';
     const money=v=>esc(amt(v));
     const sum={fare:0,per_diem:0,other:0};
-    const lines=rows.map((r,index)=>{
+    const lineRows=rows.map(r=>{
         const amount=Number(r.fare||0)+Number(r.per_diem||0)+Number(r.other||0);
         for(const k of Object.keys(sum))sum[k]+=Number(r[k]||0);
-        return '<tr><td>'+esc(r.date||'')+'</td><td>'+esc(r.places||'')+'</td><td>'+esc(r.departure||'')+'</td><td>'+esc(r.arrival||'')+'</td><td>'+esc(r.means||'')+'</td><td class="amount">'+money(r.fare)+'</td><td class="amount">'+money(r.per_diem)+'</td><td class="amount">'+money(r.other)+'</td><td class="amount">'+esc(travelPeso(amount))+'</td></tr>';
-    }).join('');
+        return '<tr><td class="date">'+esc(travelAppendix45ShortDate(r.date))+'</td><td>'+esc(r.places||'')+'</td><td class="time">'+esc(r.departure||'')+'</td><td class="time">'+esc(r.arrival||'')+'</td><td>'+esc(r.means||'')+'</td><td class="amount">'+money(r.fare)+'</td><td class="amount">'+money(r.per_diem)+'</td><td class="amount">'+money(r.other)+'</td><td class="amount">'+esc(travelPeso(amount))+'</td></tr>';
+    });
+    const lastLine=rows.length>8?lineRows.pop():'';
+    const lines=lineRows.join('');
+    const columns='<colgroup>'+['date','places','departure','arrival','means','fare','per-diem','others','total'].map(k=>'<col class="col-'+k+'">').join('')+'</colgroup>';
     const total=sum.fare+sum.per_diem+sum.other;
-    const td=' style="padding:4px 5px"';
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Appendix 45 · Itinerary of Travel</title><style>'+
-        '@page{size:A4 landscape;margin:10mm}body{font:10.5px "Bookman Old Style",Georgia,serif;color:#161616}h1{text-align:center;font-size:15px;margin:2px 0 13px}'+
-        'p{margin:4px 0}.meta{width:100%;margin:0 0 9px}.meta td{border:0;padding:3px 5px}.grid{width:100%;border-collapse:collapse;table-layout:fixed}'+
-        '.grid th,.grid td{border:1px solid #333;padding:5px 4px;vertical-align:top;overflow-wrap:anywhere}.grid th{text-align:center;font-weight:bold}'+
-        '.amount{text-align:right;white-space:nowrap}.sign{display:flex;gap:22px;margin-top:10px}.sign>div{flex:1;min-height:88px}'+
-        '.line{border-bottom:1px solid #333;margin:24px 12px 3px}.small{font-size:9px}.center{text-align:center}.signer-name{text-align:center;font-weight:bold;font-size:10px;margin:2px 0}.signer-title{text-align:center;font-size:9px;font-style:italic;margin:1px 0}.sign-note{font-size:8.5px;margin-top:8px;color:#343434}.draft{padding:5px 8px;border:1px dashed #555;font-weight:bold;text-align:center;margin-bottom:5px}'+
-        '</style></head><body><p class="small" style="text-align:right">Appendix 45</p>'+
+    const field=(label,value)=>'<div class="field"><b>'+label+':</b> <span>'+esc(value||'__________________')+'</span></div>';
+    const signer=(role,extra='')=>{
+        const s=record.signers?.[role]||{};
+        return '<div class="signature"><div class="signature-space"></div><div class="sign-name">'+(s.name||(role==='prepared'&&record.employee)?esc(s.name||record.employee):'&nbsp;')+'</div><div class="sign-caption">Signature over Printed Name</div>'+(s.position||role==='prepared'&&record.position?'<div class="sign-position">'+esc(s.position||record.position)+'</div>':'')+(extra?'<div class="sign-caption">'+extra+'</div>':'')+'</div>';
+    };
+    const stylesheetUrl=new URL('assets/travel-appendix45-print.css?v=20261204-3',window.location.href).href;
+    const dates=travelAppendix45ShortDate(record.travel_from)+(record.travel_to&&record.travel_to!==record.travel_from?' to '+travelAppendix45ShortDate(record.travel_to):'');
+    const filler=rows.length<=8?'<tr class="filler filler-'+rows.length+'" aria-hidden="true">'+ '<td></td>'.repeat(9)+'</tr>':'';
+    const warnings=(record.signers?.warnings||[]).map(esc).join(' ');
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Appendix 45 · Itinerary of Travel</title><link rel="stylesheet" data-ipdams-appendix45-print href="'+esc(stylesheetUrl)+'"></head><body><main class="appendix45-sheet">'+
+        '<div class="screen-note">'+(estimated?'Estimates only. Figures do not establish an authorized AR amount, accounting eligibility or payment.':'Printed from an IPDAMS documentary claim. Signatures must be personally executed on the actual paper form.')+(warnings?'<p><b>Signature verification needed:</b> '+warnings+'</p>':'')+'</div>'+
+        '<div class="appendix">Appendix 45</div><h1>ITINERARY OF TRAVEL</h1>'+
         (estimated?'<div class="draft">TEMPORARY / ESTIMATED ITINERARY — FOR PLANNING ONLY, NOT APPROVED OR SIGNED</div>':'')+
-        '<h1>ITINERARY OF TRAVEL</h1><table class="meta"><tr><td>Entity Name: '+esc(record.entity||'_____________________')+'</td><td>Fund Cluster: '+esc(record.fund_cluster||'_____________________')+'</td><td>No.: '+esc(record.number||'_____________')+'</td></tr>'+
-        '<tr><td>Name: '+esc(record.employee||'_____________________')+'</td><td colspan="2">Date of Travel: '+esc(record.travel_from||'')+(record.travel_to&&record.travel_to!==record.travel_from?' to '+esc(record.travel_to):'')+'</td></tr>'+
-        '<tr><td>Position: '+esc(record.position||'_____________________')+'</td><td colspan="2">Purpose of Travel: '+esc(record.purpose||'_____________________')+'</td></tr>'+
-        '<tr><td colspan="3">Official Station: '+esc(record.station||'_____________________')+'</td></tr></table>'+
-        '<table class="grid"><thead><tr><th rowspan="2" style="width:8%">Date</th><th rowspan="2" style="width:22%">Places to be visited<br>(Destination)</th><th colspan="2">T I M E</th><th rowspan="2" style="width:14%">Means of Transportation</th><th rowspan="2" style="width:10%">Transportation</th><th rowspan="2" style="width:9%">Per Diem</th><th rowspan="2" style="width:9%">Others</th><th rowspan="2" style="width:10%">Total Amount</th></tr><tr><th style="width:9%">Departure</th><th style="width:9%">Arrival</th></tr></thead><tbody>'+
-        lines+'<tr><td colspan="5" style="text-align:right"><b>TOTAL</b></td><td class="amount"><b>'+esc(travelPeso(sum.fare))+'</b></td><td class="amount"><b>'+esc(travelPeso(sum.per_diem))+'</b></td><td class="amount"><b>'+esc(travelPeso(sum.other))+'</b></td><td class="amount"><b>'+esc(travelPeso(total))+'</b></td></tr></tbody></table>'+
-        '<div class="sign"><div><b>Prepared by:</b><div class="line"></div><p class="signer-name">'+esc(record.signers?.prepared?.name||'_______________________')+'</p><p class="signer-title">'+esc(record.signers?.prepared?.position||'Employee / Travel Claimant')+'</p></div>'+
-        '<div><b>Certified by:</b><div class="small">I certify that: (1) I have reviewed the foregoing itinerary, (2) the travel is necessary to the service, (3) the period covered is reasonable and (4) the expenses claimed are proper.</div><div class="line"></div><p class="signer-name">'+esc(record.signers?.certified?.name||'_______________________')+'</p><p class="signer-title">'+esc(record.signers?.certified?.position||'Immediate Supervisor')+'</p></div>'+
-        '<div><b>Approved by:</b><div class="line"></div><p class="signer-name">'+esc(record.signers?.approved?.name||'_______________________')+'</p><p class="signer-title">'+esc(record.signers?.approved?.position||'Schools Division Superintendent')+'</p></div></div>'+
-        ((record.signers?.warnings||[]).length?'<p class="sign-note"><b>Signature verification needed:</b> '+(record.signers.warnings.map(esc).join(' '))+'</p>':'')+
-        '<p class="small">'+(estimated?'ESTIMATES ONLY. Figures do not establish an authorized AR amount, accounting eligibility or payment.':'Printed from an IPDAMS documentary claim. Signatures must be personally executed on the actual paper form.')+'</p></body></html>';
+        '<div class="meta">'+field('Entity Name',record.entity)+'<div class="fund-number">'+field('Fund Cluster',record.fund_cluster)+field('No.',record.number)+'</div></div>'+
+        '<div class="travel-info"><div>'+field('Name',record.employee)+field('Position',record.position)+field('Official Station',record.station)+'</div><div>'+field('Date of Travel',dates)+field('Purpose of Travel',record.purpose)+'</div></div>'+
+        '<table class="grid">'+columns+'<thead><tr><th rowspan="2">Date</th><th rowspan="2">Places to be visited<br>(Destination)</th><th colspan="2">T I M E</th><th rowspan="2">Means of<br>Transportation</th><th rowspan="2">Transpor-<br>tation</th><th rowspan="2">Per<br>Diem</th><th rowspan="2">Others</th><th rowspan="2">Total<br>Amount</th></tr><tr><th>Departure</th><th>Arrival</th></tr></thead><tbody class="legs">'+lines+filler+'</tbody><tbody class="closing-group"><tr class="closing-row"><td colspan="9" class="closing-cell"><div class="closing-block"><table class="closing-grid">'+columns+'<tbody>'+lastLine+'</tbody><tbody class="totals"><tr><th colspan="5" scope="row">TOTAL</th><td class="amount">'+esc(travelPeso(sum.fare))+'</td><td class="amount">'+esc(travelPeso(sum.per_diem))+'</td><td class="amount">'+esc(travelPeso(sum.other))+'</td><td class="amount">'+esc(travelPeso(total))+'</td></tr></tbody></table>'+
+        '<div class="signatories"><section class="certifier"><p>I certify that : (1) I have reviewed the foregoing itinerary, (2) the travel is necessary to the service, (3) the period covered is reasonable and (4) the expenses claimed are proper.</p>'+signer('certified','Immediate Supervisor')+'</section><div class="right-signatures"><section class="prepared"><b>Prepared by :</b>'+signer('prepared')+'</section><section class="approved"><b>Approved by:</b>'+signer('approved','Agency Head/Authorized Representative')+'</section></div></div></div></td></tr></tbody></table></main></body></html>';
 };
+// Use a real same-origin navigation instead of document.write + a late CSS link.
+// The preview endpoint contains no document data and runs no scripts of its own.
+const travelPrintAppendix45 = (popup,html) => new Promise((resolve,reject)=>{
+    let finished=false, deadline, poll;
+    const stopTimers=()=>{window.clearTimeout(deadline);window.clearTimeout(poll);};
+    const fail=(reason)=>{
+        if(finished)return;
+        finished=true;stopTimers();
+        const message='Appendix 45 print stopped: '+reason;
+        try{if(!popup.closed && popup.document.body)popup.document.body.textContent=message;}
+        catch(error){/* The popup may have been closed or navigated away. */}
+        reject(Error(message));
+    };
+    try{
+        if(popup.closed)throw Error('print window was closed.');
+        const parsed=new DOMParser().parseFromString(html,'text/html');
+        const templateLink=parsed.querySelector('link[data-ipdams-appendix45-print]');
+        const main=parsed.querySelector('main.appendix45-sheet');
+        if(!templateLink || !main)throw Error('print template is incomplete.');
+        const url=new URL(templateLink.getAttribute('href'),window.location.href);
+        if(url.origin!==window.location.origin || !url.pathname.endsWith('/assets/travel-appendix45-print.css'))
+            throw Error('invalid stylesheet URL.');
+        const shell=new URL('../api/travel_appendix45_preview.php',url);
+        const inspect=async()=>{
+            if(finished)return;
+            try{
+                if(popup.closed)throw Error('print window was closed.');
+                const doc=popup.document;
+                if(doc.URL!==shell.href || doc.readyState!=='complete'){
+                    poll=window.setTimeout(inspect,50);return;
+                }
+                if(!doc.body?.hasAttribute('data-ipdams-appendix45-preview'))
+                    throw Error('invalid preview page.');
+                const link=doc.querySelector('link[data-ipdams-appendix45-print]');
+                if(!link || link.href!==url.href || !link.sheet)
+                    throw Error('stylesheet could not be loaded.');
+                // Import only the escaped form, not the original document head.
+                doc.body.replaceChildren(doc.importNode(main,true));
+                const cell=doc.querySelector('.grid th');
+                if(!cell || popup.getComputedStyle(cell).borderTopStyle!=='solid')
+                    throw Error('stylesheet did not apply the required form borders.');
+                await Promise.resolve(doc.fonts?.ready);
+                if(finished)return;
+                if(popup.closed || popup.document!==doc || !link.sheet || !cell.isConnected ||
+                    popup.getComputedStyle(cell).borderTopStyle!=='solid')
+                    throw Error('preview changed before printing.');
+                popup.focus();popup.print();
+                finished=true;stopTimers();resolve();
+            }catch(error){fail(error.message||'print window failed.');}
+        };
+        deadline=window.setTimeout(()=>fail('preview, stylesheet or fonts did not become ready.'),15000);
+        popup.location.replace(shell.href);
+        poll=window.setTimeout(inspect,50);
+    }catch(error){fail(error.message||'print preparation failed.');}
+});
 // CENRR Annex A has a different supervisory chain from Appendix 45:
 // Teacher -> appointed School Principal; Principal/School Head -> SDS.
 // Never use the Appendix 45 ASDS certifier for a Principal's CENRR.
@@ -342,6 +480,17 @@ const travelCenrrDraftHtml = (info,items,stylesheetUrl) => {
         '<tr class="expense blank"><td>&nbsp;</td><td colspan="2"></td><td></td></tr>').join('');
     const purpose=String(info.purpose||'').trim();
     const signer=(text,missing='')=>esc(String(text||'').trim()||missing);
+    const fittedName=value=>{
+        const name=String(value??'').trim().replace(/\s+/g,' ');
+        if(!name)return '';
+        const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+        if(!ctx)throw Error('Cannot measure Annex A signatory names. Try another browser.');
+        ctx.font='700 13.333333px Arial, Helvetica, sans-serif';
+        const metrics=ctx.measureText(name);
+        const width=Math.max(16,Math.ceil(metrics.width+8));
+        if(!Number.isFinite(width))throw Error('Cannot measure Annex A signatory names.');
+        return '<svg class="cenrr-fit-name" xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="20" viewBox="0 0 '+width+' 20" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+esc(name)+'"><text x="'+(width/2)+'" y="14" text-anchor="middle">'+esc(name)+'</text></svg>';
+    };
     return '<!doctype html><html lang="en"><head><meta charset="utf-8">'+
       '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Annex A · Certification of Expenses Not Requiring Receipts</title>'+
       '<link rel="stylesheet" data-ipdams-cenrr-print href="'+esc(stylesheetUrl)+'"></head><body class="cenrr-print">'+
@@ -359,11 +508,13 @@ const travelCenrrDraftHtml = (info,items,stylesheetUrl) => {
       '<tr class="total-row"><th colspan="3">Total</th><th class="amount">'+money(total)+'</th></tr>'+
       '<tr class="purpose-row"><td colspan="4">'+(purpose?esc(purpose):'&nbsp;')+'</td></tr>'+
       '<tr class="declaration"><td colspan="4">I hereby certify that above expenses are incurred as they are necessary for the above cited purposes, that above goods and services were acquired from parties not issuing receipts. And that I am fully aware that willful falsification of statements is punishable by law.</td></tr>'+
-      '<tr class="signature-heading"><td></td><td colspan="2">Certified Correct:</td><td>Noted by:</td></tr>'+
-      '<tr class="signature-line"><td>Signature</td><td colspan="2"></td><td></td></tr>'+
-      '<tr class="signer"><td>Printed Name:</td><td colspan="2" class="center field-strong"><u>'+signer(info.employee)+'</u></td><td class="center field-strong"><u>'+signer(info.supervisor)+'</u></td></tr>'+
-      '<tr class="signer"><td>Designation:</td><td colspan="2" class="center">'+signer(info.position)+'</td><td class="center">'+signer(info.supervisor_position)+'</td></tr>'+
-      '<tr class="signer"><td>Date:</td><td colspan="2" class="center">'+signer(info.certified_date,'__________________')+'</td><td class="center"></td></tr>'+
+      '<tr class="cenrr-signature-block"><td colspan="4" class="cenrr-signature-shell"><table class="cenrr-signature-table"><colgroup><col class="cenrr-signature-label"><col class="cenrr-signature-person"><col class="cenrr-signature-person"></colgroup><tbody>'+
+      '<tr class="signature-heading"><td></td><td>Certified Correct:</td><td>Noted by:</td></tr>'+
+      '<tr class="signature-line"><td>Signature</td><td></td><td></td></tr>'+
+      '<tr class="signer"><td>Printed Name:</td><td class="center field-strong">'+fittedName(info.employee)+'</td><td class="center field-strong">'+fittedName(info.supervisor)+'</td></tr>'+
+      '<tr class="signer"><td>Designation:</td><td class="center">'+signer(info.position)+'</td><td class="center">'+signer(info.supervisor_position)+'</td></tr>'+
+      '<tr class="signer"><td>Date:</td><td class="center">'+signer(info.certified_date,'__________________')+'</td><td class="center"></td></tr>'+
+      '</tbody></table></td></tr>'+
       '</tbody></table></body></html>';
 };
 // Appendix 47 · Certificate of Travel Completed. Always an unsigned paper draft.
@@ -12851,7 +13002,7 @@ h('div',{className:'employee-claim-actions'},
             const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
             const nr=s.travelNoReceiptRows||[];
             const reportCols=['claim_number','employee','travel_authority_number','itinerary_reference','date','places','category','amount','proof_status','support_reference','remarks'];
-            const cenrrCandidates=(doc?.itinerary?.rows||[]).flatMap((line,index)=>
+            const cenrrCandidates=travelChronologicalEntries(doc?.itinerary?.rows||[]).flatMap(({row:line,i:index})=>
                 ['fare','other'].filter(kind=>Number(line[kind])>0&&Number(line[kind])<=300&&
                     line[kind+'_proof']==='NO_RECEIPT').map(kind=>({
                     key:index+':'+kind,date:String(line.date||''),amount:Number(line[kind]),
@@ -12894,7 +13045,7 @@ h('div',{className:'employee-claim-actions'},
                     const division=(s.orgs||[]).find(o=>String(o.id)===String(organization.parent_division_id||''))?.name||'';
                     const purpose=String(activity?.text||'').trim()||
                         (claim.activity_title?'To attend '+String(claim.activity_title):'');
-                    const stylesheet=new URL('assets/travel-320-cenrr-print.css?v=0320-annex-a',window.location.href).href;
+                    const stylesheet=new URL('assets/travel-320-cenrr-print.css?v=0473-cenrr-signatures',window.location.href).href;
                     const html=travelCenrrDraftHtml({
                         employee:person.full_name||ta.employee?.full_name||'',
                         employee_no:person.employee_no||ta.employee?.employee_no||'',
@@ -12939,17 +13090,27 @@ h('div',{className:'employee-claim-actions'},
                         try{directory=await this.get('staff.directory',{organization_id:orgId});}
                         catch(error){directory=null;}
                     }
+                    let planning=null;
+                    try{planning=await this.get('travel.plan.detail',{organization_id:orgId,authority_id:doc.travel_authority_id});}
+                    catch(error){/* Historical claims can have no saved plan. Never infer activity dates. */}
+                    if(planning && (Number(planning.authority_id)!==Number(doc.travel_authority_id)||
+                        (planning.snapshot && Number(planning.snapshot.organization_id)!==Number(orgId))))
+                        throw Error('The linked itinerary does not match the selected Travel Authority.');
                     if(String(this.state.organization_id)!==orgId ||
                        Number(this.state.travelClaimDetail?.id)!==Number(detail?.id))
                         throw Error('The selected organization or claim changed. Reopen the itinerary and print again.');
                     const signers=travelResolveAppendix45Signers(doc,authority,directory,organization);
-                    const html=travelAppendix45Html({entity:organization.name||'',number:detail?.finalization?.itinerary_number||doc.itinerary.reference||'',
+                    const purposeInfo=travelAppendix45Purpose(authority,planning?.snapshot?.plan,doc.activity_title);
+                    if(!purposeInfo.hasActivityPeriod)signers.warnings.push('Activity dates are not recorded; review the linked Temporary Itinerary before signing.');
+                    else if(planning?.snapshot?.plan?.activity_from)signers.warnings.push('Activity dates are from the saved Temporary Itinerary; verify against actual activity evidence before signing.');
+                    const html=travelAppendix45Html({...travelAppendix45Office(organization,person.official_station||authority.snapshot?.employee?.official_station||''),number:detail?.finalization?.itinerary_number||doc.itinerary.reference||'',
                         employee:person.full_name||'',position:person.position_title||person.designation||'',
-                        station:person.official_station||'',purpose:doc.activity_title||'',
+                        purpose:purposeInfo.text,
+                        fund_cluster:doc.chargeability?.school_fund?.fund_cluster||doc.school_fund?.fund_cluster||'',
                         travel_from:doc.actual_from||'',travel_to:doc.actual_to||'',rows:doc.itinerary.rows||[],signers});
-                    popup.onload=()=>{popup.focus();popup.print();};
-                    popup.document.open();popup.document.write(html);popup.document.close();
+                    await travelPrintAppendix45(popup,html);
                 }catch(error){
+                    if(popup.closed){this.setState({travelClaimError:error.message||'Appendix 45 print failed'});return;}
                     popup.document.open();popup.document.write('<!doctype html><title>Appendix 45 unavailable</title><p>Print halted: '+travelPrintEscape(error.message||'Signatory lookup failed')+'</p><p>No signature names were invented or substituted.</p>');popup.document.close();
                     this.setState({travelClaimError:error.message||'Appendix 45 signatory lookup failed'});
                 }
@@ -13114,7 +13275,7 @@ h('div',{className:'employee-claim-actions'},
                 const emptyIndex=old.findIndex(row=>!row.date&&!row.places&&
                     !Number(row.fare)&&!Number(row.per_diem)&&!Number(row.other));
                 if(emptyIndex>=0){showExpense(emptyIndex);return;}
-                const previous=old[old.length-1];
+                const previous=travelChronologicalRows(old).at(-1);
                 const route=splitRoute(previous?.places||'');
                 const row={...emptyTravelItineraryLine(),date:previous?.date||d.actual_from||'',
                     departure:previous?.arrival||''};
@@ -13144,8 +13305,12 @@ h('div',{className:'employee-claim-actions'},
                     ['fare','other'].some(key=>Number(line[key])>0&&!['RECEIPT','NO_RECEIPT','ALTERNATIVE'].includes(line[key+'_proof']))?
                         'Select the actual receipt status for each nonzero fare or other expense.':'';
                 if(err){this.setState({travelClaimExpenseModal:{...modal,error:err}});return;}
-                changeItineraryLine(modal.index,'places',route);
-                this.setState({travelClaimExpenseModal:null});
+                // Commit the complete row and sort only after validation; the modal's index
+                // remains stable during typing and cancellation. Never sort evidence separately.
+                this.setState(prev=>({travelClaimDraft:{...prev.travelClaimDraft,
+                    itinerary:{...prev.travelClaimDraft.itinerary,
+                        rows:travelChronologicalRows(prev.travelClaimDraft.itinerary.rows.map((row,i)=>
+                            i===modal.index?{...row,places:route}:row))}},travelClaimExpenseModal:null}));
             };
             const setModalRoute=(key,value)=>this.setState(prev=>({travelClaimExpenseModal:
                 {...prev.travelClaimExpenseModal,[key]:value,routeTouched:true,error:''}}));
@@ -13158,7 +13323,7 @@ h('div',{className:'employee-claim-actions'},
             const actualTable=(rows,editable=false)=>h('div',{className:'travel-311-table-scroll'},
                 h('table',{className:'travel-311-table',role:'table'},
                     h('thead',null,h('tr',null,...['Date / Time','Travel route','Means','Transportation','DTE','Others','Total',''].map(t=>h('th',{key:t},t)))),
-                    h('tbody',null,...(rows||[]).map((line,i)=>h('tr',{key:i},
+                    h('tbody',null,...travelChronologicalEntries(rows||[]).map(({row:line,i})=>h('tr',{key:i},
                         h('td',null,line.date||'—',h('small',null,(line.departure||'—')+' → '+(line.arrival||'—'))),
                         h('td',null,line.places||'—'),h('td',null,line.means||'—'),
                         ...['fare','per_diem','other'].map(key=>h('td',{key,className:'travel-311-money'},Number(line[key])?money(line[key]):'—')),
@@ -13591,7 +13756,7 @@ h('div',{className:'employee-claim-actions'},
                 this.setState(prev=>({travelClaimDraft:{...prev.travelClaimDraft,
                     actual_from:plan.travel_from,actual_to:plan.travel_to,
                     itinerary:{reference:'',source_note:'Editable estimates copied from temporary TA '+plan.authority_number+
-                        '; replace all projected values with supported actual expense evidence.',rows}},
+                        '; replace all projected values with supported actual expense evidence.',rows:travelChronologicalRows(rows)}},
                     travelClaimError:'Estimate copied for editing only. Confirm actual amounts, dates and each receipt classification; no receipt status has been copied.'}));}
             catch(err){this.setState({travelClaimError:err.message});}
         };
@@ -13626,7 +13791,7 @@ h('div',{className:'employee-claim-actions'},
                 return a&&b?a+' → '+b:(a||b);
             };
             const openExpense=(index=null)=>{
-                const previous=index===null&&d.rows.length?d.rows[d.rows.length-1]:null;
+                const previous=index===null?travelChronologicalRows(d.rows).at(-1):null;
                 const previousRoute=splitTravelPlaces(previous?.places||'');
                 const row=index===null?{...emptyTravelPlanLeg(),
                     date:previous?.date||record.travel_from,
@@ -13754,7 +13919,7 @@ h('div',{className:'employee-claim-actions'},
                     }
                     nextDte.days.sort((a,b)=>a.date.localeCompare(b.date));
                 }
-                this.setState({travelPlanDraft:{...d,rows,dte:nextDte,ui_mode:'SINGLE_EXPENSE_ENTRY_V1'},
+                this.setState({travelPlanDraft:{...d,rows:travelChronologicalRows(rows),dte:nextDte,ui_mode:'SINGLE_EXPENSE_ENTRY_V1'},
                     travelPlanExpenseModal:null,travelPlanError:''});
             };
             const removeExpense=index=>{
@@ -13778,14 +13943,36 @@ h('div',{className:'employee-claim-actions'},
                 date:r.date,time:r[key+'_time']||'',places:r.places,category:label,estimate:r[key],
                 status:r[key+'_proof']||'UNKNOWN',purpose:r[key+'_purpose']||'',ordinal:i
             }))).sort((a,b)=>[a.date,a.time||'99:99',a.ordinal].join('|').localeCompare([b.date,b.time||'99:99',b.ordinal].join('|')));
-            const printPlan=()=>{
+            const printPlan=async()=>{
                 if(!record)return;
-                const entity=(s.orgs||[]).find(o=>String(o.id)===String(s.organization_id))?.name||'';
-                const formatted=travelAppendix45Html({entity,number:d.reference||'',employee:record.employee?.full_name||'',
-                    position:record.employee?.position||'',station:dte?.permanent_station||record.station?.name||'',
-                    purpose:record.activity_title||'',travel_from:record.travel_from,travel_to:record.travel_to,rows:d.rows},
-                    {estimated:true});
-                if(!travelOpenPrintHtml(formatted))this.setState({travelPlanError:'Allow the print window to open.'});
+                const popup=window.open('','_blank');
+                if(!popup){this.setState({travelPlanError:'Allow the print window to open.'});return;}
+                popup.document.open();popup.document.write('<!doctype html><title>Preparing Appendix 45</title><p>Loading signatory records for estimated itinerary…</p>');popup.document.close();
+                const orgId=String(s.organization_id),authorityId=Number(record.authority_id);
+                try{
+                    const organization=(s.orgs||[]).find(o=>String(o.id)===orgId);
+                    if(!organization||!authorityId)throw Error('Select a valid Travel Authority.');
+                    const authority=await this.get('travel.detail',{organization_id:orgId,type:'TA',id:authorityId});
+                    let directory=null;
+                    if(organization.kind==='SCHOOL'){
+                        try{directory=await this.get('staff.directory',{organization_id:orgId});}
+                        catch(error){directory=null;}
+                    }
+                    if(String(this.state.organization_id)!==orgId||Number(this.state.travelPlanDetail?.authority_id)!==authorityId||this.state.travelPlanDraft!==d)
+                        throw Error('The selected itinerary changed. Reopen the print preview.');
+                    const person=record.employee||{};
+                    const signers=travelResolveAppendix45Signers({employee:person,organization_id:orgId,travel_authority_id:authorityId,actual_from:record.travel_from},authority,directory,organization);
+                    const purposeInfo=travelAppendix45Purpose(authority,d,record.activity_title);
+                    if(!purposeInfo.hasActivityPeriod)signers.warnings.push('Activity dates are not recorded; enter both seminar dates in the Temporary Itinerary.');
+                    const formatted=travelAppendix45Html({...travelAppendix45Office(organization,dte?.permanent_station||record.station?.name||''),number:d.reference||'',employee:signers.prepared.name,
+                        position:signers.prepared.position,
+                        purpose:purposeInfo.text,travel_from:record.travel_from,travel_to:record.travel_to,rows:d.rows,signers,
+                        fund_cluster:authority.snapshot?.fund?.fund_cluster||''},{estimated:true});
+                    await travelPrintAppendix45(popup,formatted);
+                }catch(error){
+                    if(!popup.closed){popup.document.open();popup.document.write('<!doctype html><title>Appendix 45 unavailable</title><p>Print halted: '+travelPrintEscape(error.message||'Estimated itinerary print failed')+'</p>');popup.document.close();}
+                    this.setState({travelPlanError:error.message||'Estimated itinerary print failed'});
+                }
             };
             return h('section',{className:'surface travel-299-plan'},
                 h('header',{className:'travel-claims-head'},h('div',null,h('h3',null,'Temporary Itinerary · Estimated Travel Expenses'),
@@ -13878,7 +14065,7 @@ h('div',{className:'employee-claim-actions'},
                                 onClick:()=>openExpense()},'Add Expenses')),
                         d.rows.length?h('div',{className:'travel-plan-scroll'},h('table',{className:'travel-plan-history-table travel-305-expense-table'},
                             h('thead',null,h('tr',null,...['Date','Place / route','Transportation','DTE','Others','Total','Actions'].map(k=>h('th',{key:k},k)))),
-                            h('tbody',null,...d.rows.map((row,i)=>h('tr',{key:i},
+                            h('tbody',null,...travelChronologicalEntries(d.rows).map(({row,i})=>h('tr',{key:i},
                                 h('td',null,row.date||'—',
                                     (row.departure||row.arrival)?h('div',{className:'travel-306-time-range'},
                                         (row.departure||'—')+' – '+(row.arrival||'—')):null),

@@ -1,0 +1,10 @@
+/* Allocation page only. Native select is filtered by a separate search control. */
+#finance-allocation .fa-uacs-picker { display:grid; gap:6px; min-width:0; }
+#finance-allocation [data-manual-label] { min-width:0; }
+#finance-allocation [data-manual-label][hidden] { display:none !important; }
+#finance-allocation .fa-uacs-picker select { width:100%; min-width:0; text-overflow:ellipsis; }
+#finance-allocation .fa-uacs-picker small { font-size:11px; color:#526675; overflow-wrap:anywhere; }
+#finance-allocation .fa-uacs-picker .fa-uacs-warning { color:#962c24; }
+#finance-allocation .allocation-row { align-items:start; }
+#finance-allocation .allocation-row button, #finance-allocation .accounting-debit button { align-self:end; }
+#finance-allocation .fa-uacs-picker input:focus, #finance-allocation .fa-uacs-picker select:focus { outline:2px solid #118e82; outline-offset:1px; }
