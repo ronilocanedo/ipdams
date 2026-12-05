@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/DivisionBirRemittance.php';
 /**
  * v0.2.420 — Division-wide, READ-ONLY withholding monitoring workpaper.
  * Source: original finalized DVs and withholding_components. Never infer BIR
@@ -202,6 +203,7 @@ final class DivisionWithholdingRegister {
             $rows[$index]['bir_settlement']='NOT_VERIFIED_BY_THIS_REPORT';
             $mapped[(int)$r['dv_id']]=$index;
         }
+        $evidence=DivisionBirRemittance::reportEvidence($this->db,array_map(static fn($w)=>['id'=>$w['id'],'dv_id'=>$w['dv_id'],'office_id'=>$rows[$mapped[(int)$w['dv_id']]]['organization_id'],'atc_code'=>$w['atc_code'],'amount'=>$w['amount']],$components),$division);
         foreach($components as $w){
             $id=(int)$w['dv_id'];if(!isset($mapped[$id]))continue;
             $i=$mapped[$id];
@@ -209,7 +211,7 @@ final class DivisionWithholdingRegister {
             $rows[$i]['components'][]=['id'=>(int)$w['id'],'atc_code'=>(string)$w['atc_code'],
                 'disposition'=>(string)$w['disposition'],'amount'=>(string)$w['amount'],
                 'tax_base'=>(string)$w['tax_base'],
-                'rate_percent'=>self::historicalRatePercent((string)$w['rate_percent'])];
+                'rate_percent'=>self::historicalRatePercent((string)$w['rate_percent']),'bir_evidence'=>$evidence[(int)$w['id']]??'No BIR evidence recorded in IPDAMS'];
         }
         // Eligibility is a property of the WHOLE saved DV. An ATC or
         // disposition filter must never make a mixed-tax DV look like an
@@ -248,6 +250,8 @@ final class DivisionWithholdingRegister {
         }
         foreach($rows as &$r){
             $id=(int)$r['dv_id'];
+            $recorded=count(array_filter($r['components'],static fn($c)=>$c['bir_evidence']!=='No BIR evidence recorded in IPDAMS'));
+            $r['bir_settlement']=$recorded.'/'.$r['component_count'].' components with BIR evidence recorded';
             $r['check_released_at']=$releaseByDv[$id]??null;
             if($r['office_kind']==='SCHOOL'&&($onlySchoolUtilization[$id]??false)){
                 $n=$noticesByDv[$id]??null;
@@ -335,7 +339,7 @@ final class DivisionWithholdingRegister {
                     $r['source_code'],$r['dv_number'],$r['document_date'],$r['gross_amount'],
                     implode(' | ',$bases),implode(' | ',$codes),implode(' | ',$rates),
                     $r['withheld'],$r['net_payment'],implode('; ',$detail),
-                    $r['notice_status'],$r['check_released_at'],'NOT VERIFIED IN THIS REPORT'];
+                    $r['notice_status'],$r['check_released_at'],$r['bir_settlement']];
             }
         }else{
             $entries[]=['Office','Office type','Fiscal year','Fund','Source code','DV number',
@@ -347,7 +351,7 @@ final class DivisionWithholdingRegister {
                     $r['source_code'],$r['dv_number'],$r['document_date'],
                     $r['gross_amount'],$r['net_payment'],$c['atc_code'],$c['rate_percent'],
                     $c['disposition'],$c['tax_base'],$c['amount'],$r['notice_status'],
-                    $r['check_released_at'],'NOT VERIFIED IN THIS REPORT'];
+                    $r['check_released_at'],$c['bir_evidence']];
         }
         demand(count($entries)<=self::MAX_EXPORT_COMPONENTS+1,
             'Too many tax rows in one export; narrow your report filters',409);

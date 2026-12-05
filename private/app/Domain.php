@@ -1005,6 +1005,7 @@ final class Domain {
         $org=$this->org($d);$fund=$this->record('funds',idOf($d,'fund_id'),$org);
         $totals=$this->fundAvailabilityTotals($org,(int)$fund['id']);
         if(isset($d['bank_account_id']) && (int)$d['bank_account_id']>0){
+            $totals['fund_allocation_scope']=(new FinancialAllocation($this->db,$this->user))->fundOnlyScope($org,(int)$fund['id'],idOf($d,'bank_account_id'),isset($d['document_date'])?(string)$d['document_date']:null);
             $mode=$this->schoolUtilizableFundingMode($org,(int)$fund['id']);
             $isTaxTransfer=false;
             if(isset($d['tax_transfer_dv_id'])){
@@ -1019,14 +1020,19 @@ final class Domain {
                     $confirmed=$isTaxTransfer
                         ?['confirmed_cents'=>0,'pending_cents'=>0,'recorded_eligible_cents'=>0]
                         :$this->confirmedRetainedAuthority($org,(int)$fund['id']);
+                    $used=$isTaxTransfer?0:$this->verifiedRetainedFundingUsed($org,$fund,$totals,$confirmed);
+                    $raw=RetainedTaxBalance::signed((string)$totals['available_allocation']);
+                    $remaining=$isTaxTransfer?null:FundCashFinalization::remainingAuthority($raw,$confirmed['recorded_eligible_cents'],$used);
                     $totals['bank_cash_readiness']=['ready'=>true,'cash_basis'=>$bank['cash_basis'],
                         'actual_bank_cash_requires_officer_attestation'=>true,
                         'bank_cash'=>moneyString($bank['fund_cash_cents']),
                         'required_minimum'=>moneyString($bank['minimum_cents']),
-                        'confirmed_retained'=>moneyString(max(0,$confirmed['confirmed_cents']-max(0,-(
-                            str_starts_with((string)$totals['available_allocation'],'-')
-                                ?-moneyCents(ltrim((string)$totals['available_allocation'],'-'))
-                                :moneyCents((string)$totals['available_allocation']))))),
+                        // Conservative confirmed-unused lower bound; old snapshots do not
+                        // always allocate consumption individually between confirmed/pending.
+                        'confirmed_retained'=>moneyString(max(0,$confirmed['confirmed_cents']-$used)),
+                        'retained_unused'=>moneyString($remaining['unused_cents']??0),
+                        'retained_used'=>moneyString($used),
+                        'ordinary_after_verified_retained_use'=>$remaining===null?null:moneyString($remaining['ordinary_cents']),
                         'retained_pending'=>moneyString($confirmed['pending_cents']),
                         'gross_authority_headroom'=>moneyString(max(0,(
                             str_starts_with((string)$totals['available_allocation'],'-')
@@ -1158,6 +1164,22 @@ final class Domain {
         return ['confirmed_cents'=>$confirmed,'source_component_ids'=>$ids,
             'recorded_eligible_cents'=>$eligible,'pending_cents'=>$eligible-$confirmed,
             'pending_component_ids'=>$pendingIds];
+    }
+
+    /** Shared read/finalization evidence: no deficit-derived consumption.
+     * The finalization caller already holds the coordinated financial locks.
+     * Never infer missing history or authorize based on a UI value.
+     */
+    private function verifiedRetainedFundingUsed(int $org,array $fund,array $totals,array $recorded):int {
+        $liabilities=$this->schoolDivisionTaxAccountability($org);
+        $liability=$liabilities[(int)$fund['id']]??null;
+        $view=$this->retainedBalanceView($org,$fund,$totals,$liability);
+        demand($view['retained_balance_status']!=='REVIEW_REQUIRED' &&
+            is_string($view['retained_funding_applied']??null) &&
+            is_string($view['retained_eligible']??null) &&
+            moneyCents($view['retained_eligible'])===$recorded['recorded_eligible_cents'],
+            'Verified retained funding history is incomplete; reconcile original DV and tax evidence.',409);
+        return moneyCents($view['retained_funding_applied']);
     }
 
     /** Active only for verified NON_IUS / Division school-utilization funds.
@@ -6311,6 +6333,7 @@ final class Domain {
                 'Confirm you checked actual bank cash, unrecorded charges, outstanding commitments and required maintaining balance before finalization.',409);
             $cash=$this->verifiedFundBankCash($org,(int)$fund['id'],$bankId,true);
             $recorded=$this->confirmedRetainedAuthority($org,(int)$fund['id']);
+            $verifiedUsed=$this->verifiedRetainedFundingUsed($org,$fund,$fundAvailable,$recorded);
             $currentEligible=0;
             if($dv['dv_type']==='REGULAR')foreach($taxes as $tax){
                 if(($tax['disposition']??'')==='SCHOOL_UTILIZATION'&&
@@ -6320,7 +6343,7 @@ final class Domain {
             $retainedFunding=FundCashFinalization::authorize(
                 $required,moneyCents($dv['deductions']),$available,
                 $recorded['recorded_eligible_cents'],$cash['fund_cash_cents'],
-                $cash['minimum_cents'],$currentEligible);
+                $cash['minimum_cents'],$currentEligible,$verifiedUsed);
             $selfLeft=$retainedFunding['same_dv_withheld_used_cents'];
             $retainedFunding['same_dv_withholding_components']=[];
             if($selfLeft>0){
@@ -6571,6 +6594,7 @@ final class Domain {
         $tax=one($this->db,"SELECT w.*,v.organization_id,v.status dv_status,v.fund_id dv_fund FROM withholding_components w JOIN disbursement_vouchers v ON v.id=w.dv_id WHERE w.id=? FOR UPDATE",[idOf($d,'component_id')]);demand($tax!==null&&(int)$tax['organization_id']===$org&&$tax['dv_status']==='FINALIZED','Withholding component unavailable');$state=requiredString($d,'state',30);demand(in_array($state,['CONFIRMED_CREDIT','REMITTED'],true),'Invalid tax completion');
         demand(($state==='CONFIRMED_CREDIT'&&$tax['disposition']==='SCHOOL_UTILIZATION')||($state==='REMITTED'&&$tax['disposition']==='REMIT'),'Tax disposition mismatch');
         demand(one($this->db,"SELECT 1 FROM tax_disposition_events WHERE component_id=? AND state IN ('CONFIRMED_CREDIT','REMITTED')",[$tax['id']])===null,'Tax component already closed');
+        if($state==='REMITTED')demand(one($this->db,"SELECT 1 FROM audit_events WHERE event_type='BIR_COMPONENT_SETTLED_V1' AND entity_type='BIR_COMPONENT' AND entity_id=? LIMIT 1",[$tax['id']])===null,'BIR settlement evidence is already recorded for this component; review the BIR remittance register.',409);
         if($state==='REMITTED')
             demand(one($this->db,"SELECT 1 FROM school_tax_transfer_components tc JOIN school_tax_transfers tr ON tr.id=tc.transfer_id WHERE tc.component_id=? AND tr.status<>'CANCELLED' LIMIT 1",[$tax['id']])===null,
                 'This tax is reserved in a school-to-Division transfer DV. Division must acknowledge its released check instead.',409);
@@ -7920,8 +7944,14 @@ final class Domain {
                         $verified=$this->schoolUtilizableFundingMode($org,(int)$rec['fund_id']);
                         if($verified['enabled']){
                             $confirmed=$this->confirmedRetainedAuthority($org,(int)$rec['fund_id']);
-                            $previouslyConsumed=max(0,-$ordinaryCents);
-                            $unused=max(0,$confirmed['recorded_eligible_cents']-$previouslyConsumed);
+                            $fund=$this->record('funds',(int)$rec['fund_id'],$org);
+                            $previouslyConsumed=$this->verifiedRetainedFundingUsed($org,$fund,$authority,$confirmed);
+                            $remaining=FundCashFinalization::remainingAuthority($ordinaryCents,$confirmed['recorded_eligible_cents'],$previouslyConsumed);
+                            $unused=$remaining['unused_cents'];
+                            $ordinaryCents=$remaining['ordinary_cents'];
+                            $result['funding_basis_preview']['ordinary_available_cents']=$ordinaryCents;
+                            $result['funding_basis_preview']['ordinary_shortfall_cents']=max(0,moneyCents($rec['gross'])-$ordinaryCents);
+                            $result['funding_basis_preview']['recorded_retained_used_cents']=$previouslyConsumed;
                             $currentTax=0;
                             if($rec['dv_type']==='REGULAR')foreach($result['withholding'] as $tax){
                                 if(($tax['disposition']??'')==='SCHOOL_UTILIZATION'&&
@@ -7952,12 +7982,25 @@ final class Domain {
                         'can_finalize_using_bank_cash_mode'=>false];
                 }
             }
+            // A separate presentation balance; do not replace the raw posting gate
+            // for funds that do not qualify for the retained-tax authorization route.
+            $displayBalance=$balance;
+            if($rec['status']==='DRAFT'&&$transfer===null&&($result['funding_basis_preview']['new_bank_cash_mode_enabled']??false)){
+                $displayBalance=moneyString($result['funding_basis_preview']['ordinary_available_cents']);
+                $enough=$authority['has_allocation']&&$result['funding_basis_preview']['ordinary_available_cents']>=moneyCents($rec['gross']);
+            }elseif($rec['status']!=='DRAFT'){
+                $fundForView=$this->record('funds',(int)$rec['fund_id'],$org);
+                $liabilities=$this->schoolDivisionTaxAccountability($org);
+                $view=$this->retainedBalanceView($org,$fundForView,$authority,$liabilities[(int)$rec['fund_id']]??null);
+                $displayBalance=$view['adjusted_remaining_allocation'];
+            }
             $result['accounting_readiness']=[
                 'mode'=>$workpaper['applicable']?(string)$workpaper['treatment']:'MANUAL_ACCOUNTING_REVIEW',
                 'explanation'=>(string)($workpaper['message']??''),
                 'saved_accounting_versions'=>(int)($saved['n']??0),
                 'has_authorized_allocation'=>(bool)$authority['has_allocation'],
-                'available_allocation'=>$balance,
+                'available_allocation'=>$displayBalance,
+                'raw_available_allocation'=>$balance,
                 'sufficient_allocation'=>$enough,
                 'gross'=>(string)$rec['gross'],
                 'withholding'=>(string)$rec['deductions'],

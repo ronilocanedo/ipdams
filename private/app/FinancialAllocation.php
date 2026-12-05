@@ -39,20 +39,97 @@ final class FinancialAllocation {
         foreach(q($this->db,'SELECT * FROM withholding_components WHERE dv_id=? ORDER BY id',[$dv])->fetchAll() as $t){$t['cents']=moneyCents($t['amount']);if($t['cents']>0){$tax[(int)$t['id']]=$t['cents'];$taxBy[(int)$t['id']]=$t;}}
         return compact('version','accounting','gross','tax','by','taxBy','debit','credit');
     }
+    /** The approved reimbursement classifications already exist. Do not ask the
+     * operator to enter them again. Retain each individual accounting line, even
+     * when multiple lines have the same UACS and amount. */
+    public static function approvedDraftDebitRows(array $dv,array $detail):array {
+        $record=$detail['record']??[];$proof=$detail['reimbursement_finalized_evidence']??[];
+        demand($dv['status']==='DRAFT'&&$dv['dv_type']==='TRAVEL_REIMBURSEMENT'&&
+            (int)($record['id']??0)===(int)$dv['id']&&(int)($record['organization_id']??0)===(int)$dv['organization_id']&&
+            ($record['status']??'')==='DRAFT'&&($proof['all_sources_finalized']??false)===true,
+            'Finalized reimbursement debit evidence is incomplete; return to the approved claims.',409);
+        $allocations=$detail['lines']??[];$locked=$proof['debit_lines_by_allocation']??[];
+        demand(is_array($allocations)&&count($allocations)>0&&is_array($locked)&&count($locked)===count($allocations),
+            'Approved reimbursement allocation lines are incomplete',409);
+        usort($allocations,static fn($a,$b)=>(int)$a['id']<=>(int)$b['id']);
+        $rows=[];$total=0;$seen=[];
+        foreach($allocations as $allocation){
+            $id=(int)($allocation['id']??0);$blocks=$locked[(string)$id]??null;
+            demand($id>0&&!isset($seen[$id])&&is_array($blocks)&&count($blocks)>0,'Approved reimbursement debit line is missing or duplicated',409);
+            $seen[$id]=true;$sum=0;
+            foreach($blocks as $block){
+                $code=(string)($block['debit_uacs_code']??'');$cents=moneyCents((string)($block['amount']??'0'));
+                demand(preg_match('/^[15][0-9]{9}$/D',$code)===1&&$cents>0,'Invalid approved reimbursement debit evidence',409);
+                $rows[]=['id'=>0,'accounting_line_index'=>count($rows)+1,'uacs_code'=>$code,'debit'=>moneyString($cents),'cents'=>$cents,
+                    'allocation_id'=>$id,'description'=>(string)($block['description']??'Approved employee expense')];
+                $sum+=$cents;
+            }
+            demand($sum===moneyCents((string)$allocation['amount']),'Approved reimbursement line does not reconcile to its DV allocation',409);
+            $total+=$sum;
+        }
+        demand($total===moneyCents((string)$dv['gross'])&&$total===moneyCents((string)$dv['net'])&&moneyCents((string)$dv['deductions'])===0,
+            'Approved reimbursement totals do not reconcile to the DV',409);
+        return $rows;
+    }
+    public static function assertApprovedDraftPlan(array $rows,array $lines):void {
+        $by=[];$totals=[];foreach($rows as $r){$i=(int)$r['accounting_line_index'];$by[$i]=$r;$totals[$i]=0;}
+        demand(count($by)>0,'No approved debit lines are available',409);
+        foreach($lines as $line){
+            $i=$line['accounting_line_index']??null;
+            demand(($line['kind']??'')==='GROSS'&&is_int($i)&&isset($by[$i])&&empty($line['source_id'])&&
+                (string)($line['uacs_code']??'')===(string)$by[$i]['uacs_code']&&is_int($line['cents']??null)&&$line['cents']>0,
+                'Use the exact approved reimbursement debit row and UACS. Reopen allocation to refresh the approved lines.',409);
+            $totals[$i]+=$line['cents'];
+            demand($totals[$i]<=(int)$by[$i]['cents'],'Allocation exceeds the approved debit row',409);
+        }
+        foreach($by as $i=>$r)demand($totals[$i]===(int)$r['cents'],'Each approved reimbursement debit row must be allocated in full',409);
+    }
+    private function reimbursementDraftAccounting(array $dv):array {
+        require_once __DIR__.'/Domain.php';
+        $detail=(new Domain($this->db,$this->user))->detail(['organization_id'=>(int)$dv['organization_id'],'type'=>'DV','id'=>(int)$dv['id']]);
+        $rows=self::approvedDraftDebitRows($dv,$detail);
+        foreach(array_unique(array_column($rows,'uacs_code')) as $code)
+            demand(one($this->db,'SELECT code FROM uacs_accounts WHERE code=? AND active=1',[$code])!==null,
+                'An approved reimbursement debit UACS is inactive. Ask the accountant to review its source; do not substitute another account.',409);
+        return $rows;
+    }
     public function options(array $d):array {
         $org=idOf($d,'organization_id');$this->auth($org);$dv=$this->dv($org,idOf($d,'dv_id'));$bank=idOf($d,'bank_account_id');
         demand(one($this->db,'SELECT id FROM bank_accounts WHERE id=? AND organization_id=?',[$bank,$org])!==null,'Bank scope mismatch',403);
         $s=$this->sources((int)$dv['id']);$accounting=array_values($s['by']);
+        $lockedReimbursement=$dv['status']==='DRAFT'&&$dv['dv_type']==='TRAVEL_REIMBURSEMENT';
+        if($lockedReimbursement)$accounting=$this->reimbursementDraftAccounting($dv);
         if(!$accounting){$group=[];foreach(q($this->db,'SELECT accounting_uacs_code,amount FROM dv_allocation_lines WHERE dv_id=? ORDER BY id',[$dv['id']])->fetchAll() as $a){$code=trim((string)$a['accounting_uacs_code']);if($code!=='')$group[$code]=($group[$code]??0)+moneyCents($a['amount']);}foreach($group as $code=>$c)$accounting[]=['id'=>0,'uacs_code'=>(string)$code,'debit'=>moneyString($c),'cents'=>$c,'accounting_line_index'=>0];}
         $downloads=q($this->db,"SELECT id,organization_id,fund_id,bank_account_id,amount,bank_credit_date,bank_credit_ref,bank_evidence_ref,reference_type FROM fund_events WHERE organization_id=? AND fund_id=? AND bank_account_id=? AND event_type='ALLOTMENT' ORDER BY bank_credit_date,id LIMIT 1001",[$org,$dv['fund_id'],$bank])->fetchAll();demand(count($downloads)<=1000,'Narrow download selection',409);
         foreach($downloads as &$r){$used=$this->usage((int)$r['id'],(int)$dv['id']);$r+=$used;}unset($r);
+        // Historical attribution/correction retains the complete evidence list.
+        // The new filter is only for tax-free draft employee reimbursement DVs.
+        if($dv['status']==='DRAFT'&&$dv['dv_type']==='TRAVEL_REIMBURSEMENT'&&moneyCents((string)$dv['deductions'])===0){
+            $history=$this->unmappedReimbursementHistory($org,(int)$dv['fund_id'],$bank,(int)$dv['id']);
+            $allocationDate=(string)($d['document_date']??$dv['document_date']);
+            $today=(new DateTimeImmutable('now',new DateTimeZone('Asia/Manila')))->format('Y-m-d');
+            demand(FinancialClosePolicy::day($allocationDate)&&$allocationDate<=$today,'Choose a valid DV date no later than today.',409);
+            $eligible=[];
+            foreach($history?[]:$downloads as $r){
+                $capacity=self::reimbursementDownloadCapacity($r,$allocationDate);
+                if($capacity===null||$capacity===0)continue;
+                $r['available_cents']=$capacity;
+                $r['available_amount']=moneyString($capacity);
+                $eligible[]=$r;
+            }
+            $downloads=$eligible;
+        }
         $current=$this->current((int)$dv['id']);$plan=$this->planRow($org,(int)$dv['id']);$suggestion=null;
+        $planMatches=false;
+        if($lockedReimbursement&&$plan&&(int)($plan['bank_account_id']??0)===$bank){
+            try{self::assertApprovedDraftPlan($accounting,$plan['lines']??[]);$planMatches=true;}catch(DomainError $ignored){}
+        }
         if($dv['status']==='FINALIZED'&&!$current){
             $checks=q($this->db,'SELECT id,bank_account_id,amount,replaces_check_id,status FROM checks WHERE organization_id=? AND dv_id=? ORDER BY id',[$org,$dv['id']])->fetchAll();
             $hasTransfer=one($this->db,'SELECT id FROM school_tax_transfers WHERE dv_id=?',[$dv['id']])!==null;
             $suggestion=self::historicalSuggestion($dv,$bank,$s,$downloads,$checks,$hasTransfer);
         }
-        return ['dv'=>$dv,'bank_account_id'=>$bank,'downloads'=>$downloads,'accounting_sources'=>$accounting,'tax_sources'=>array_values($s['taxBy']),'current'=>$current,'plan'=>$plan,'historical_suggestion'=>$suggestion];
+        return ['dv'=>$dv,'bank_account_id'=>$bank,'downloads'=>$downloads,'accounting_sources'=>$accounting,'tax_sources'=>array_values($s['taxBy']),'current'=>$current,'plan'=>$plan,'historical_suggestion'=>$suggestion,'locked_reimbursement'=>$lockedReimbursement,'approved_plan_matches'=>$planMatches,'allocation_date'=>$allocationDate??null,'historical_attribution_required'=>!empty($history),'historical_attribution_rows'=>array_slice($history??[],0,100),'historical_attribution_more'=>count($history??[])>100];
     }
     /** Suggestion only; the existing transactional reserve path still validates
      * all accounting, capacity, tax authority, payment history and cutoff rules. */
@@ -76,6 +153,7 @@ final class FinancialAllocation {
         $lines=rowsRequired($d,'lines');$evidence=requiredString($d,'evidence_reference',255);$gross=0;$tax=0;
         foreach($lines as $l){demand(is_array($l)&&is_int($l['cents']??null)&&$l['cents']>0&&in_array($l['kind']??'', ['GROSS','TAX'],true),'Explicit positive integer-cents source lines required');$source=one($this->db,"SELECT id FROM fund_events WHERE id=? AND organization_id=? AND fund_id=? AND bank_account_id=? AND event_type='ALLOTMENT'",[idOf($l,'download_id'),$org,$dv['fund_id'],$bank]);demand($source!==null,'Download does not belong to this voucher fund/bank',403);if($l['kind']==='GROSS')$gross+=$l['cents'];else $tax+=$l['cents'];}
         demand($gross===moneyCents($dv['gross'])&&$tax===moneyCents($dv['deductions']),'Plan gross and tax must exactly match the saved voucher');
+        if($dv['dv_type']==='TRAVEL_REIMBURSEMENT')self::assertApprovedDraftPlan($this->reimbursementDraftAccounting($dv),$lines);
         $body=['bank_account_id'=>$bank,'lines'=>$lines,'evidence_reference'=>$evidence,'predecessor_id'=>(int)($prior['version_id']??0),'actor_id'=>(int)$this->user['id']];
         q($this->db,'INSERT INTO configuration_versions(organization_id,config_key,config_json,effective_from,review_note) VALUES (?,?,?,?,?)',[$org,'FA456_PLAN_'.$dv['id'],json_encode($body,JSON_THROW_ON_ERROR),date('Y-m-d'),'Explicit download plan; no financial reservation']);$id=(int)$this->db->lastInsertId();$this->audit($org,'DOWNLOAD_PLAN_SAVED',$id,['dv_id'=>(int)$dv['id']]);return ['version_id'=>$id]+$body;
     }
@@ -91,6 +169,33 @@ final class FinancialAllocation {
             foreach($parts as $part){demand((int)$part['organization_id']===(int)$tr['dv_org']&&(int)$part['fund_id']===(int)$tr['dv_fund']&&$part['state']==='PAID','Original remittance tax requires paid, same-fund explicit attribution',409);$total+=(int)$part['cents'];if((int)$part['download_id']===$download)$relief+=(int)$part['cents'];}
             demand($total===moneyCents($tc['amount']),'Original remittable component attribution is missing or incomplete',409);
         }return $relief;
+    }
+    /** Tax-free reimbursement can use at most BOTH remaining net cash and
+     * remaining gross authority, after verified explicit commitments.
+     * Return null for unverified, invalid, or future-dated credit evidence.
+     */
+    public static function reimbursementDownloadCapacity(array $r,string $day):?int {
+        if(!FinancialClosePolicy::day($day)||!FinancialClosePolicy::day((string)($r['bank_credit_date']??''))||
+            $r['bank_credit_date']>$day||!in_array($r['reference_type']??'',['BANK_DOWNLOAD','DIVISION_RELEASE'],true)||
+            trim((string)($r['bank_credit_ref']??''))===''||trim((string)($r['bank_evidence_ref']??''))==='')return null;
+        $credit=moneyCents((string)$r['amount']);
+        $net=$r['other_committed_cents']??null;$gross=$r['other_gross_cents']??null;$retained=$r['other_retained_cents']??null;
+        if(!is_int($net)||!is_int($gross)||!is_int($retained)||$net<0||$gross<0||$retained<0||$retained>$gross||$credit<=0)return null;
+        if($net>$credit||$gross-$retained>$credit)return null;
+        return min($credit-$net,$credit-($gross-$retained));
+    }
+    /** No automatic allocation of old DVs to a credit date. Unknown bank
+     * for an unpaid historical voucher is conservatively in scope. */
+    private function unmappedReimbursementHistory(int $org,int $fund,int $bank,int $dv):array {
+        demand(self::installed($this->db),'Reviewed finance migrations are required',409);
+        $unmapped=q($this->db,"SELECT d.id,d.display_number,d.document_date,d.gross,d.net FROM disbursement_vouchers d WHERE d.organization_id=? AND d.fund_id=? AND d.status='FINALIZED' AND d.id<>?
+            AND NOT EXISTS(SELECT 1 FROM finance_allocation_sets a WHERE a.active_dv_id=d.id)
+            AND (NOT EXISTS(SELECT 1 FROM checks c WHERE c.dv_id=d.id AND c.status NOT IN ('CANCELLED','REPLACED'))
+                OR EXISTS(SELECT 1 FROM checks c WHERE c.dv_id=d.id AND c.bank_account_id=? AND c.status NOT IN ('CANCELLED','REPLACED'))) ORDER BY d.document_date,d.id LIMIT 101",[$org,$fund,$dv,$bank])->fetchAll();
+        return $unmapped;
+    }
+    private function requireMappedReimbursementHistory(int $org,int $fund,int $bank,int $dv):void {
+        demand(!$this->unmappedReimbursementHistory($org,$fund,$bank,$dv),'Historical finalized DVs in this fund/bank need explicit download attribution before new reimbursement allocation. Review original evidence; no balance is assumed available.',409);
     }
     private function usage(int $download,int $exclude):array {
         if(!self::installed($this->db))return ['other_committed_cents'=>0,'other_gross_cents'=>0,'other_retained_cents'=>0];
@@ -165,6 +270,9 @@ final class FinancialAllocation {
         foreach($lines as $l){$kind=$l['kind']??'';$id=(int)($l['source_id']??0);
             if($kind==='GROSS'&&!$id){$matches=array_filter($s['by'],static fn($a)=>!empty($l['accounting_line_index'])?(int)$a['accounting_line_index']===(int)$l['accounting_line_index']:(isset($l['uacs_code'])&&(string)$a['uacs_code']===(string)$l['uacs_code']));demand(count($matches)===1,'Select one exact saved debit line; ambiguous UACS cannot be inferred',409);$id=(int)array_key_first($matches);}
             demand(($kind==='GROSS'&&isset($s['by'][$id]))||($kind==='TAX'&&isset($s['taxBy'][$id])),'Source line does not belong to current saved accounting/tax version',409);
+            if($newFinalization&&$dv['dv_type']==='TRAVEL_REIMBURSEMENT'&&$kind==='GROSS'&&!empty($l['accounting_line_index']))
+                demand((int)$s['by'][$id]['accounting_line_index']===(int)$l['accounting_line_index']&&
+                    (string)($l['uacs_code']??'')===(string)$s['by'][$id]['uacs_code'],'Approved debit row changed before finalization. Reopen the allocation plan.',409);
             $did=idOf($l,'download_id');$line=['kind'=>$kind,'source_id'=>$id,'download_id'=>$did,'cents'=>$l['cents']??null];$normalized[]=$line;$downloadIds[$did]=true;
             $m=['uacs_code'=>$kind==='GROSS'?$s['by'][$id]['uacs_code']:null,'tax_disposition'=>$kind==='TAX'?$s['taxBy'][$id]['disposition']:null,'evidence_reference'=>trim((string)($l['evidence']??$evidence))];demand($m['evidence_reference']!==''&&strlen($m['evidence_reference'])<=255,'Allocation evidence required');$meta[]=$m;
             if($m['tax_disposition']==='SCHOOL_UTILIZATION')$retained+=(int)($l['cents']??0);
@@ -178,6 +286,8 @@ final class FinancialAllocation {
         foreach($by as $did=>$totals){$r=0;foreach($normalized as $i=>$line)if($line['download_id']===$did&&$meta[$i]['tax_disposition']==='SCHOOL_UTILIZATION')$r+=$line['cents'];$src=$downloads[$did];$relief=$transfer?self::remittanceRelief($this->db,(int)$dv['id'],$did):0;if($transfer)demand($relief===$totals['gross_cents'],'Remittance cash must use the original explicitly attributed tax download',409);demand($src['other_gross_cents']-$src['other_retained_cents']+$totals['gross_cents']-$r-$relief<=$src['credit_cents'],'Download gross budget authority exceeded; retained and remittable tax are distinct',409);}
         // Unknown prior payments cannot silently consume arbitrary downloads.
         if($newFinalization){$unmapped=one($this->db,"SELECT c.id FROM checks c JOIN disbursement_vouchers d ON d.id=c.dv_id WHERE c.organization_id=? AND c.bank_account_id=? AND d.fund_id=? AND d.id<>? AND c.status NOT IN ('CANCELLED','REPLACED') AND NOT EXISTS(SELECT 1 FROM finance_allocation_sets a WHERE a.active_dv_id=d.id) LIMIT 1",[$org,$bank,$dv['fund_id'],$dv['id']]);demand($unmapped===null,'Historical payments in this fund/bank require explicit download review before new spending',409);}
+        if($newFinalization&&$dv['dv_type']==='TRAVEL_REIMBURSEMENT'&&moneyCents((string)$dv['deductions'])===0)
+            $this->requireMappedReimbursementHistory($org,(int)$dv['fund_id'],$bank,(int)$dv['id']);
         $this->physicalCapacity($org,(int)$dv['fund_id'],$bank,(int)$dv['id'],moneyCents($dv['net']));
         $paid=$previous?(int)one($this->db,'SELECT COALESCE(SUM(cash_delta_cents),0) n FROM finance_allocation_events WHERE allocation_set_id=?',[$previous['id']])['n']:0;
         if($previous)q($this->db,"UPDATE finance_allocation_sets SET active_dv_id=NULL,state='SUPERSEDED' WHERE id=?",[$previous['id']]);
@@ -210,11 +320,97 @@ final class FinancialAllocation {
         $saved=$this->reserve(['organization_id'=>$org,'dv_id'=>(int)$dv['id'],'bank_account_id'=>(int)$set['bank_account_id'],'lines'=>rowsRequired($d,'lines'),'evidence_reference'=>$reason,'replace_allocation'=>true,'expected_allocation_id'=>(int)$set['id'],'effective_date'=>$d['effective_date']??date('Y-m-d')]);
         $this->audit($org,'DOWNLOAD_ACCOUNTING_RECLASSIFIED',(int)$saved['id'],['dv_id'=>(int)$dv['id'],'previous_version'=>(int)$old['version']['id'],'new_version'=>$version,'cash_unchanged'=>true]);return ['accounting_version_id'=>$version,'allocation'=>$saved];
     }
+    /** Fund-only payment is an operational pooled-fund basis, NOT a claim
+     * that an individual download financed a historical or future DV. Only a
+     * single evidenced bank per fund may use this shortcut. Multiple banks,
+     * incomplete evidence and backdated credits retain the explicit route.
+     */
+    public static function classifyFundOnlyScope(array $credits,array $checkBanks,int $bank,string $day):array {
+        $answer=static fn(string $mode,string $reason)=>['mode'=>$mode,'reason'=>$reason];
+        if($bank<=0||!FinancialClosePolicy::day($day))return $answer('BLOCKED','Select a valid bank and DV date.');
+        if(!$credits)return $answer('BLOCKED','No effective bank-linked fund download is recorded.');
+        $verified=0;
+        foreach($credits as $credit){
+            if((int)$credit['bank_account_id']!==$bank)return $answer('EXPLICIT_REQUIRED','This fund has downloads in more than the selected bank; review its exact bank/download sources.');
+            $date=(string)($credit['bank_credit_date']??'');
+            if(!FinancialClosePolicy::day($date)||$date>$day)return $answer('EXPLICIT_REQUIRED','A recorded download is later than the selected DV date; use reviewed dated sources.');
+            if(!in_array($credit['reference_type']??'',['BANK_DOWNLOAD','DIVISION_RELEASE'],true)||trim((string)($credit['bank_credit_ref']??''))===''||trim((string)($credit['bank_evidence_ref']??''))===''||moneyCents((string)$credit['amount'])<=0)
+                return $answer('BLOCKED','A bank-linked download lacks valid credit evidence. Correct the source record before using the fund balance.');
+            $verified+=moneyCents((string)$credit['amount']);
+        }
+        foreach($checkBanks as $id)if((int)$id!==$bank)return $answer('EXPLICIT_REQUIRED','Earlier check commitments for this fund use another bank; review exact sources.');
+        if($verified<=0)return $answer('BLOCKED','No verified bank credit is available.');
+        return $answer('FUND_ONLY','The selected fund and bank are sufficient to identify the funding pool.');
+    }
+    public function fundOnlyScope(int $org,int $fund,int $bank,?string $day=null):array {
+        $this->auth($org);
+        demand(one($this->db,'SELECT id FROM funds WHERE id=? AND organization_id=?',[$fund,$org])!==null&&one($this->db,'SELECT id FROM bank_accounts WHERE id=? AND organization_id=?',[$bank,$org])!==null,'Fund or bank scope mismatch',403);
+        $today=(new DateTimeImmutable('now',new DateTimeZone('Asia/Manila')))->format('Y-m-d');
+        $credits=q($this->db,"SELECT e.bank_account_id,e.bank_credit_date,e.reference_type,e.bank_credit_ref,e.bank_evidence_ref,e.amount FROM fund_events e WHERE e.organization_id=? AND e.fund_id=? AND e.event_type='ALLOTMENT' AND e.bank_account_id IS NOT NULL AND e.bank_credit_date IS NOT NULL AND e.bank_credit_date<=? ORDER BY e.id LIMIT 5001",[$org,$fund,$today])->fetchAll();
+        demand(count($credits)<=5000,'Fund download history exceeds safe review capacity',409);
+        $banks=array_column(q($this->db,"SELECT DISTINCT c.bank_account_id FROM checks c JOIN disbursement_vouchers v ON v.id=c.dv_id AND v.organization_id=c.organization_id WHERE c.organization_id=? AND v.fund_id=? AND c.status NOT IN ('CANCELLED','REPLACED')",[$org,$fund])->fetchAll(),'bank_account_id');
+        if($day!==null&&$day>$today)return ['mode'=>'BLOCKED','reason'=>'DV date cannot be later than today.'];
+        return self::classifyFundOnlyScope($credits,$banks,$bank,$day??$today);
+    }
+    private function validateFundOnlyCheck(int $org,array $voucher,array $check,int $bank):void {
+        demand((int)$voucher['organization_id']===$org&&$voucher['status']==='FINALIZED'&&
+            (int)$check['organization_id']===$org&&(int)$check['dv_id']===(int)$voucher['id']&&
+            (int)$check['bank_account_id']===$bank&&moneyCents((string)$check['amount'])===moneyCents((string)$voucher['net']),
+            'Check must match the finalized fund voucher and exact net amount',409);
+    }
+    private function finalizeFundOnly(int $org,int $dvId,int $bank,int $checkId):void {
+        $this->auth($org,true);$voucher=$this->dv($org,$dvId,true);
+        demand(one($this->db,'SELECT id FROM bank_accounts WHERE id=? AND organization_id=? FOR UPDATE',[$bank,$org])!==null,'Bank scope mismatch',403);
+        $check=one($this->db,'SELECT * FROM checks WHERE id=? AND organization_id=? FOR UPDATE',[$checkId,$org]);
+        demand($check!==null,'Assigned physical check unavailable',409);$this->validateFundOnlyCheck($org,$voucher,$check,$bank);
+        demand($this->current($dvId)===null,'This DV already has explicit allocation',409);
+        $scope=$this->fundOnlyScope($org,(int)$voucher['fund_id'],$bank,(string)$voucher['document_date']);
+        demand($scope['mode']==='FUND_ONLY',$scope['reason'],409);
+        // Unmapped vouchers with real check commitments are already included
+        // by BankFundRegister. A finalized voucher with no active check and
+        // no explicit reservation is different: its cash remains unresolved.
+        $missing=one($this->db,"SELECT v.id FROM disbursement_vouchers v WHERE v.organization_id=? AND v.status='FINALIZED' AND v.id<>? AND NOT EXISTS(SELECT 1 FROM checks c WHERE c.organization_id=v.organization_id AND c.dv_id=v.id AND c.status NOT IN ('CANCELLED','REPLACED')) AND NOT EXISTS(SELECT 1 FROM finance_allocation_sets a WHERE a.active_dv_id=v.id) LIMIT 1",[$org,$dvId]);
+        demand($missing===null,'A finalized voucher has no active check or recorded reservation. Review its actual cash commitment before new payment.',409);
+        // Existing mapped reservations without any check are covered by the
+        // physical-capacity calculation. Partial/cancelled check histories are
+        // not: refuse them instead of silently treating a partial net as paid.
+        $partial=one($this->db,"SELECT v.id FROM disbursement_vouchers v WHERE v.organization_id=? AND v.status='FINALIZED' AND v.id<>? AND (v.fund_id=? OR EXISTS(SELECT 1 FROM checks c WHERE c.organization_id=v.organization_id AND c.dv_id=v.id AND c.bank_account_id=?)) AND EXISTS(SELECT 1 FROM checks c WHERE c.organization_id=v.organization_id AND c.dv_id=v.id) AND v.net<>(SELECT COALESCE(SUM(c.amount),0) FROM checks c WHERE c.organization_id=v.organization_id AND c.dv_id=v.id AND c.status NOT IN ('CANCELLED','REPLACED')) LIMIT 1",[$org,$dvId,$voucher['fund_id'],$bank]);
+        demand($partial===null,'An earlier finalized voucher has incomplete check commitments; review its actual net payment before using pooled funds.',409);
+        $saved=$this->sources($dvId);$gross=moneyCents((string)$voucher['gross']);$tax=moneyCents((string)$voucher['deductions']);$net=moneyCents((string)$voucher['net']);
+        demand($saved['version']!==null&&$saved['debit']===$gross&&$saved['credit']===$gross&&array_sum($saved['gross'])===$gross&&array_sum($saved['tax'])===$tax&&$gross===$net+$tax,'Saved accounting and withholding must reconcile before fund-only payment',409);
+        // Existing Domain funding authorization has already run in the same
+        // coordinated transaction. The assigned check is included exactly once
+        // in the bank book; this additional check preserves account minimum and
+        // fund cash without creating a parallel download reservation.
+        $this->physicalCapacity($org,(int)$voucher['fund_id'],$bank,$dvId,$net);
+        q($this->db,'INSERT INTO audit_events(organization_id,actor_id,event_type,entity_type,entity_id,details) VALUES (?,?,?,?,?,?)',[$org,$this->user['id'],'FUND_ONLY_PAYMENT_AUTHORIZED','DV',$dvId,json_encode(['mode'=>'FUND_ONLY','fund_id'=>(int)$voucher['fund_id'],'bank_account_id'=>$bank,'net_cents'=>$net,'original_check_id'=>$checkId,'download_attribution'=>'NOT_ASSIGNED'],JSON_THROW_ON_ERROR)]);
+    }
+    private function hasFundOnlyAuthorization(int $org,array $check):bool {
+        $dvId=(int)$check['dv_id'];$rows=q($this->db,"SELECT details FROM audit_events WHERE organization_id=? AND entity_type='DV' AND entity_id=? AND event_type='FUND_ONLY_PAYMENT_AUTHORIZED' ORDER BY id LIMIT 2",[$org,$dvId])->fetchAll();
+        if(!$rows)return false;
+        demand(count($rows)===1,'Duplicate fund-only authorization evidence',409);
+        $proof=json_decode((string)$rows[0]['details'],true,32,JSON_THROW_ON_ERROR);$voucher=$this->dv($org,$dvId,true);$bank=(int)($proof['bank_account_id']??0);
+        $this->validateFundOnlyCheck($org,$voucher,$check,$bank);
+        demand(($proof['mode']??'')==='FUND_ONLY'&&(int)($proof['fund_id']??0)===(int)$voucher['fund_id']&&(int)($proof['net_cents']??-1)===moneyCents((string)$voucher['net']),'Fund-only payment audit no longer matches the voucher',409);
+        // Follow the actual replacement chain back to its original authorized
+        // check. A new unrelated root cannot borrow the original authorization.
+        $cursor=$check;$seen=[];
+        while(true){$id=(int)$cursor['id'];demand(!isset($seen[$id]),'Cyclic check lineage',409);$seen[$id]=true;
+            $parent=(int)($cursor['replaces_check_id']??0);if(!$parent)break;
+            $cursor=one($this->db,'SELECT * FROM checks WHERE id=? AND organization_id=?',[$parent,$org]);demand($cursor!==null,'Missing original check lineage',409);$this->validateFundOnlyCheck($org,$voucher,$cursor,$bank);
+        }
+        demand((int)$cursor['id']===(int)($proof['original_check_id']??0),'Check lineage does not match fund-only authorization',409);
+        return true;
+    }
     public function afterMutation(string $route,array $d,array $out):void {
         if(!self::installed($this->db)){demand(!in_array($route,['dv.finalize','check.create','check.replace'],true)&&!($route==='check.status'&&($d['status']??'')==='RELEASED'),'Reviewed finance schema must be applied before payment allocation',409);return;}
         $org=(int)($d['organization_id']??0);if(!$org)return;
+        if($route==='dv.finalize'&&($d['fund_only_allocation']??false)===true){
+            demand(!array_key_exists('download_allocations',$d),'Choose either fund-only or explicit allocation, not both',409);
+            $this->finalizeFundOnly($org,(int)$out['id'],idOf($d,'bank_account_id'),(int)($out['check_id']??0));return;
+        }
         if(in_array($route,['dv.finalize','check.create'],true)){
-            $dvId=(int)($route==='dv.finalize'?$out['id']:$d['dv_id']);$bank=(int)($d['bank_account_id']??0);$current=$this->current($dvId);if(!$current){$plan=$this->planRow($org,$dvId);$lines=$d['download_allocations']??$plan['lines']??null;demand(is_array($lines)&&$lines,'Save explicit download/source attribution before finalizing or issuing the check',409);$this->reserve(['organization_id'=>$org,'dv_id'=>$dvId,'bank_account_id'=>$bank,'lines'=>$lines,'evidence_reference'=>$d['allocation_evidence']??$plan['evidence_reference']??'','historical_review'=>$d['historical_review']??false],$route==='dv.finalize');}
+            $dvId=(int)($route==='dv.finalize'?$out['id']:$d['dv_id']);$bank=(int)($d['bank_account_id']??0);$current=$this->current($dvId);if(!$current){$plan=$this->planRow($org,$dvId);$lines=$d['download_allocations']??$plan['lines']??null;demand(is_array($lines)&&$lines,'Save explicit download/source attribution before finalizing or issuing the check',409);if($route==='dv.finalize'&&array_key_exists('download_allocations',$d)&&$this->dv($org,$dvId)['dv_type']==='TRAVEL_REIMBURSEMENT')self::assertApprovedDraftPlan(array_values($this->sources($dvId)['by']),$lines);$this->reserve(['organization_id'=>$org,'dv_id'=>$dvId,'bank_account_id'=>$bank,'lines'=>$lines,'evidence_reference'=>$d['allocation_evidence']??$plan['evidence_reference']??'','historical_review'=>$d['historical_review']??false],$route==='dv.finalize');}
         }
         if(in_array($route,['dv.finalize','check.create'],true)){
             $active=$this->current($dvId);$check=one($this->db,'SELECT * FROM checks WHERE id=? AND organization_id=?',[(int)($out['check_id']??$out['id']),$org]);
@@ -223,7 +419,7 @@ final class FinancialAllocation {
         }
         if(in_array($route,['check.status','check.replace'],true)){
             $id=(int)($route==='check.replace'?$out['id']:$d['check_id']);$check=one($this->db,'SELECT * FROM checks WHERE id=? AND organization_id=?',[$id,$org]);demand($check!==null,'Check scope mismatch',403);$set=$this->current((int)$check['dv_id'],true);
-            if(!$set){demand($route!=='check.replace'&&($d['status']??'')!=='RELEASED','Explicit historical attribution is required before payment/replacement',409);return;}
+            if(!$set){if($this->hasFundOnlyAuthorization($org,$check)){if($route==='check.replace'){$voucher=$this->dv($org,(int)$check['dv_id']);$this->physicalCapacity($org,(int)$voucher['fund_id'],(int)$check['bank_account_id'],(int)$voucher['id'],moneyCents((string)$voucher['net']));}return;}demand($route!=='check.replace'&&($d['status']??'')!=='RELEASED','Explicit historical attribution is required before payment/replacement',409);return;}
             $kind=$route==='check.replace'?'REPLACEMENT_ISSUED':(string)$d['status'];$payment=one($this->db,'SELECT id FROM payment_events WHERE check_id=? ORDER BY id DESC LIMIT 1',[$id]);$cash=0;
             if($kind==='RELEASED'){$paid=(int)one($this->db,'SELECT COALESCE(SUM(cash_delta_cents),0) n FROM finance_allocation_events WHERE allocation_set_id=?',[$set['id']])['n'];demand(in_array($paid,[0,(int)$set['net_cents']],true),'Recorded payment attribution is inconsistent',409);if($paid===0)$cash=(int)$set['net_cents'];q($this->db,"UPDATE finance_allocation_sets SET state='PAID' WHERE id=?",[$set['id']]);}
             $this->event((int)$set['id'],$id,$payment?(int)$payment['id']:null,$kind,$cash,'payment:'.($payment['id']??$id).':'.$kind,(string)($d['evidence_reference']??$d['reason']??'Operator confirmed payment event'));

@@ -32,7 +32,9 @@ try{
     if($type==='DV'){
         require_once dirname(__DIR__).'/private/app/DvAppendix32.php';
         header('X-Frame-Options: DENY');
-        echo DvAppendix32::render(DvAppendix32::load($db,$org,$id));
+        $fundCluster=$_GET['fund_cluster']??'01';
+        demand(is_string($fundCluster) && preg_match('/^(?!00)[0-9]{2}$/D',$fundCluster)===1,'Enter a two-digit Fund Cluster (01-99).',400);
+        echo DvAppendix32::render(DvAppendix32::load($db,$org,$id),$fundCluster,($_GET['special']??null)==='1');
         exit;
     }
     if($type==='PO'){

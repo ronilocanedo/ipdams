@@ -206,6 +206,55 @@ const travelDteRates = {'I':['I',1500],'II':['I',1500],'III':['I',1500],'V':['I'
 const travelProvinceRegions = {"Abra":"CAR","Agusan del Norte":"XIII","Agusan del Sur":"XIII","Aklan":"VI","Albay":"V","Antique":"VI","Apayao":"CAR","Aurora":"III","Basilan":"BARMM","Bataan":"III","Batanes":"II","Batangas":"IV-A","Benguet":"CAR","Biliran":"VIII","Bohol":"VII","Bukidnon":"X","Bulacan":"III","Cagayan":"II","Camarines Norte":"V","Camarines Sur":"V","Camiguin":"X","Capiz":"VI","Catanduanes":"V","Cavite":"IV-A","Cebu":"VII","Cotabato":"XII","Cotabato City (BARMM)":"BARMM","Davao Occidental":"XI","Davao Oriental":"XI","Davao de Oro":"XI","Davao del Norte":"XI","Davao del Sur":"XI","Dinagat Islands":"XIII","Eastern Samar":"VIII","Guimaras":"VI","Ifugao":"CAR","Ilocos Norte":"I","Ilocos Sur":"I","Iloilo":"VI","Isabela":"II","Isabela City (Region IX)":"IX","Kalinga":"CAR","La Union":"I","Laguna":"IV-A","Lanao del Norte":"X","Lanao del Sur":"BARMM","Leyte":"VIII","Maguindanao del Norte":"BARMM","Maguindanao del Sur":"BARMM","Marinduque":"IV-B","Masbate":"V","Metro Manila (NCR)":"NCR","Misamis Occidental":"X","Misamis Oriental":"X","Mountain Province":"CAR","Negros Occidental":"NIR","Negros Oriental":"NIR","Northern Samar":"VIII","Nueva Ecija":"III","Nueva Vizcaya":"II","Occidental Mindoro":"IV-B","Oriental Mindoro":"IV-B","Palawan":"IV-B","Pampanga":"III","Pangasinan":"I","Quezon":"IV-A","Quirino":"II","Rizal":"IV-A","Romblon":"IV-B","Samar":"VIII","Sarangani":"XII","Siquijor":"NIR","Sorsogon":"V","South Cotabato":"XII","Southern Leyte":"VIII","Sultan Kudarat":"XII","Sulu":"IX","Surigao del Norte":"XIII","Surigao del Sur":"XIII","Tarlac":"III","Tawi-Tawi":"BARMM","Zambales":"III","Zamboanga Sibugay":"IX","Zamboanga del Norte":"IX","Zamboanga del Sur":"IX"};
 const travelProvinceNames = Object.keys(travelProvinceRegions);
 // Appendix 45 print shell follows the COA prescribed travel itinerary columns and paper signature blocks.
+const inlineAllocationCents=value=>{
+    const s=String(value??'').trim();if(!/^\d+(?:\.\d{1,2})?$/.test(s))return null;
+    const [a,b='']=s.split('.');const n=Number(a)*100+Number((b+'00').slice(0,2));return Number.isSafeInteger(n)?n:null;
+};
+const inlineAllocationMoney=cents=>(Number(cents)/100).toFixed(2);
+const inlineAllocationSources=(data,date)=>{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date||''))||data?.allocation_date!==date)return [];
+    return (data?.downloads||[]).filter(d=>Number(d.organization_id)===Number(data.dv.organization_id)&&Number(d.fund_id)===Number(data.dv.fund_id)&&
+        Number(d.bank_account_id)===Number(data.bank_account_id)&&['BANK_DOWNLOAD','DIVISION_RELEASE'].includes(d.reference_type)&&
+        /^\d{4}-\d{2}-\d{2}$/.test(String(d.bank_credit_date||''))&&d.bank_credit_date<=date&&
+        String(d.bank_credit_ref||'').trim()&&String(d.bank_evidence_ref||'').trim()).map(d=>{
+        // Authoritative server capacity. Do not substitute the original download or rederive it.
+        const remaining=d.available_cents,credit=inlineAllocationCents(d.amount);
+        if(!Number.isSafeInteger(remaining)||remaining<=0||credit===null||remaining>credit)return null;
+        return {...d,remaining};
+    }).filter(d=>d&&Number.isSafeInteger(d.remaining)&&d.remaining>0);
+};
+const inlineAllocationPayload=(state,record,org,bank,date)=>{
+    if(!state||state.loading||state.error||!state.data||state.org!==String(org)||state.dv!==String(record?.id)||state.bank!==String(bank))
+        throw Error('Load the verified fund downloads for this voucher first.');
+    const data=state.data,rows=data.accounting_sources||[];
+    if(data.historical_attribution_required===true)throw Error('Review the earlier DV download allocations first.');
+    if(record?.status!=='DRAFT'||record?.dv_type!=='TRAVEL_REIMBURSEMENT'||data.locked_reimbursement!==true||
+        Number(data.dv?.id)!==Number(record.id)||Number(data.dv?.organization_id)!==Number(org)||Number(data.dv?.fund_id)!==Number(record.fund_id)||
+        Number(data.bank_account_id)!==Number(bank)||String(data.dv?.gross)!==String(record.gross)||inlineAllocationCents(record.deductions)!==0)
+        throw Error('Voucher or bank changed. Reopen final review.');
+    const by=new Map(),sums=new Map(),used=new Map(),seen=new Set();
+    for(const row of rows){const index=Number(row.accounting_line_index),amount=Number(row.cents);
+        if(!Number.isSafeInteger(index)||index<1||by.has(index)||!Number.isSafeInteger(amount)||amount<=0||!(/^[15][0-9]{9}$/).test(String(row.uacs_code)))throw Error('Approved debit evidence is incomplete.');
+        by.set(index,row);sums.set(index,0);}
+    if(!rows.length||rows.length>500||rows.reduce((sum,r)=>sum+Number(r.cents),0)!==inlineAllocationCents(record.gross))throw Error('Approved debit total does not match this DV.');
+    const sources=new Map(inlineAllocationSources(data,date).map(d=>[Number(d.id),d]));
+    const parts=state.mode==='split'?state.parts:rows.map(r=>({index:Number(r.accounting_line_index),download:state.download,amount:inlineAllocationMoney(r.cents)}));
+    if(!Array.isArray(parts)||!parts.length||parts.length>500)throw Error('Enter the approved download allocations.');
+    const lines=parts.map(part=>{
+        const row=by.get(Number(part.index)),download=Number(part.download),cents=inlineAllocationCents(part.amount),key=String(part.index)+':'+download;
+        if(!row||!sources.has(download)||cents===null||cents<=0)throw Error('Select a verified download and enter each exact positive allocation amount.');
+        if(seen.has(key))throw Error('Combine duplicate shares of the same debit row and download.');seen.add(key);
+        sums.set(Number(part.index),sums.get(Number(part.index))+cents);used.set(download,(used.get(download)||0)+cents);
+        const d=sources.get(download);const evidence='Download #'+d.id+' · '+String(d.bank_credit_ref).trim();
+        return {kind:'GROSS',accounting_line_index:Number(part.index),uacs_code:String(row.uacs_code),download_id:download,cents,
+            ...(evidence.length<=255?{evidence}:{})};
+    });
+    for(const [index,row] of by)if(sums.get(index)!==Number(row.cents))throw Error('Every approved debit row must be allocated in full.');
+    for(const [id,total] of used)if(total>sources.get(id).remaining)throw Error('The selected download has insufficient provisional capacity.');
+    const evidence=String(state.reference||'').trim();if(evidence.length<8||evidence.length>255)throw Error('Confirm the actual fund release or bank credit reference (8–255 characters).');
+    return {download_allocations:lines,allocation_evidence:evidence};
+};
+
 const travelPrintEscape = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const travelPeso = value => Number(value||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 // Appendix 45 signatories: derive from the claimant's TA snapshot, never the logged-in encoder.
@@ -716,7 +765,7 @@ const blankTextbookBookProfile = () => ({
     translator:'',illustrator:'',catalog_source_reference:'',source_url:'',
     verification_note:'',remarks:'',confirmed_official_title:false
 });
-const initial = { user: null, reportSection:'monthly',reportFrameRevision:0,reportSearch:null, travelStage:'REQUEST',travelRequestFormOpen:false,travelDocuments:{requests:[],authorities:[]},travelClaims:{claims:[],required_evidence:{},cost_types:{}},travelClaimsLoading:false,travelClaimError:'',travelClaimUploadKind:'',travelClaimDetail:null,travelClaimEditing:false,travelClaimSubtab:'CLAIMS',travelClaimSearch:'',travelClaimEditorOpen:false,travelClaimExpenseModal:null,travelClaimDraft:emptyTravelClaim(),travelClaimChecks:emptyTravelVerification(),travelClaimDocumentChecks:{},travelCtcOpen:false,travelCtcDraft:emptyTravelCTC(),travelCtcSaving:false,travelCtcContextText:'',travelCtcContextLoading:false,travelCtcContextWarning:'',travelPlans:{plans:[]},travelPlanCursor:null,travelPlanHasMore:false,travelPlanLoading:false,travelPlanAuthorityId:'',travelPlanDetail:null,travelPlanDraft:emptyTravelPlan(),travelPlanExpenseModal:null,travelPlanError:'',travelPlanActionPending:false,travelReviewDetail:null,travelReviewOpen:false,travelReviewEditing:null,travelReviewStatusFilter:'ALL',travelReviewDraft:{sessions:[],decisions:[]},travelReviewReceiptFilter:'ALL',travelReviewError:'',travelReviewLoading:false,travelNoReceiptOpen:false,travelNoReceiptRows:[],travelNoReceiptCursor:null,travelNoReceiptHasMore:false,travelNoReceiptLoading:false,travelNoReceiptError:'',travelNoReceiptScanned:0,travelCenrrSelected:{},travelCenrrVerified:false,travelLoading:false,travelError:'',travelSignatories:null,travelSignatoriesLoading:false,travelSignatoriesError:'',travelBranding:null,travelBrandingLoading:false,travelBrandingError:'',travelBrandingPending:null,travelBrandingReason:'',travelSignatoryIds:{budget_officer:'',division_accountant:'',asds:'',sds:''},travelSignatoryRegion:'',travelSignatorySalutation:'Sir/Madam:',travelSignatoryReason:'',travelRefreshSignatoryId:'',travelRefreshSignatoryReason:'',travelRequest:emptyTravelRequest(),travelEditId:'',travelEditVersion:0,travelEditReason:'',travelAuthorityRequestId:'',travelAuthorityDate:localToday(),travelApprovalReference:'',travelPaperApproved:false, sessionStatus: 'checking', sessionError: '', csrf: '', orgs: [], organization_id: '', tab: 'Dashboard', busy: false, workspaceLoading: false, workspaceFailures: [], error: '', success: '', lists: {}, eligible: [], eligibleLoading: false, eligibleError: '', eligibleLoadedFor: '', dashboard: {}, accounts: [], loginEmail: '', loginPassword: '', loginPasswordVisible:false,passwordChangeRequired:false, purpose: '', requesting_unit: '', pr_requestor: '', fund_id: '', pr_doc_date: localToday(), prLines: [{ item_id: '', quantity: '1', unit_price: '0.00' }], prRegisterMonth:'',prRegisterYear:'',workflowRegisterMonth:localToday().slice(5,7),workflowRegisterYear:localToday().slice(0,4),workflowExpandedQuotes:[],workflowQuoteBucket:'UNQUOTED',workflowFormOpen:false,prUnits:[],prUnitRecords:[],prUnitsShowInactive:false,prUnitsVersion:0,prUnitsLoading:false,prUnitsError:'',prUnitsDraft:'',prUnitsReason:'',prUnitEdit:'',prUnitName:'',staffData:null,staffLoading:false,mooeData:null,mooeViewerEmail:'',mooeViewerPassword:'',mooeViewerBusy:false,mooeLoading:false,mooeError:'',mooeSchoolId:'',mooeEmployeeId:'',mooeDate:localToday(),mooeBusy:false,mooeNotice:'',mooeHistoricalConfirmed:false,mooeAppointmentReference:'',staffSavingAction:'',staffSavedMessage:'',staffError:'',staffAddOpen:false,staffAddOrg:'',staffFullName:'',staffPosition:'',staffDesignation:'',staffEmployeeNo:'',staffTIN:'',staffAddress:'',staffProfileId:'',staffProfileOrg:'',staffProfileName:'',staffProfileEmployeeNo:'',staffProfileTIN:'',staffProfileAddress:'',staffProfileVersion:0,staffProfileBusy:false,staffEditName:'',staffEditPosition:'',staffEditDesignation:'',staffEditReason:'',staffEditOriginal:null,staffEditProfileOriginal:null,staffShowInactive:false,staffRenameId:'',staffRenameName:'',staffRenameReason:'',staffHeadId:'',staffDvPartA:'',staffDvPartC:'',staffDvPartD:'',staffHeadReason:'',staffCustodianId:'',staffCustodianDate:localToday(),staffCustodianReason:'',staffCustodianAttested:false,staffChair:'',staffCoChair:'',staffMembers:[],staffBacReason:'',staffBacDate:'',staffBacDateReason:'',staffBacAttested:false,prCreateOpen:false, prCreateBaseline:'', prCreateError:'', prEditOpen:false, prEdit:null, prEditError:'', prPickerOpen:'', prPickerQuery:'', prPickerResults:[],prRegistryMatches:[], prPickerLoading:false, prPickerError:'', prPickerActive:0, prQuickAdd:null, prQuickAddBusy:false, prQuickAddError:'', dvEdit:null,dvEditOriginal:'',dvEditError:'',dvParticularsEdit:null,dvParticularsError:'',dvCancel:null,dvCancelError:'',dvComposeOpen:false,dvSearch:'',dvSection:'vouchers',taxTransferOpen:false,taxTransferData:null,taxTransferLoading:false,taxTransferError:'',taxTransferSelected:{},taxTransferFundId:'',taxTransferBankId:'',taxTransferReference:'',taxTransferAuthority:'',taxTransferReceiptAmount:'',taxTransferReceiveDate:localToday(),taxTransferReviewId:0,taxTransferReviewKind:'',taxTransferBankConfirmed:false,taxTransferShowExcluded:false,taxPayeeSource:'',taxPayeeName:'',taxPayeeExpected:0,taxPayeeNotice:'',taxPayeeError:'',employeeExtraOpen:false,employeeClaimFormOpen:false,employeeClaimReviewId:'',employeeClaimReviewAmount:'',employeeClaimReviewDecision:'ALLOWED',employeeClaimReviewReason:'',employeeClaimReviewAttested:false,employeeClaimAttested:false,employeeClaimsData:null,employeeClaimsError:'',employeeClaimsLoading:false,employeeClaimForm:{employee_id:'',fund_id:'',category:'SUPPLIES',purchase_date:localToday(),vendor:'',receipt_reference:'',description:'',claimed_amount:'',authority_reference:'',payment_reference:'',acceptance_reference:'',procurement_source_type:'',procurement_source_id:''},travelDvEmployeeFilter:'',travelDvApprovalAmounts:{},travelDvChecked:{},dv_type: 'REGULAR', dv_po: '', dv_po_tax_profile: '', dvInvoiceVat:'', dvVatMode:'STANDARD',dvVatExceptionReason:'',dvTaxPreview:null, dvTaxBusy:false, dvTaxError:'', payee: '', bill_reference: '', allocations: {}, dv_fund: '', selectedDv: '', debitAccount: '', creditAccount: '', inventorySection:'stock', propertySection:'assets',propertyLastSection:{},actionCenterTab:'auto',propertyReportModal:null,propertyReportFrom:localToday().slice(0,7)+'-01',propertyReportThrough:localToday(),divisionModuleGrants:null,consolView:'OVERVIEW',consolSchool:'',consolSchools:[],consolMonth:'',consolReport:null,consolBusy:false,consolError:'',consolScopeId:'',divisionModuleGrantsBusy:false,divisionModuleGrantsError:'',divisionContextRegister:null,divisionContextBusy:false,divisionContextError:'',divisionRisLines:[],divisionRisLots:[],mooeIssuedMonth:localToday().slice(0,7),mooeIssuedDocs:null,mooeIssuedBusy:false,mooeIssuedError:'', ris_mode: 'PR', ris_requestor: '', ris_item: '', ris_qty: '1', ris_pr: '', ris_employee:'', risOptions:{employees:[],prs:[]}, risOptionsLoading:false, risOptionsError:'', risPrPreview:null, risPrLoading:false, risPrError:'', risDirectLines:[], risSupplyTerm:'', risSupplyRows:[], risSupplyLoading:false, risSupplyError:'', risCancelId:'', risCancelReason:'', risCancelConfirmed:false, ris_id: '', ris_line_id: '', ris_lot_id: '', ris_issue_qty: '1', stock_item: '', stock_qty: '', tb_title:'',tb_isbn:'',tb_grade:'',tb_subject:'',tb_batch:'',tb_condition_note:'',tb_storage:'',tb_opening_qty:'1',tb_move_batch_id:'',tb_move_event_type:'RECEIPT',tb_move_quantity:'1',tb_move_direction:'IN',tb_move_reference:'',tbBatches:[],tbLoading:false,tbError:'',tbDirectory:null,tbDirectoryQuery:'',tbDirectoryLoading:false,tbDirectoryError:'',textbookSection:'books',tbLifecycleLoading:false,tbLifecycleBusy:false,tbLifecycleError:'',tbLifecycleNotice:'',tbLifecycleAvailable:[],tbLifecycleTeachers:[],tbTeacherRows:[],tbDisposalRows:[],tbLifecycleReport:null,tbLifecycleReportType:'STOCK',tbLifecycleModal:'',tbLifecycleSelected:null,tbLifecycleForm:{},tbTransfers:[],tbTransferAvailable:[],tbTransferDestinations:[],tbTransferSignatories:null,tbTransferSignerLoading:false,tbTransferLoading:false,tbTransferLoadingDetail:false,tbTransferError:'',tbTransferNotice:'',tbTransferMore:null,tbTransferDetail:null,tbTransferModal:'',tbTransferPath:'ALLOCATION_REQUEST',tbTransferBusy:false,tbTransferCancelReason:'',tbTransferForm:{destination_school_id:'',purpose:'',lines:[{batch_id:'',quantity:'1'}],issued_on:localToday(),actual_delivery_mode:'ISSUER_DELIVERY',issued_by_name:'',issued_by_reason:'',released_to_name:'',dispatch_reference:'',dispatch_remarks:'',short_issue_reason:''},tbTransferRequestForm:{requester_name:'',preferred_delivery_mode:'ISSUER_DELIVERY',preferred_delivery_date:localToday(),delivery_instructions:'',lines:[]},tbTransferDispatchForm:{issued_on:localToday(),actual_delivery_mode:'ISSUER_DELIVERY',issued_by_name:'',issued_by_reason:'',released_to_name:'',dispatch_reference:'',dispatch_remarks:'',short_issue_reason:'',lines:[]},tbTransferReceiveForm:{received_on:localToday(),received_by_name:'',received_by_reason:'',receipt_reference:'',receipt_remarks:'',lines:[]},tbCoReceipts:[],tbCoDetail:null,tbCoLoading:false,tbCoBusy:false,tbCoError:'',tbCoNotice:'',tbCoFormOpen:false,tbCoPickerIndex:-1,tbCoPickerRows:[],tbCoPickerLoading:false,tbCoPickerError:'',tbCoPickerActive:0,tbCatalogOpen:false,tbCatalogDraft:blankTextbookBookProfile(),tbCatalogEditingId:0,tbCatalogExpectedVersion:0,tbCatalogView:null,tbCatalogReason:'',tbCatalogDiscardConfirm:false,tbProfilesShowDiscarded:false,tbProfilesConfirmDiscardId:0,tbProfiles:null,tbProfilesLoading:false,tbProfilesError:'',tbBookLedgerOpen:false,tbBookLedgerOrg:'',tbBookLedgerId:0,tbBookLedgerScope:'OFFICE',tbBookLedger:null,tbBookLedgerLoading:false,tbBookLedgerError:'',tbCoForm:{co_delivery_reference:'',received_on:localToday(),remarks:'',lines:[{isbn:'',expected_quantity:'1',source_batch:'',storage:''}]},tbCoReview:[],tbCoInspectionReference:'',tbCoInspectionNote:'',tbCoInspectionDate:localToday(),tbCoInspectorName:'',tbCoInspectorDesignation:'',tbCoReceivingName:'',tbCoReceivingDesignation:'',tbCoInspectorAttested:false,tbCoPaperCorrectionReason:'',tbCoAcceptanceReference:'',tbCoAcceptanceDate:localToday(),tbCoAttested:false,tbCoRejectionReason:'',tbCoRejectionReference:'',tbCoCancellationReason:'',tbHistory:[],tbHistoryMonth:'',tbHistoryBatch:'',tbHistoryLoading:false,tbHistoryError:'',tbHistoryHasMore:false,actionCenterOrg:'',actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterCount:0,actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterPasswordResetCount:0,actionCenterLoading:false,actionCenterError:'',actionCenterChecked:'',taxReceiptModal:null,taxReceiptReference:'',taxReceiptDate:localToday(),taxReceiptAmount:'',taxReceiptError:'',propertyRecords:{assets:[],accountability:[],received_property:[]},
+const initial = { user: null, reportSection:'monthly',reportFrameRevision:0,reportSearch:null, travelStage:'REQUEST',travelRequestFormOpen:false,travelDocuments:{requests:[],authorities:[]},travelClaims:{claims:[],required_evidence:{},cost_types:{}},travelClaimsLoading:false,travelClaimError:'',travelClaimUploadKind:'',travelClaimDetail:null,travelClaimEditing:false,travelClaimSubtab:'CLAIMS',travelClaimSearch:'',travelClaimEditorOpen:false,travelClaimExpenseModal:null,travelClaimDraft:emptyTravelClaim(),travelClaimChecks:emptyTravelVerification(),travelClaimDocumentChecks:{},travelCtcOpen:false,travelCtcDraft:emptyTravelCTC(),travelCtcSaving:false,travelCtcContextText:'',travelCtcContextLoading:false,travelCtcContextWarning:'',travelPlans:{plans:[]},travelPlanCursor:null,travelPlanHasMore:false,travelPlanLoading:false,travelPlanAuthorityId:'',travelPlanDetail:null,travelPlanDraft:emptyTravelPlan(),travelPlanExpenseModal:null,travelPlanError:'',travelPlanActionPending:false,travelReviewDetail:null,travelReviewOpen:false,travelReviewEditing:null,travelReviewStatusFilter:'ALL',travelReviewDraft:{sessions:[],decisions:[]},travelReviewReceiptFilter:'ALL',travelReviewError:'',travelReviewLoading:false,travelNoReceiptOpen:false,travelNoReceiptRows:[],travelNoReceiptCursor:null,travelNoReceiptHasMore:false,travelNoReceiptLoading:false,travelNoReceiptError:'',travelNoReceiptScanned:0,travelCenrrSelected:{},travelCenrrVerified:false,travelLoading:false,travelError:'',travelSignatories:null,travelSignatoriesLoading:false,travelSignatoriesError:'',travelBranding:null,travelBrandingLoading:false,travelBrandingError:'',travelBrandingPending:null,travelBrandingReason:'',travelSignatoryIds:{budget_officer:'',division_accountant:'',asds:'',sds:''},travelSignatoryRegion:'',travelSignatorySalutation:'Sir/Madam:',travelSignatoryReason:'',travelRefreshSignatoryId:'',travelRefreshSignatoryReason:'',travelRequest:emptyTravelRequest(),travelEditId:'',travelEditVersion:0,travelEditReason:'',travelAuthorityRequestId:'',travelAuthorityDate:localToday(),travelApprovalReference:'',travelPaperApproved:false, sessionStatus: 'checking', sessionError: '', csrf: '', orgs: [], organization_id: '', tab: 'Dashboard', busy: false, workspaceLoading: false, workspaceFailures: [], error: '', success: '', lists: {}, eligible: [], eligibleLoading: false, eligibleError: '', eligibleLoadedFor: '', dashboard: {}, accounts: [], loginEmail: '', loginPassword: '', loginPasswordVisible:false,passwordChangeRequired:false, purpose: '', requesting_unit: '', pr_requestor: '', fund_id: '', pr_doc_date: localToday(), prLines: [{ item_id: '', quantity: '1', unit_price: '0.00' }], prRegisterMonth:'',prRegisterYear:'',workflowRegisterMonth:localToday().slice(5,7),workflowRegisterYear:localToday().slice(0,4),workflowExpandedQuotes:[],workflowQuoteBucket:'UNQUOTED',workflowFormOpen:false,prUnits:[],prUnitRecords:[],prUnitsShowInactive:false,prUnitsVersion:0,prUnitsLoading:false,prUnitsError:'',prUnitsDraft:'',prUnitsReason:'',prUnitEdit:'',prUnitName:'',staffData:null,staffLoading:false,mooeData:null,mooeViewerEmail:'',mooeViewerPassword:'',mooeViewerBusy:false,mooeLoading:false,mooeError:'',mooeSchoolId:'',mooeEmployeeId:'',mooeDate:localToday(),mooeBusy:false,mooeNotice:'',mooeHistoricalConfirmed:false,mooeAppointmentReference:'',staffSavingAction:'',staffSavedMessage:'',staffError:'',staffAddOpen:false,staffAddOrg:'',staffFullName:'',staffPosition:'',staffDesignation:'',staffEmployeeNo:'',staffTIN:'',staffAddress:'',staffProfileId:'',staffProfileOrg:'',staffProfileName:'',staffProfileEmployeeNo:'',staffProfileTIN:'',staffProfileAddress:'',staffProfileVersion:0,staffProfileBusy:false,staffEditName:'',staffEditPosition:'',staffEditDesignation:'',staffEditReason:'',staffEditOriginal:null,staffEditProfileOriginal:null,staffShowInactive:false,staffRenameId:'',staffRenameName:'',staffRenameReason:'',staffHeadId:'',staffDvPartA:'',staffDvPartC:'',staffDvPartD:'',staffHeadReason:'',staffCustodianId:'',staffCustodianDate:localToday(),staffCustodianReason:'',staffCustodianAttested:false,staffChair:'',staffCoChair:'',staffMembers:[],staffBacReason:'',staffBacDate:'',staffBacDateReason:'',staffBacAttested:false,prCreateOpen:false, prCreateBaseline:'', prCreateError:'', prEditOpen:false, prEdit:null, prEditError:'', prPickerOpen:'', prPickerQuery:'', prPickerResults:[],prRegistryMatches:[], prPickerLoading:false, prPickerError:'', prPickerActive:0, prQuickAdd:null, prQuickAddBusy:false, prQuickAddError:'', dvEdit:null,dvEditOriginal:'',dvEditError:'',dvParticularsEdit:null,dvParticularsError:'',dvCancel:null,dvCancelError:'',dvComposeOpen:false,dvSearch:'',dvSection:'vouchers',taxTransferOpen:false,taxTransferData:null,taxTransferLoading:false,taxTransferError:'',taxTransferSelected:{},taxTransferFundId:'',taxTransferBankId:'',taxTransferReference:'',taxTransferAuthority:'',taxTransferReceiptAmount:'',taxTransferReceiveDate:localToday(),taxTransferReviewId:0,taxTransferReviewKind:'',taxTransferBankConfirmed:false,taxTransferShowExcluded:false,taxPayeeSource:'',taxPayeeName:'',taxPayeeExpected:0,taxPayeeNotice:'',taxPayeeError:'',employeeExtraOpen:false,employeeClaimFormOpen:false,employeeClaimReviewId:'',employeeClaimReviewAmount:'',employeeClaimReviewDecision:'ALLOWED',employeeClaimReviewReason:'',employeeClaimReviewAttested:false,employeeClaimAttested:false,employeeClaimsData:null,employeeClaimsError:'',employeeClaimsLoading:false,employeeClaimForm:{employee_id:'',fund_id:'',category:'SUPPLIES',purchase_date:localToday(),vendor:'',receipt_reference:'',description:'',claimed_amount:'',authority_reference:'',payment_reference:'',acceptance_reference:'',procurement_source_type:'',procurement_source_id:''},travelDvEmployeeFilter:'',travelDvApprovalAmounts:{},travelDvChecked:{},dv_type: 'REGULAR', dv_po: '', dv_po_tax_profile: '', dvInvoiceVat:'', dvVatMode:'STANDARD',dvVatExceptionReason:'',dvTaxPreview:null, dvTaxBusy:false, dvTaxError:'', payee: '', bill_reference: '', allocations: {}, dv_fund: '', selectedDv: '', debitAccount: '', creditAccount: '', inventorySection:'stock', propertySection:'assets',propertyLastSection:{},actionCenterTab:'auto',propertyReportModal:null,propertyReportFrom:localToday().slice(0,7)+'-01',propertyReportThrough:localToday(),divisionModuleGrants:null,consolView:'OVERVIEW',consolSchool:'',consolSchools:[],consolMonth:'',consolReport:null,consolBusy:false,consolError:'',consolScopeId:'',divisionModuleGrantsBusy:false,divisionModuleGrantsError:'',divisionContextRegister:null,divisionContextBusy:false,divisionContextError:'',divisionRisLines:[],divisionRisLots:[],mooeIssuedMonth:localToday().slice(0,7),mooeIssuedDocs:null,mooeIssuedBusy:false,mooeIssuedError:'', ris_mode: 'PR', ris_requestor: '', ris_item: '', ris_qty: '1', ris_pr: '', ris_employee:'', risOptions:{employees:[],prs:[]}, risOptionsLoading:false, risOptionsError:'', risPrPreview:null, risPrLoading:false, risPrError:'', risDirectLines:[], risSupplyTerm:'', risSupplyRows:[], risSupplyLoading:false, risSupplyError:'', risCancelId:'', risCancelReason:'', risCancelConfirmed:false, ris_id: '', ris_line_id: '', ris_lot_id: '', ris_issue_qty: '1', stock_item: '', stock_qty: '', tb_title:'',tb_isbn:'',tb_grade:'',tb_subject:'',tb_batch:'',tb_condition_note:'',tb_storage:'',tb_opening_qty:'1',tb_move_batch_id:'',tb_move_event_type:'RECEIPT',tb_move_quantity:'1',tb_move_direction:'IN',tb_move_reference:'',tbBatches:[],tbLoading:false,tbError:'',tbDirectory:null,tbDirectoryQuery:'',tbDirectoryLoading:false,tbDirectoryError:'',textbookSection:'books',tbLifecycleLoading:false,tbLifecycleBusy:false,tbLifecycleError:'',tbLifecycleNotice:'',tbLifecycleAvailable:[],tbLifecycleTeachers:[],tbTeacherRows:[],tbDisposalRows:[],tbLifecycleReport:null,tbLifecycleReportType:'STOCK',tbLifecycleModal:'',tbLifecycleSelected:null,tbLifecycleForm:{},tbTransfers:[],tbTransferAvailable:[],tbTransferDestinations:[],tbTransferSignatories:null,tbTransferSignerLoading:false,tbTransferLoading:false,tbTransferLoadingDetail:false,tbTransferError:'',tbTransferNotice:'',tbTransferMore:null,tbTransferDetail:null,tbTransferModal:'',tbTransferPath:'ALLOCATION_REQUEST',tbTransferBusy:false,tbTransferCancelReason:'',tbTransferForm:{destination_school_id:'',purpose:'',lines:[{batch_id:'',quantity:'1'}],issued_on:localToday(),actual_delivery_mode:'ISSUER_DELIVERY',issued_by_name:'',issued_by_reason:'',released_to_name:'',dispatch_reference:'',dispatch_remarks:'',short_issue_reason:''},tbTransferRequestForm:{requester_name:'',preferred_delivery_mode:'ISSUER_DELIVERY',preferred_delivery_date:localToday(),delivery_instructions:'',lines:[]},tbTransferDispatchForm:{issued_on:localToday(),actual_delivery_mode:'ISSUER_DELIVERY',issued_by_name:'',issued_by_reason:'',released_to_name:'',dispatch_reference:'',dispatch_remarks:'',short_issue_reason:'',lines:[]},tbTransferReceiveForm:{received_on:localToday(),received_by_name:'',received_by_reason:'',receipt_reference:'',receipt_remarks:'',lines:[]},tbCoReceipts:[],tbCoDetail:null,tbCoLoading:false,tbCoBusy:false,tbCoError:'',tbCoNotice:'',tbCoFormOpen:false,tbCoPickerIndex:-1,tbCoPickerRows:[],tbCoPickerLoading:false,tbCoPickerError:'',tbCoPickerActive:0,tbCatalogOpen:false,tbCatalogDraft:blankTextbookBookProfile(),tbCatalogEditingId:0,tbCatalogExpectedVersion:0,tbCatalogView:null,tbCatalogReason:'',tbCatalogDiscardConfirm:false,tbProfilesShowDiscarded:false,tbProfilesConfirmDiscardId:0,tbProfiles:null,tbProfilesLoading:false,tbProfilesError:'',tbBookLedgerOpen:false,tbBookLedgerOrg:'',tbBookLedgerId:0,tbBookLedgerScope:'OFFICE',tbBookLedger:null,tbBookLedgerLoading:false,tbBookLedgerError:'',tbCoForm:{co_delivery_reference:'',received_on:localToday(),remarks:'',lines:[{isbn:'',expected_quantity:'1',source_batch:'',storage:''}]},tbCoReview:[],tbCoInspectionReference:'',tbCoInspectionNote:'',tbCoInspectionDate:localToday(),tbCoInspectorName:'',tbCoInspectorDesignation:'',tbCoReceivingName:'',tbCoReceivingDesignation:'',tbCoInspectorAttested:false,tbCoPaperCorrectionReason:'',tbCoAcceptanceReference:'',tbCoAcceptanceDate:localToday(),tbCoAttested:false,tbCoRejectionReason:'',tbCoRejectionReference:'',tbCoCancellationReason:'',tbHistory:[],tbHistoryMonth:'',tbHistoryBatch:'',tbHistoryLoading:false,tbHistoryError:'',tbHistoryHasMore:false,actionCenterOrg:'',actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterCount:0,actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterJevItems:[],actionCenterJevCount:0,actionCenterJevDraft:null,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterPasswordResetCount:0,actionCenterLoading:false,actionCenterError:'',actionCenterChecked:'',taxReceiptModal:null,taxReceiptReference:'',taxReceiptDate:localToday(),taxReceiptAmount:'',taxReceiptError:'',propertyRecords:{assets:[],accountability:[],received_property:[]},
     // v0.2.219: register state MUST exist on initial render, not only after
     // the user switches organizations. Keep matching reset shape in session().
     propertyRegister:{rows:[],facets:{items:[],classifications:[],custodians:[],statuses:[]},has_more:false,next_before_id:null},
@@ -1712,7 +1761,7 @@ class App extends React.Component {
                 uid===String(this.state.user?.id||'') && this.state.sessionStatus==='ready';
             // Never retain previous office's tasks during loading.
             this.setState({actionCenterOrg:org,
-                ...(this.state.actionCenterOrg===org ? {} : {actionCenterTab:'auto',actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterPasswordResetCount:0,actionCenterCount:0,actionCenterChecked:''}),
+                ...(this.state.actionCenterOrg===org ? {} : {actionCenterTab:'auto',actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterJevItems:[],actionCenterJevCount:0,actionCenterJevDraft:null,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterPasswordResetCount:0,actionCenterCount:0,actionCenterChecked:''}),
                 actionCenterLoading:true,actionCenterError:''});
             try{
                 const response=await fetch('api/action-center.php?organization_id='+encodeURIComponent(org),
@@ -1734,13 +1783,15 @@ class App extends React.Component {
                     actionCenterTransferAwaitingTotal:Number(data.school_tax_transfers_awaiting_division_count)||0,
                     actionCenterRemittances:Array.isArray(data.incoming_tax_remittances)?data.incoming_tax_remittances:[],
                     actionCenterRemittanceCount:Number(data.incoming_tax_remittance_count)||0,
+                    actionCenterJevItems:Array.isArray(data.pending_tax_jev_items)?data.pending_tax_jev_items:[],
+                    actionCenterJevCount:Number(data.pending_tax_jev_count)||0,
                     actionCenterRetainedNotices:Array.isArray(data.incoming_retained_tax_notices)?data.incoming_retained_tax_notices:[],
                     actionCenterRetainedNoticeCount:Number(data.incoming_retained_tax_notice_count)||0,
                     actionCenterPasswordResetCount:Number(data.pending_password_reset_count)||0,
                     actionCenterCount:Number(data.pending_count)||0,actionCenterLoading:false,
                     actionCenterError:'',actionCenterChecked:String(data.checked_at||'')});
             }catch(error){
-                if(isCurrent())this.setState({actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterPasswordResetCount:0,actionCenterCount:0,actionCenterLoading:false,
+                if(isCurrent())this.setState({actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterJevItems:[],actionCenterJevCount:0,actionCenterJevDraft:null,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterPasswordResetCount:0,actionCenterCount:0,actionCenterLoading:false,
                     actionCenterError:String(error.message||'Unable to load pending work. Try Refresh.')});
             }
         };
@@ -1917,11 +1968,11 @@ class App extends React.Component {
                         h('small',{className:'body-muted'},parts.map(c=>c.atc_code+' '+peso(c.amount)).join(' · '))),
                     h('td',{className:'dv-tax-money'},h('strong',null,peso(r.net_payment))),
                     h('td',null,String(r.notice_status||'NOT_APPLICABLE').replaceAll('_',' ')),
-                    h('td',null,r.check_released_at?'Released · '+r.check_released_at:'No release recorded'));
+                    h('td',null,r.check_released_at?'Released · '+r.check_released_at:'No release recorded'),h('td',null,r.bir_settlement||'No BIR evidence recorded in IPDAMS'));
             });
             return h('section',{className:'surface ipdams-division-tax-register',role:'region','aria-label':'Division withholding tax monitoring'},
                 h('div',{className:'section-head'},h('div',null,h('h3',null,'Division Withholding Tax Register'),
-                    h('p',{className:'body-muted'},'One row per finalized DV. Amounts match the original School DV: saved gross, tax bases, historical rates, deductions and net payment. No tax is recalculated.')),
+                    h('p',{className:'body-muted'},'One row per finalized DV. School-utilized taxes remain reportable to Division after use; remittable taxes remain a separate liability. These are original tax amounts, not unused spending authority.')),
                     h('button',{type:'button',className:'outline',disabled:s.divisionTaxLoading,
                         onClick:()=>this.loadDivisionTaxReport(1)},'Refresh report')),
                 h('p',{className:'hint'},'Select either a document month or a custom From/To Date range (inclusive). Choosing a range clears the month; choosing a month clears the range. Either date may be left blank for an open-ended range. All totals and both CSV exports use the same saved DV document dates and selected filters.'),
@@ -1944,9 +1995,9 @@ class App extends React.Component {
                 d?h('div',{className:'table-scroll'},h('table',{className:'data-table'},
                     h('thead',null,h('tr',null,...['DV / date','School / office','Fund / source',
                         'Total amount (gross)','Tax base','ATC code','Rate','Amount withheld','Net payment',
-                        'Division review','Check release'].map(title=>h('th',{key:title},title)))),
+                        'Division review','Check release','BIR evidence'].map(title=>h('th',{key:title},title)))),
                     h('tbody',null,...tableRows,
-                        !dvRows.length?h('tr',null,h('td',{colSpan:11},'No withholding components match these filters.')):null))):null,
+                        !dvRows.length?h('tr',null,h('td',{colSpan:12},'No withholding components match these filters.')):null))):null,
                 d?h('div',{className:'inline-actions'},
                     h('span',{className:'hint'},'Page '+d.page+' of '+(d.total_pages||0)+' · '+d.total_dvs+' matching DV(s)'),
                     h('button',{type:'button',className:'outline',disabled:s.divisionTaxLoading||d.page<=1,
@@ -1960,7 +2011,7 @@ class App extends React.Component {
                         ...(total.by_office||[]).map(r=>h('p',{key:r.office_id},r.office_name+' · '+peso(r.withheld)+' ('+r.dv_count+' DV(s))'))),
                     h('section',{className:'surface'},h('h4',null,'Totals by fund source'),
                         ...(total.by_source||[]).map(r=>h('p',{key:r.source_code},r.source_code+' · '+peso(r.withheld)+' ('+r.dv_count+' DV(s))')))) :null,
-                h('p',{className:'hint'},'Financial control: “Reviewed” means acknowledgment of the Division notice only. Neither the notification nor this report records cash received, a JEV, tax paid to BIR or reconciliation. Use the separately authorized remittance workflow and supporting BIR evidence for settlement.'));
+                h('p',{className:'hint'},'Financial control: “Reviewed” means acknowledgment of the Division notice only. Notice review is not a receipt, JEV or BIR settlement. BIR evidence is recorded separately in the BIR Remittance register; absence of evidence here does not prove that a tax is unpaid.'));
         };
 
         // Per-DV retained withholding handoff: an auditable Division notice, not a payment.
@@ -2243,7 +2294,7 @@ class App extends React.Component {
             this.divisionContextToken=(this.divisionContextToken||0)+1;
             this.consolToken=(this.consolToken||0)+1;
             this.actionRequest=(this.actionRequest||0)+1;
-            this.setState({ organization_id: orgId, tab: 'Dashboard', bir2307Dialog:null, inventoryActionOpen:'', propertyHistoricalOpen:false, propertyCatalogOpen:false, propertyCatalogError:'', propertyCatalogForm:{name:'',category:'PPE',unit_id:'',division_class_code:''}, actionCenterOrg:'',actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterCount:0,actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterLoading:false,actionCenterError:'',actionCenterChecked:'',taxReceiptModal:null,taxReceiptReference:'',taxReceiptAmount:'',taxReceiptError:'',fundActionOrg:'',fundActionItems:[],fundActionCount:0,fundActionError:'', lists: {}, dashboard: {}, mooeIssuedDocs:null,mooeIssuedError:'',mooeIssuedBusy:false,
+            this.setState({ organization_id: orgId, tab: 'Dashboard', bir2307Dialog:null, inventoryActionOpen:'', propertyHistoricalOpen:false, propertyCatalogOpen:false, propertyCatalogError:'', propertyCatalogForm:{name:'',category:'PPE',unit_id:'',division_class_code:''}, actionCenterOrg:'',actionCenterItems:[],actionCenterScanItems:[],actionCenterScanCount:0,actionCenterBookItems:[],actionCenterCount:0,actionCenterTaxItems:[],actionCenterTaxTotal:0,actionCenterTaxGroupCount:0,actionCenterTransferTasks:[],actionCenterTransferPendingTotal:0,actionCenterTransferAwaiting:[],actionCenterTransferAwaitingTotal:0,actionCenterRemittances:[],actionCenterRemittanceCount:0,actionCenterJevItems:[],actionCenterJevCount:0,actionCenterJevDraft:null,actionCenterRetainedNotices:[],actionCenterRetainedNoticeCount:0,actionCenterLoading:false,actionCenterError:'',actionCenterChecked:'',taxReceiptModal:null,taxReceiptReference:'',taxReceiptAmount:'',taxReceiptError:'',fundActionOrg:'',fundActionItems:[],fundActionCount:0,fundActionError:'', lists: {}, dashboard: {}, mooeIssuedDocs:null,mooeIssuedError:'',mooeIssuedBusy:false,
                 accounts: [], eligible: [], eligibleLoading: false, eligibleError: '', eligibleLoadedFor: '',dvSection:'vouchers',taxTransferOpen:false,taxTransferData:null,taxTransferSelected:{},taxTransferFundId:'',taxTransferBankId:'',taxTransferReference:'',taxTransferReviewId:0,taxTransferReviewKind:'',taxTransferBankConfirmed:false,taxTransferError:'', workspaceFailures: [], divisionClassifications: [], divisionName: '', allocations: {}, details: null, viewType: '', uacsData: {rows:[],total:0,offset:0,limit:80,summary:{total:0,enabled:0,disabled:0}},
                 fund_id: '', dv_fund: '', selectedDv: '', ris_pr: '', ris_id: '', ris_line_id: '', ris_lot_id: '', divisionRisLines:[], divisionRisLots:[], consolReport:null,consolBusy:false,consolError:'',consolSchool:'',consolSchools:[],consolScopeId:'',textbookSection:'books',tbLifecycleLoading:false,tbLifecycleBusy:false,tbLifecycleError:'',tbLifecycleNotice:'',tbLifecycleAvailable:[],tbLifecycleTeachers:[],tbTeacherRows:[],tbDisposalRows:[],tbLifecycleReport:null,tbLifecycleReportType:'STOCK',tbLifecycleModal:'',tbLifecycleSelected:null,tbLifecycleForm:{},tbTransfers:[],tbTransferAvailable:[],tbTransferDestinations:[],tbTransferSignatories:null,tbTransferSignerLoading:false,tbTransferLoading:false,tbTransferLoadingDetail:false,tbTransferError:'',tbTransferNotice:'',tbTransferMore:null,tbTransferDetail:null,tbTransferModal:'',tbTransferPath:'ALLOCATION_REQUEST',tbTransferBusy:false,tbTransferCancelReason:'',tbTransferForm:{destination_school_id:'',purpose:'',lines:[{batch_id:'',quantity:'1'}],issued_on:localToday(),actual_delivery_mode:'ISSUER_DELIVERY',issued_by_name:'',issued_by_reason:'',released_to_name:'',dispatch_reference:'',dispatch_remarks:'',short_issue_reason:''},tbTransferRequestForm:{requester_name:'',preferred_delivery_mode:'ISSUER_DELIVERY',preferred_delivery_date:localToday(),delivery_instructions:'',lines:[]},tbTransferDispatchForm:{issued_on:localToday(),actual_delivery_mode:'ISSUER_DELIVERY',issued_by_name:'',issued_by_reason:'',released_to_name:'',dispatch_reference:'',dispatch_remarks:'',short_issue_reason:'',lines:[]},tbTransferReceiveForm:{received_on:localToday(),received_by_name:'',received_by_reason:'',receipt_reference:'',receipt_remarks:'',lines:[]},tbCoReceipts:[],tbCoDetail:null,tbCoLoading:false,tbCoBusy:false,tbCoError:'',tbCoNotice:'',tbCoReview:[],tbCoFormOpen:false,tbCoPickerIndex:-1,tbCoPickerRows:[],tbCoPickerLoading:false,tbCoPickerError:'',tbCoPickerActive:0,tbCatalogOpen:false,tbCatalogDraft:blankTextbookBookProfile(),tbCatalogEditingId:0,tbCatalogExpectedVersion:0,tbCatalogView:null,tbCatalogReason:'',tbCatalogDiscardConfirm:false,tbProfilesShowDiscarded:false,tbProfilesConfirmDiscardId:0,tbProfiles:null,tbProfilesLoading:false,tbProfilesError:'',tbBookLedgerOpen:false,tbBookLedgerOrg:'',tbBookLedgerId:0,tbBookLedgerScope:'OFFICE',tbBookLedger:null,tbBookLedgerLoading:false,tbBookLedgerError:'',tbCoForm:{co_delivery_reference:'',received_on:localToday(),remarks:'',lines:[{isbn:'',expected_quantity:'1',source_batch:'',storage:''}]},tbCoInspectionReference:'',tbCoInspectionNote:'',tbCoInspectionDate:localToday(),tbCoInspectorName:'',tbCoInspectorDesignation:'',tbCoReceivingName:'',tbCoReceivingDesignation:'',tbCoInspectorAttested:false,tbCoPaperCorrectionReason:'',tbCoAcceptanceReference:'',tbCoAcceptanceDate:localToday(),tbCoAttested:false,tbCoRejectionReason:'',tbCoRejectionReference:'',tbCoCancellationReason:'',propertyRecords:{assets:[],accountability:[],received_property:[]},propertyRegister:{rows:[],facets:{items:[],classifications:[],custodians:[],statuses:[]},has_more:false,next_before_id:null},propertyRegisterFilters:{search:'',category:'ALL',classification:'ALL',item_id:'ALL',custodian:'ALL',status:'ALL',source:'ALL'},propertyRegisterLoading:false,propertyRegisterError:'',propertyDetailId:'',propertyDetailOrg:'',propertyDetail:null,propertyDetailLoading:false,propertyDetailError:'',propertyDetailTab:'overview',propertyDetailBusy:false,propertyDetailEditShared:{},propertyDetailEditUnit:{},propertyDetailEditReason:'',propertyDetailEditMode:'UNIT',propertyAssetId:'',propertyAssetIds:[],propertyCustodian:'',propertyCustodianSearch:'',propertyCustodianEmployeeId:'',propertyReceivedId:'',propertyBatchItem:'',propertyBatchCount:'1',propertyBatchDate:'',propertyBatchCost:'',propertyRegistrationNotice:'',propertyBatchUnits:[{}],propertyBatchShared:{brand:'',model:'',acquisition_type:'PURCHASE',original_fund_source:'',useful_life_years:'',historical_po:'',historical_iar:'',historical_dv:'',evidence_note:''},propertyEditAssetId:'',propertyEditPreview:null,propertyEditShared:{},propertyEditUnit:{},propertyEditReason:'',propertyConfirmRegistration:false,divisionModuleGrants:null,divisionModuleGrantsBusy:false,divisionModuleGrantsError:'',divisionContextRegister:null,divisionContextBusy:false,divisionContextError:'',
                 ris_item: '', stock_item: '', purpose: '', requesting_unit: '',
@@ -4497,7 +4548,7 @@ h('div',{className:'employee-claim-actions'},
                 h('small',null,name),h('strong',null,val==null?'Review required':money(val)),note?h('small',null,note):null);
             return h('section',{className:'surface fa352-panel',id:'fund-audit-register','aria-label':'Fund expenditure and withholding audit'},
                 h('div',{className:'section-head'},h('div',null,h('h3',null,'Fund utilization & transaction history'),
-                    h('p',{className:'hint'},'Gross finalized expenses, net check book commitments and withholding are separate amounts. This is a read-only register.')),
+                    h('p',{className:'hint'},'Fund totals are cumulative; month filters apply to transaction rows and period totals only. Gross expenses, net checks and withholding are separate amounts.')),
                     h('button',{type:'button',className:'outline',disabled:s.fundAuditLoading,
                         onClick:()=>this.loadFundTransactionAudit()},s.fundAuditLoading?'Loading…':'Refresh')),
                 s.fundAuditError?h('p',{className:'notice error',role:'alert'},s.fundAuditError):null,
@@ -4518,7 +4569,7 @@ h('div',{className:'employee-claim-actions'},
                     h('div',{className:'fa352-stats'},
                         stat('Verified fund downloads',selected.fund_downloaded,'Division confirmed receipt → same source fund → one bank-linked allotment; not a second deposit'),
                         stat('Adjusted allocation remaining',selected.adjusted_remaining_allocation,'Presentation only, not bank cash or new authority'),
-                        stat('Retained funding offset',selected.retained_deficit_offset),
+                        stat('Verified retained funding applied',selected.retained_tax_applied,'Historical use remains applied after new downloads'),
                         stat('Ordinary allocation difference (audit)',selected.ordinary_remaining),
                         stat('Gross expense finalized',selected.gross_finalized),
                         stat('Net check book committed',selected.net_checks_committed,'Includes issued and outstanding checks'),
@@ -4526,8 +4577,7 @@ h('div',{className:'employee-claim-actions'},
                         stat('Withholding recorded',selected.tax_withheld),
                         stat('Retained tax confirmed',selected.retained_tax_confirmed),
                         stat('Retained tax pending confirmation',selected.retained_tax_pending,'Already recorded on finalized DVs; not additional cash'),
-                        stat('Retained funding applied',selected.retained_tax_applied,'From finalized DV audit'),
-                        stat('Retained tax reconciled',selected.retained_tax_reconciled,'Matched to later cleared DVs'),
+                        stat('Legacy manual tax matches',selected.retained_tax_reconciled,'Audit only; not unused tax or new spending authority'),
                         stat('Eligible retained tax not yet applied',selected.retained_tax_unused,'Includes reported/pending eligible source; not a second bank deposit'),
                         stat('Division-designated withholding',selected.tax_for_division,'Original liability; not evidence of a check transfer'),
                         stat('Direct BIR policy tax',selected.tax_for_bir,'Separate from Division settlement'),
@@ -5190,6 +5240,85 @@ h('div',{className:'employee-claim-actions'},
             finally{this.setState({busy:false});}
         };
         // Accountable DV issuance: preview does NOT register a DV or check number.
+        // Read-only scoped options; the allocation is submitted atomically only with DV finalization.
+        this.loadDvFundingScope=async(detail,bank,date)=>{
+            const rec=detail?.record,org=String(this.state.organization_id),b=String(bank||'');
+            if(!rec||!b||!validPrDate(date)||date>localToday())return;
+            const ticket=this.dvFundingScopeTicket=(this.dvFundingScopeTicket||0)+1;
+            const active=()=>ticket===this.dvFundingScopeTicket&&String(this.state.organization_id)===org&&String(this.state.dvCheckBank)===b&&Number(this.state.dvFinalizePreview?.record?.id)===Number(rec.id)&&this.state.dvFinalizeDate===date;
+            this.setState({dvFundAvailable:null,dvFundLoading:true,dvInlineAllocation:null});
+            try{const value=await this.get('fund.availability',{organization_id:org,fund_id:Number(rec.fund_id),bank_account_id:Number(b),document_date:date,...(detail.tax_transfer?{tax_transfer_dv_id:Number(rec.id)}:{})});
+                if(!active())return;
+                this.setState({dvFundAvailable:value,dvFundLoading:false},()=>{if(active()&&value.fund_allocation_scope?.mode==='EXPLICIT_REQUIRED'&&rec.dv_type==='TRAVEL_REIMBURSEMENT')this.loadInlineReimbursementAllocation(detail,b);});
+            }catch(err){if(active())this.setState({dvFundAvailable:{error:err.message},dvFundLoading:false});}
+        };
+        this.loadInlineReimbursementAllocation=async(detail,bank)=>{
+            const rec=detail?.record,org=String(this.state.organization_id),dv=String(rec?.id||''),b=String(bank||''),date=String(this.state.dvFinalizeDate||'');
+            if(rec?.dv_type!=='TRAVEL_REIMBURSEMENT'||rec.status!=='DRAFT'||!b||!validPrDate(date)||date>localToday())return;
+            const ticket=this.inlineAllocationTicket=(this.inlineAllocationTicket||0)+1;
+            const active=()=>ticket===this.inlineAllocationTicket&&String(this.state.organization_id)===org&&String(this.state.dvCheckBank)===b&&String(this.state.dvFinalizePreview?.record?.id)===dv&&this.state.dvFinalizeDate===date;
+            this.setState({dvInlineAllocation:{org,dv,bank:b,loading:true,error:'',data:null,mode:'common',download:'',parts:[],reference:''}});
+            try{
+                const data=await this.get('finance.allocation.options',{organization_id:org,dv_id:Number(dv),bank_account_id:Number(b),document_date:date});
+                if(!active())return;
+                if(data?.locked_reimbursement!==true||Number(data.dv?.id)!==Number(dv)||Number(data.dv?.organization_id)!==Number(org)||Number(data.bank_account_id)!==Number(b)||data.allocation_date!==date)throw Error('Approved debit evidence or DV date could not be verified.');
+                let mode='common',download='',reference='',parts=[];
+                const plan=data.approved_plan_matches===true?data.plan:null;
+                if(plan&&Array.isArray(plan.lines)&&plan.lines.length){
+                    const ids=new Set(plan.lines.map(l=>String(l.download_id)));reference=String(plan.evidence_reference||'');
+                    if(ids.size===1)download=[...ids][0];
+                    else{mode='split';parts=plan.lines.map(l=>({index:Number(l.accounting_line_index),download:String(l.download_id),amount:inlineAllocationMoney(l.cents)}));}
+                }
+                this.setState({dvInlineAllocation:{org,dv,bank:b,loading:false,error:'',data,mode,download,parts,reference}});
+            }catch(error){if(active())this.setState({dvInlineAllocation:{org,dv,bank:b,loading:false,error:error.message||'Could not load verified fund downloads.',data:null,mode:'common',download:'',parts:[],reference:''}});}
+        };
+        this.inlineReimbursementAllocationReady=rec=>{
+            try{inlineAllocationPayload(this.state.dvInlineAllocation,rec,this.state.organization_id,this.state.dvCheckBank,this.state.dvFinalizeDate);return true;}
+            catch(_){return false;}
+        };
+        this.renderInlineReimbursementAllocation=detail=>{
+            const h=React.createElement,s=this.state,rec=detail.record,a=s.dvInlineAllocation,bank=String(s.dvCheckBank||'');
+            const money=cents=>'₱'+(Number(cents)/100).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+            const section=(...children)=>h('section',{className:'surface','aria-label':'Fund download allocation'},h('h3',null,'Fund download allocation'),...children);
+            if(!bank)return section(h('p',{className:'hint'},'Select the payment bank to load its verified downloads.'));
+            if(!validPrDate(s.dvFinalizeDate)||s.dvFinalizeDate>localToday())return section(h('p',{className:'hint'},'Choose a valid DV date to load eligible downloads.'));
+            if(!a||a.org!==String(s.organization_id)||a.dv!==String(rec.id)||a.bank!==bank||a.loading)return section(h('p',{role:'status'},'Loading verified fund downloads…'));
+            if(a.error||!a.data)return section(h('p',{className:'notice error',role:'alert'},a.error||'No approved debit evidence available.'),h('button',{type:'button',className:'outline',disabled:s.busy,onClick:()=>this.loadInlineReimbursementAllocation(detail,bank)},'Retry'));
+            if(a.data.historical_attribution_required===true)return section(
+                h('p',{className:'notice warning',role:'alert'},'One-time review required: earlier finalized DVs have no recorded download allocation. Confirm their original funding sources before creating a new allocation.'),
+                ...(a.data.historical_attribution_rows||[]).map(d=>h('p',{key:d.id},
+                    h('a',{target:'_blank',rel:'noopener',href:'api/finance-allocation.php?organization_id='+encodeURIComponent(s.organization_id)+'&dv_id='+encodeURIComponent(d.id)+'&bank_account_id='+encodeURIComponent(bank)},'Review '+(d.display_number||('DV #'+d.id))),
+                    ' · '+String(d.document_date||'')+' · Gross '+money(inlineAllocationCents(d.gross))+' · Net '+money(inlineAllocationCents(d.net)))),
+                a.data.historical_attribution_more?h('p',{className:'hint'},'More older vouchers remain. Refresh after reviewing this group.'):null,
+                h('p',{className:'hint'},'Open each voucher, verify its original download and save reviewed historical attribution. This does not issue another check or create a new payment.'),
+                h('button',{type:'button',className:'outline',disabled:s.busy,onClick:()=>this.loadInlineReimbursementAllocation(detail,bank)},'Refresh after review'));
+            const rows=a.data.accounting_sources||[],sources=inlineAllocationSources(a.data,s.dvFinalizeDate);
+            const update=fields=>this.setState(prev=>prev.dvInlineAllocation===a?{dvInlineAllocation:{...a,...fields},dvActionError:''}:{});
+            const sourceOptions=()=>[h('option',{key:'',value:''},'Select fund download'),...sources.map(d=>h('option',{key:d.id,value:String(d.id)},'#'+d.id+' · '+d.bank_credit_date+' · '+d.bank_credit_ref+' · available '+money(d.remaining)))];
+            const choose=value=>{const d=sources.find(d=>String(d.id)===value);update({download:value,reference:d?'Download #'+d.id+' · '+String(d.bank_credit_ref).trim():''});};
+            const split=checked=>update(checked?{mode:'split',reference:'',parts:rows.map(r=>({index:Number(r.accounting_line_index),download:a.download,amount:inlineAllocationMoney(r.cents)}))}:{mode:'common',parts:[],reference:a.download&&sources.some(d=>String(d.id)===a.download)?'Download #'+a.download+' · '+sources.find(d=>String(d.id)===a.download).bank_credit_ref:''});
+            let problem='',preview=null;try{preview=inlineAllocationPayload(a,rec,s.organization_id,bank,s.dvFinalizeDate);}catch(error){problem=error.message;}
+            const used=new Map();for(const line of preview?.download_allocations||[])used.set(line.download_id,(used.get(line.download_id)||0)+line.cents);
+            return section(
+                h('p',{className:'hint'},'Approved reimbursement debit accounts and amounts are inherited. Select the fund download; no separate allocation save is required.'),
+                h('label',{className:'field'},h('span',null,'Charge to downloaded fund'),h('select',{value:a.download,disabled:s.busy||a.mode==='split',onChange:e=>choose(e.target.value)},...sourceOptions())),
+                sources.length?null:h('p',{className:'notice warning'},'No verified download with available capacity on the selected DV date.'),
+                h('p',null,'Amount to allocate: ',h('strong',null,money(inlineAllocationCents(rec.gross)))),
+                ...sources.filter(d=>used.has(Number(d.id))).map(d=>h('p',{key:'remaining-'+d.id,className:'hint'},'Download #'+d.id+' · remaining after this DV: ',h('strong',null,money(d.remaining-used.get(Number(d.id)))))),
+                h('label',{className:'dv-cancel-acknowledge'},h('input',{type:'checkbox',checked:a.mode==='split',disabled:s.busy,onChange:e=>split(e.target.checked)}),h('span',null,'Split between multiple fund downloads')),
+                a.mode==='split'?h('div',{className:'section-stack'},...rows.map(row=>{
+                    const index=Number(row.accounting_line_index),parts=a.parts.map((p,i)=>({...p,i})).filter(p=>p.index===index);
+                    return h('section',{className:'reim-359-dv-line',key:index},h('strong',null,'Debit '+index+' · '+row.uacs_code+' · '+money(row.cents)),
+                        ...parts.map(p=>h('div',{className:'form-grid',key:p.i},
+                            h('label',{className:'field'},h('span',null,'Download'),h('select',{value:p.download,disabled:s.busy,onChange:e=>update({parts:a.parts.map((x,i)=>i===p.i?{...x,download:e.target.value}:x),reference:''})},...sourceOptions())),
+                            h('label',{className:'field'},h('span',null,'Allocated amount'),h('input',{type:'text',inputMode:'decimal',value:p.amount,disabled:s.busy,onChange:e=>update({parts:a.parts.map((x,i)=>i===p.i?{...x,amount:e.target.value}:x)})})),
+                            h('button',{type:'button',className:'outline',disabled:s.busy||parts.length<=1,onClick:()=>update({parts:a.parts.filter((_,i)=>i!==p.i),reference:''})},'Remove share'))),
+                        h('button',{type:'button',className:'outline',disabled:s.busy||a.parts.length>=500,onClick:()=>update({parts:[...a.parts,{index,download:'',amount:''}],reference:''})},'Add split share'));
+                })):null,
+                h('label',{className:'field'},h('span',null,'Fund release / bank credit reference'),h('input',{type:'text',maxLength:255,value:a.reference,disabled:s.busy,onChange:e=>update({reference:e.target.value})})),
+                problem?h('p',{className:'hint',role:'status'},problem):h('p',{className:'hint',role:'status'},'Allocation reconciles to the approved debit lines. Finalization rechecks all fund and cash capacity.'),
+                h('p',{className:'hint'},'No money is reserved by choosing a download. Your selection is submitted with Confirm Finalize; the check is not released here.'));
+        };
         this.openDvFinalization = async (row) => {
             if(this.state.busy || !this.canOperateWorkspace() || row?.status!=='DRAFT')return;
             const org=String(this.state.organization_id),id=Number(row.id);
@@ -5204,7 +5333,7 @@ h('div',{className:'employee-claim-actions'},
                 const earliest=detail.dv_source_earliest_date||'';
                 const minimum=[earliest,latest].filter(Boolean).sort().pop()||'';
                 const suggestion=minimum && minimum>localToday()?minimum:localToday();
-                this.setState({selectedDv:String(id),dvFinalizePreview:detail,dvFinalizeDate:suggestion,
+                this.setState({selectedDv:String(id),dvFinalizePreview:detail,dvFinalizeDate:suggestion,dvInlineAllocation:null,
                     dvCheckBank:'',dvCheckStock:null,dvCheckLoading:false,dvCheckLeafConfirmed:false,dvBankCashVerified:false,
                     dvCheckPayeeBasis:rec.dv_type==='REGULAR'&&Number(rec.supplier_id)>0?'BUSINESS':'DV_PAYEE',
                     dvFundAvailable:null,dvFundLoading:false,dvActionError:'',
@@ -5253,16 +5382,21 @@ h('div',{className:'employee-claim-actions'},
                 check_number:String(stock.check_number),confirmed_physical_leaf:true,
                 payee_basis:this.state.dvCheckPayeeBasis};
             if(detail.funding_basis_preview?.new_bank_cash_mode_enabled===true||!!detail.tax_transfer)payload.bank_cash_verified=true;
+            const allocationMode=this.state.dvFundAvailable?.fund_allocation_scope?.mode;
+            if(!['FUND_ONLY','EXPLICIT_REQUIRED'].includes(allocationMode)){this.setState({dvActionError:this.state.dvFundAvailable?.fund_allocation_scope?.reason||'Verify the selected fund and bank first.'});return;}
+            if(allocationMode==='FUND_ONLY')payload.fund_only_allocation=true;
             if(row.dv_type==='TRAVEL_REIMBURSEMENT'){
                 if(!this.state.dvPaymentVerified || (this.state.dvPaymentAuthority||'').trim().length<8){
                     this.setState({dvActionError:'Verify the employee-paid receipts and enter the actual approved reimbursement/payment authority reference.'});return;
                 }
                 payload.reimbursement_payment_verified=true;
                 payload.reimbursement_payment_authority=this.state.dvPaymentAuthority.trim();
+                if(allocationMode==='EXPLICIT_REQUIRED'){try{Object.assign(payload,inlineAllocationPayload(this.state.dvInlineAllocation,rec,org,this.state.dvCheckBank,date));}
+                catch(error){this.setState({dvActionError:error.message});return;}}
             }
             if(!auto){
                 if(row.dv_type==='TRAVEL_REIMBURSEMENT'){
-                    const allocations=detail.lines||[];
+                    const allocations=[...(detail.lines||[])].sort((a,b)=>Number(a.id)-Number(b.id));
                     const locked=detail.reimbursement_finalized_evidence?.debit_lines_by_allocation||{};
                     if(!allocations.length||!this.state.creditAccount||
                         !detail.reimbursement_finalized_evidence?.all_sources_finalized||
@@ -5448,9 +5582,9 @@ h('div',{className:'employee-claim-actions'},
                             :'The fund or Division policy could not be verified. Current finalization safeguards remain in place.'),
                     bank?h('div',null,
                         h('p',{className:'hint'},'DV gross '+peso(b.gross_cents)+' · valid withheld '+peso(b.withheld_cents)+' · proposed net check '+peso(b.net_check_cents)+'.'),
-                        h('p',{className:'hint'},'Current ordinary allocation '+peso(b.ordinary_available_cents)+' · additional gross authority to verify '+peso(b.ordinary_shortfall_cents)+'.'),
+                        h('p',{className:'hint'},'Ordinary authority after verified prior utilization '+peso(b.ordinary_available_cents)+' · additional gross authority to verify '+peso(b.ordinary_shortfall_cents)+'.'),
                         h('p',{className:'hint'},b.new_bank_cash_mode_enabled?
-                            'Recorded eligible retained withholding not yet applied: '+peso(b.recorded_unused_retained_cents)+' (including '+peso(b.recorded_retained_pending_cents)+' awaiting Division confirmation). Current DV tax eligible: '+peso(b.self_dv_eligible_withheld_cents)+', proposed own-tax use: '+peso(b.self_dv_required_cents)+'. The net check must fit the selected fund bank book; tax confirmation is not a second deposit.':
+                            'Unused eligible retained withholding: '+peso(b.recorded_unused_retained_cents)+' · Previously utilized: '+peso(b.recorded_retained_used_cents)+'. Total awaiting Division confirmation: '+peso(b.recorded_retained_pending_cents)+' (not additional cash). Current DV eligible tax: '+peso(b.self_dv_eligible_withheld_cents)+' · Own-tax use required: '+peso(b.self_dv_required_cents)+'.':
                             'The policy cannot authorize bank-based funding; ordinary allocation rules apply.')):null,
                     h('p',{className:'hint'},b.new_bank_cash_mode_enabled?
                         'For Division-authorized school utilization, the selected-fund NET check bank cash is the payment limit. Recorded eligible withholding, including this DV, reconciles the gross expense. No artificial tax deposit, extra allotment or BIR remittance is recorded.':
@@ -5459,7 +5593,7 @@ h('div',{className:'employee-claim-actions'},
             const accountingReadiness=()=>{
                 const a=d.accounting_readiness;
                 if(!a)return null;
-                const moneyValue=n=>Number(n||0).toLocaleString('en-PH',{style:'currency',currency:'PHP'});
+                const moneyValue=n=>n==null?'Review required':Number(n).toLocaleString('en-PH',{style:'currency',currency:'PHP'});
                 const isDraft=r.status==='DRAFT';
                 const issued=r.status==='FINALIZED';
                 return h('section',{className:'dv-advance-workpaper','aria-label':isDraft?'DV accounting readiness':'DV accounting record'},
@@ -5757,7 +5891,7 @@ h('div',{className:'employee-claim-actions'},
                                 h('p',null,lines.length+' internal allocation lines · '+(d.versions||[]).length+' finalized versions'))),
                         h('footer',{className:'pr-detail-actions'},
                             h('button',{type:'button',className:'outline',onClick:close},'Close'),
-                            h('a',{className:'pr-detail-print',target:'_blank',rel:'noopener',href:'api/finance-allocation.php?organization_id='+encodeURIComponent(this.state.organization_id)+'&dv_id='+encodeURIComponent(r.id)},r.status==='DRAFT'?'Plan download allocation ↗':'View download attribution ↗'),
+                            r.status==='FINALIZED'?h('a',{className:'pr-detail-print',target:'_blank',rel:'noopener',href:'api/finance-allocation.php?organization_id='+encodeURIComponent(this.state.organization_id)+'&dv_id='+encodeURIComponent(r.id)},'Optional download attribution ↗'):null,
                             d.edit_allowed&&this.canOperateWorkspace()?h('button',{type:'button',className:'primary',onClick:()=>this.beginDvEdit(d)},'Correct Accounting UACS'):null,
                             d.correction_readonly_reason?h('p',{className:'hint'},d.correction_readonly_reason):null,
                             r.status==='DRAFT'&&this.canOperateWorkspace()?h('button',{type:'button',
@@ -7400,7 +7534,7 @@ h('div',{className:'employee-claim-actions'},
                         fund_allocation_open:false})},'← Overview'):null);
             if(finance&&financeSection==='withheld'){
                 const divisionHere=this.state.orgs.some(o=>String(o.id)===String(this.state.organization_id)&&o.kind==='DIVISION');
-                if(divisionHere)return h('div',{className:'section-stack'},this.header('Withholding taxes','Division monitoring and reporting.'),financeTabs,this.divisionWithholdingPanel());
+                if(divisionHere)return h('div',{className:'section-stack'},this.header('Withholding taxes','Division monitoring and reporting.'),financeTabs,h('button',{type:'button',className:'outline',onClick:()=>this.setState({tab:'Disbursements',dvSection:'bir'})},'Open BIR remittance register'),this.divisionWithholdingPanel());
                 const s=this.state,org=String(s.organization_id),actor=String(s.user?.id||'');
                 if(s.user?.role==='VIEWER')return h('div',{className:'section-stack'},this.header('Withholding taxes','Withholding reports are restricted to finance roles.'),financeTabs,h('p',{className:'hint'},'Use an authorized school or Division finance account.'));
                 if(s.user?.role==='DIVISION')return h('div',{className:'section-stack'},this.header('Withholding taxes','School retained tax information'),financeTabs,h('p',{className:'hint'},'For remittance reporting, select your Division workspace and use the existing Division withholding register.'),this.taxUtilizationPanel());
@@ -7417,6 +7551,7 @@ h('div',{className:'employee-claim-actions'},
                         ...[['utilized','School-utilized taxes'],['remit','Taxes for remittance']].map(([v,label])=>h('button',{key:v,type:'button','aria-pressed':tab===v,className:'master-tab '+(tab===v?'selected':''),onClick:()=>select({schoolTaxTab:v})},label))),
                         h('label',{className:'tax-use-field'},h('span',null,'Fund source / fiscal year'),h('select',{value:fund,onChange:e=>select({schoolTaxFund:e.target.value})},h('option',{value:''},'All funds'),...funds.map(f=>h('option',{key:f.id,value:String(f.id)},f.name+' · FY '+f.fiscal_year)))),
                         h('div',{className:'inline-actions'},h('a',{className:'outline',target:'_blank',rel:'noopener noreferrer',href:url.replace('embedded=1&','')},'Open detailed withholding report'),
+                            h('a',{className:'outline',target:'_blank',rel:'noopener noreferrer',href:'api/bir-remittance.php?organization_id='+encodeURIComponent(org)},'View BIR settlement status'),
                             h('button',{type:'button',className:'outline',onClick:()=>this.setState({tab:'Disbursements',dvSection:'transfers',taxTransferOpen:true})},'Open remittance workflow'))),
                     tab==='utilized'?this.taxUtilizationPanel(fund):h('section',{className:'surface tax465-report'},h('h3',null,'Remittance register'),h('p',{className:'hint'},'Same report used by Disbursements. Filter by dates, fund and remittance completion. A recorded Division receipt is not proof of BIR settlement.'),h('iframe',{key:org+'-'+actor+'-'+fund+'-'+year,title:'Withholding tax remittance report',src:url,referrerPolicy:'same-origin'})),
                     tab==='utilized'?this.retainedTaxHandoffPanel(fund):null);
@@ -7432,7 +7567,7 @@ h('div',{className:'employee-claim-actions'},
                         ['allocations','Obligation records']].map(([k,label])=>h('button',{key:k,type:'button',className:'outline',
                             onClick:()=>this.setState({fundSection:k})},label)))),
                 h('p',{className:'hint'},'Adjusted allocation recognizes only verified retained funding applied against the current ordinary deficit. It is not bank cash or new spending authority.'),
-                this.table('School funds',['name','fiscal_year','authorized_allocation','outstanding_obligations','finalized_dv_gross','retained_deficit_offset','adjusted_utilization','adjusted_remaining_allocation'],(this.state.lists.funds||[]).map(f=>({...f,adjusted_remaining_allocation:f.adjusted_remaining_allocation??'Review required'}))),
+                this.table('School funds',['name','fiscal_year','authorized_allocation','outstanding_obligations','finalized_dv_gross','retained_funding_applied','adjusted_utilization','adjusted_remaining_allocation'],(this.state.lists.funds||[]).map(f=>({...f,adjusted_remaining_allocation:f.adjusted_remaining_allocation??'Review required'}))),
                 ...(this.state.lists.funds||[]).filter(f=>f.retained_balance_issue).map(f=>h('div',{key:'retained-review-'+f.id,className:'surface',role:'alert'},h('strong',null,f.name+' · FY '+f.fiscal_year+' — '+(f.retained_balance_status==='UNRESOLVED_DEFICIT'?'Unresolved deficit':'Source review required')),h('p',{className:'warning'},f.retained_balance_issue),h('p',{className:'body-muted'},'No additional credit or tax confirmation is required to review existing evidence.'))),
                 (()=>{const fundRows=(this.state.lists.funds||[]).filter(f=>Number(f.division_tax_accountability?.withholding_recorded||0)>0);
                     if(!fundRows.length)return null;
@@ -7721,7 +7856,7 @@ h('div',{className:'employee-claim-actions'},
                         h('button',{type:'submit',className:'primary',disabled:this.state.busy||!this.state.fundPolicies},'Save Division fund source'),
                         h('button',{type:'button',className:'outline',onClick:()=>{if(window.confirm('Discard unsaved Division source changes?')){this.fundSourceReviewPending=null;this.setState({sourceDialog:false});}}},'Cancel')))):null):null,
             ):null;
-            const cols=section==='suppliers' ?['name','proprietor_name','tax_id','zip_code','business_classification','vat_status','tax_profiles','active']:section==='items'?['name','catalog_scope','category','division_class','item_uacs','property_registry','unit','active']:section==='funds'?['name','source_code','fiscal_year','authorized_allocation','outstanding_obligations','finalized_dv_gross','retained_deficit_offset','adjusted_remaining_allocation','awaiting_bank_link']:section==='banks'?['bank_name','account_label','masked_account']:section==='units'?['code','name']:['code','description','supply_type','active'];
+            const cols=section==='suppliers' ?['name','proprietor_name','tax_id','zip_code','business_classification','vat_status','tax_profiles','active']:section==='items'?['name','catalog_scope','category','division_class','item_uacs','property_registry','unit','active']:section==='funds'?['name','source_code','fiscal_year','authorized_allocation','outstanding_obligations','finalized_dv_gross','retained_funding_applied','adjusted_remaining_allocation','awaiting_bank_link']:section==='banks'?['bank_name','account_label','masked_account']:section==='units'?['code','name']:['code','description','supply_type','active'];
             const canRenameBank=section==='banks' && ['SUPER_ADMIN','SCHOOL','DIVISION'].includes(this.state.user?.role);
             const hasActions=(canEdit&&['suppliers','items','atcs'].includes(section))||canRenameBank;
             const workspace=this.state.orgs.find(o=>String(o.id)===String(this.state.organization_id));
@@ -9708,7 +9843,7 @@ h('div',{className:'employee-claim-actions'},
                     h('h4',null,'Transfer history'),
                     rows.length?h('div',{className:'tax-transfer-history'},...rows.map(r=>h('article',{className:'tax-transfer-record',key:r.id},
                         h('div',null,h('strong',null,(r.display_number||'Draft DV #'+r.dv_id)+' · '+money(r.gross)),
-                            h('small',null,(r.school_name? r.school_name+' · ':'')+(r.division_bank_label||'Division receipt pending; bank determined separately')+' · '+(r.check_numbers||'Check not yet assigned'))),
+                            h('small',null,(r.school_name? r.school_name+' · ':'')+(r.division_bank_label||(['DO_ACCOUNTING_PENDING','RECONCILED'].includes(r.status)?'Division receipt '+(r.receipt_reference||'recorded')+(r.jev_reference?' · JEV '+r.jev_reference:''):'Division receipt pending; bank determined separately'))+' · '+(r.check_numbers||'Check not yet assigned'))),
                         h('span',{className:'tax-transfer-status'},r.status==='DO_ACCOUNTING_PENDING'?'Pending DO accounting':r.status==='CHECK_ASSIGNED'?'Check assigned, not released':r.status==='CHECK_RELEASED'?'Check released; awaiting Division receipt':r.status==='RECONCILED'?'DO JEV reconciled':r.status),
                         school?h('button',{type:'button',className:'outline',onClick:()=>this.openDetail('DV',Number(r.dv_id))},'Open DV'):null,
                         isDivision&&['CHECK_RELEASED','DO_ACCOUNTING_PENDING'].includes(r.status)?h('button',{type:'button',className:'outline',disabled:s.busy,
@@ -9753,7 +9888,9 @@ h('div',{className:'employee-claim-actions'},
             const money=n=>Number.isFinite(Number(n))?'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
             const display=(label,value)=>h('div',{className:'dv-readonly'},h('span',null,label),h('strong',null,value||'—'));
             const readonlySection=(heading,children)=>h('section',{className:'dv-form-panel'},h('h3',null,heading),children);
-            const activeDvSection=this.state.dvSection==='transfers'?'transfers':'vouchers';
+            const birOffice=this.state.orgs.find(o=>String(o.id)===String(this.state.organization_id));
+            const birVisible=birOffice?.kind==='DIVISION'&&['DIVISION','SUPER_ADMIN'].includes(this.state.user?.role);
+            const activeDvSection=this.state.dvSection==='bir'&&birVisible?'bir':this.state.dvSection==='transfers'?'transfers':'vouchers';
             const switchDvSection=(next,focus=false)=>{
                 if(next===activeDvSection)return;
                 this.setState({dvSection:next,...(next==='transfers'?{taxTransferOpen:true}: {})},()=>{
@@ -9762,7 +9899,8 @@ h('div',{className:'employee-claim-actions'},
             };
             const dvTabs=[
                 {id:'vouchers',label:'Disbursement Vouchers',description:'Prepare, review and manage DVs'},
-                {id:'transfers',label:'Withholding Transfers',description:'School remittances and Division receipts'}
+                {id:'transfers',label:'Withholding Transfers',description:'School remittances and Division receipts'},
+                ...(birVisible?[{id:'bir',label:'BIR Remittance',description:'Consolidated tax and settlement evidence'}]:[])
             ];
             return h('div',{className:'section-stack dv-workspace dv-workspace-429'},
                 this.header('Disbursements','Manage disbursement vouchers and withholding transfers in separate workspaces.'),
@@ -9790,6 +9928,9 @@ h('div',{className:'employee-claim-actions'},
                         item.id==='vouchers'?h('span',{className:'dv-workspace-tab-count'},(this.state.lists.dv||[]).length+' DVs'):null))),
                 activeDvSection==='transfers'?h('section',{className:'dv-workspace-panel',id:'dv-panel-transfers',role:'tabpanel',
                     'aria-labelledby':'dv-tab-transfers'},this.taxTransferPanel()):null,
+                activeDvSection==='bir'?h('section',{className:'surface dv-workspace-panel',id:'dv-panel-bir',role:'tabpanel','aria-labelledby':'dv-tab-bir'},
+                    h('a',{className:'outline',target:'_blank',rel:'noopener noreferrer',href:'api/bir-remittance.php?organization_id='+encodeURIComponent(this.state.organization_id)},'Open full BIR remittance register'),
+                    h('iframe',{key:'bir-'+String(this.state.organization_id),title:'Division BIR remittance register',src:'api/bir-remittance.php?organization_id='+encodeURIComponent(this.state.organization_id),style:{width:'100%',minHeight:'1000px',border:0},referrerPolicy:'same-origin'})):null,
                 activeDvSection==='vouchers'?h('section',{className:'dv-workspace-panel',id:'dv-panel-vouchers',role:'tabpanel',
                     'aria-labelledby':'dv-tab-vouchers'},
                 h('div',{className:'surface dv-start-panel'},
@@ -9901,7 +10042,7 @@ h('div',{className:'employee-claim-actions'},
                                             h('input',{type:'date',required:true,max:localToday(),
                                                 min:[p.dv_source_earliest_date,p.dv_last_accountable_date].filter(Boolean).sort().pop()||undefined,
                                                 value:this.state.dvFinalizeDate||'',disabled:this.state.busy,
-                                                onChange:e=>this.setState({dvFinalizeDate:e.target.value,dvActionError:''})})),
+                                                onChange:e=>{const date=e.target.value;this.setState({dvFinalizeDate:date,dvActionError:'',dvFundAvailable:null,dvFundLoading:false,dvInlineAllocation:null},()=>{if(this.state.dvCheckBank&&validPrDate(date)&&date<=localToday())this.loadDvFundingScope(p,this.state.dvCheckBank,date);});}})),
                                         weekendDocumentNotice(h,this.state.dvFinalizeDate,'DV Date'),
                                         h('p',{className:'hint'},'Earliest linked document: '+(p.dv_source_earliest_date||'not available')+
                                             ' · Previous numbered DV lower bound: '+(p.dv_last_accountable_date||'none recorded')),
@@ -9909,16 +10050,9 @@ h('div',{className:'employee-claim-actions'},
                                             h('select',{value:this.state.dvCheckBank,disabled:this.state.busy,onChange:e=>{
                                                 const bank=e.target.value;
                                                 this.setState({dvCheckBank:bank,dvCheckStock:null,dvCheckLeafConfirmed:false,dvBankCashVerified:false,
-                                                    dvFundAvailable:null,dvFundLoading:!!bank},async()=>{
+                                                    dvFundAvailable:null,dvFundLoading:!!bank,dvInlineAllocation:null},async()=>{
                                                     this.fetchNextPhysicalCheck(bank,'finalize');
-                                                    if(!bank)return;
-                                                    const org=String(this.state.organization_id),fundId=Number(r.fund_id);
-                                                    try{const value=await this.get('fund.availability',{organization_id:org,fund_id:fundId,bank_account_id:Number(bank),
-                                                        ...(p.tax_transfer?{tax_transfer_dv_id:Number(r.id)}:{})});
-                                                        if(String(this.state.organization_id)===org && String(this.state.dvCheckBank)===bank && Number(this.state.dvFinalizePreview?.record?.id)===Number(r.id))
-                                                            this.setState({dvFundAvailable:value,dvFundLoading:false});
-                                                    }catch(err){if(String(this.state.organization_id)===org && String(this.state.dvCheckBank)===bank)
-                                                        this.setState({dvFundAvailable:{error:err.message},dvFundLoading:false});}
+                                                    if(bank)this.loadDvFundingScope(p,bank,this.state.dvFinalizeDate);
                                                 });
                                             }},h('option',{value:''},'Select a registered school bank'),...(this.state.lists.banks||[]).map(b=>h('option',{key:b.id,value:String(b.id)},b.bank_name+' — '+b.account_label)))),
                                         h('div',{className:'pr-detail-fields'},
@@ -9928,9 +10062,10 @@ h('div',{className:'employee-claim-actions'},
                                                     ?this.state.dvCheckStock.check_number+' · '+this.state.dvCheckStock.book_reference+' · Awaiting physical confirmation'
                                                     :this.state.dvCheckStock?.message||'Select bank to view verified physical check stock'))),
                                         this.state.dvCheckBank?h('div',{className:'pr-detail-fields',style:{marginTop:8}},
-                                            h('div',{className:'pr-detail-field'},h('span',null,'Ordinary authorized fund balance'),
+                                            h('div',{className:'pr-detail-field'},h('span',null,bankMode&&!p.tax_transfer?'Ordinary fund authority (after verified retained use)':'Ordinary authorized fund balance'),
                                                 h('strong',null,this.state.dvFundLoading?'Refreshing…':
                                                     this.state.dvFundAvailable?.error?'Unavailable: '+this.state.dvFundAvailable.error:
+                                                    bankMode&&!p.tax_transfer?(cash?.ready&&cash.ordinary_after_verified_retained_use!=null?money(cash.ordinary_after_verified_retained_use):'Pending verified funding history'):
                                                     this.state.dvFundAvailable?.available_allocation!=null?
                                                     money(this.state.dvFundAvailable.available_allocation):'No verified balance loaded')),
                                             bankMode?h('div',{className:'pr-detail-field',role:'status'},
@@ -9938,7 +10073,7 @@ h('div',{className:'employee-claim-actions'},
                                                 h('strong',null,this.state.dvFundLoading?'Checking bank book, issued checks and reconciliation…':
                                                     cash?.ready?money(cash.bank_cash)+' in the selected fund book (verify actual bank cash)':
                                                     'Blocked: '+String(cash?.reason||'Select a bank with current reconciled cash'))):null,
-                                            bankMode&&!p.tax_transfer?h('div',{className:'pr-detail-field'},h('span',null,'Confirmed retained withholding for gross authority'),
+                                            bankMode&&!p.tax_transfer?h('div',{className:'pr-detail-field'},h('span',null,'Confirmed unused retained withholding (conservative minimum)'),
                                                 h('strong',null,cash?.ready?money(cash.confirmed_retained):'Pending independent bank check')):null):null,
                                         r.dv_type==='REGULAR'&&Number(r.supplier_id)>0?h('label',{className:'field'},
                                             h('span',null,'Check payee name *'),
@@ -9955,7 +10090,9 @@ h('div',{className:'employee-claim-actions'},
                                             h('input',{type:'checkbox',checked:!!this.state.dvBankCashVerified,
                                                 onChange:e=>this.setState({dvBankCashVerified:e.target.checked,dvActionError:''})}),
                                             h('span',null,'I checked the actual bank funds for this payment, including outstanding commitments, bank charges, holds and any maintaining balance. The book balance alone is not a bank statement.')):null,
-                                        this.state.dvCheckBank?h('p',{className:'hint'},h('a',{href:'api/finance-allocation.php?organization_id='+encodeURIComponent(this.state.organization_id)+'&dv_id='+encodeURIComponent(r.id)+'&bank_account_id='+encodeURIComponent(this.state.dvCheckBank),target:'_blank',rel:'noopener'},'Choose explicit download sources for this DV ↗'),' · Save the plan before finalization. Every gross source and withholding component must reconcile to verified downloads; capacity is checked when finalization reserves the plan.'):null,
+                                        this.state.dvFundAvailable?.fund_allocation_scope?.mode==='FUND_ONLY'?h('p',{className:'hint'},'Charged to the selected source fund automatically. No separate download allocation is required.'):
+                                        this.state.dvFundAvailable?.fund_allocation_scope?.mode==='EXPLICIT_REQUIRED'?h('div',null,h('p',{className:'notice warning'},this.state.dvFundAvailable.fund_allocation_scope.reason),r.dv_type==='TRAVEL_REIMBURSEMENT'?this.renderInlineReimbursementAllocation(p):h('p',{className:'hint'},h('a',{href:'api/finance-allocation.php?organization_id='+encodeURIComponent(this.state.organization_id)+'&dv_id='+encodeURIComponent(r.id)+'&bank_account_id='+encodeURIComponent(this.state.dvCheckBank),target:'_blank',rel:'noopener'},'Review exact download sources ↗'),' · Save the reviewed plan.')):
+                                        this.state.dvFundAvailable?.fund_allocation_scope?.mode==='BLOCKED'?h('p',{className:'notice error',role:'alert'},this.state.dvFundAvailable.fund_allocation_scope.reason):null,
                                         h('p',{className:'hint'},'The chosen check will be assigned when DV finalization succeeds and will appear on the printed DV. It is NOT yet signed, released, bank-cleared, or a new cash disbursement.')),
                                     h('section',{className:'dv-finalize-particulars','aria-label':'Payment particulars'},
                                         h('h3',null,'Particulars'),
@@ -10049,10 +10186,11 @@ h('div',{className:'employee-claim-actions'},
                                     h('button',{type:'button',className:'outline',disabled:this.state.busy,onClick:()=>this.setState({dvFinalizePreview:null,dvActionError:''})},'Cancel'),
                                     h('button',{type:'button',className:'primary',disabled:this.state.busy||!dataReady||this.state.dvFundLoading||!!this.state.dvFundAvailable?.error||
                                             !this.state.dvCheckBank||!this.state.dvCheckStock?.leaf_id||!this.state.dvCheckLeafConfirmed||
+                                            !['FUND_ONLY','EXPLICIT_REQUIRED'].includes(this.state.dvFundAvailable?.fund_allocation_scope?.mode)||
                                             (bankMode&&!this.state.dvBankCashVerified)||
                                             this.manualTaxPostingBlocked(r)||!!p.tax_disposition_mismatch||
                                             (r.dv_type==='TRAVEL_REIMBURSEMENT'&&(!this.state.dvPaymentVerified||(this.state.dvPaymentAuthority||'').trim().length<8||
-                                                !(p.lines||[]).length||(p.lines||[]).some(line=>!this.state.dvReimbursementUacs?.[String(line.id)])||!this.state.creditAccount)),onClick:this.confirmDvFinalization},this.state.busy?'Finalizing…':'Confirm Finalize'))));})():null,
+                                                !(p.lines||[]).length||!p.reimbursement_finalized_evidence?.all_sources_finalized||(p.lines||[]).some(line=>!p.reimbursement_finalized_evidence?.debit_lines_by_allocation?.[String(line.id)]?.length)||(this.state.dvFundAvailable?.fund_allocation_scope?.mode==='EXPLICIT_REQUIRED'&&!this.inlineReimbursementAllocationReady(r))||!this.state.creditAccount)),onClick:this.confirmDvFinalization},this.state.busy?'Finalizing…':'Confirm Finalize'))));})():null,
                 this.state.dvVoidPreview&&this.state.tab==='Disbursements'?
                     (()=>{const v=this.state.dvVoidPreview,r=v.record;
                         return h('div',{className:'modal-backdrop',onMouseDown:e=>{if(e.target===e.currentTarget&&!this.state.busy)this.setState({dvVoidPreview:null,dvActionError:''});}},
@@ -14720,6 +14858,8 @@ h('div',{className:'employee-claim-actions'},
             const transferTasks=current?s.actionCenterTransferTasks||[]:[];
             const transferAwaiting=current?s.actionCenterTransferAwaiting||[]:[];
             const incomingTax=current?s.actionCenterRemittances||[]:[];
+            const pendingJev=current?s.actionCenterJevItems||[]:[];
+            const jevDraft=s.actionCenterJevDraft?.org===String(s.organization_id)?s.actionCenterJevDraft:null;
             const retainedNotices=current?s.actionCenterRetainedNotices||[]:[];
             const checked=current?s.actionCenterChecked:'';
             const fundTasks=s.fundActionOrg===String(s.organization_id)?(s.fundActionItems||[]):[];
@@ -14738,7 +14878,7 @@ h('div',{className:'employee-claim-actions'},
                 ...(!isDivision?[{id:'funds',label:'Fund Downloads',description:'Bank-credit verification',count:fundTasks.length}]:[]),
                 {id:'withholding',label:'Withholding',description:'Unstarted tax follow-up',count:actionableTaxGroups},
                 ...(!isDivision?[{id:'transfers',label:'School Remittances',description:'Transfer DV progress',count:current?Number(s.actionCenterTransferPendingTotal)||0:0}]:[]),
-                ...(isDivision?[{id:'receipts',label:'Division Receipts',description:'Released school checks',count:current?Number(s.actionCenterRemittanceCount)||0:0}]:[]),
+                ...(isDivision?[{id:'receipts',label:'Division Receipts',description:'Released school checks',count:current?Number(s.actionCenterRemittanceCount)||0:0},{id:'pending-jev',label:'Pending DO Accounting',description:'Received transfers awaiting JEV',count:current?Number(s.actionCenterJevCount)||0:0}]:[]),
                 ...(isDivision?[{id:'retained-notices',label:'School Tax Notices',description:'Automatic finalized-DV withholding notices',count:current?Number(s.actionCenterRetainedNoticeCount)||0:0}]:[]),
                 ...(isDivision&&['DIVISION','SUPER_ADMIN'].includes(s.user?.role)?[{id:'password-resets',label:'Password Resets',description:'Division / Super Admin approvals',count:current?Number(s.actionCenterPasswordResetCount)||0:0}]:[]),
                 {id:'textbooks',label:'Textbooks',description:'Allocations and disposal',count:bookTasks.length}
@@ -14869,6 +15009,21 @@ h('div',{className:'employee-claim-actions'},
                             taxReceiptReference:'',taxReceiptDate:localToday(),taxReceiptAmount:String(r.gross),taxReceiptError:''})},'Record Division receipt'))),
                         s.actionCenterRemittanceCount>incomingTax.length?h('p',{className:'notice error'},'More incoming transfers than shown; open Division withholding transfers for the full register.'):null)
                     :null]),
+                    actionPanel('pending-jev',isDivision?[
+                        h('section',{className:'ipdams-division-tax-receipts'},
+                            h('h2',null,'Pending DO Accounting'),h('p',{className:'hint'},'Record the actual approved JEV for a school transfer already acknowledged by the Division. This does not post a JEV or pay BIR.'),
+                            !pendingJev.length&&!s.actionCenterLoading?h('p',{className:'hint'},'No received transfers awaiting accounting reconciliation.'):null,
+                            ...pendingJev.map(r=>h('article',{className:'ipdams-action-row',key:'jev-'+r.transfer_id},
+                                h('div',{className:'ipdams-action-row-content'},h('strong',null,r.school_name+' · ₱'+Number(r.gross||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})),h('small',null,'DV '+r.dv_number+' · '+r.fund_code+' · Check '+(r.check_number||'—')),h('small',null,'Receipt '+(r.receipt_reference||'—')+' · '+(r.received_at||''))),
+                                this.canOperateWorkspace()&&!(s.user?.role==='SUPER_ADMIN'&&s.superAdminViewOnly)?h('button',{type:'button',className:'ipdams-action-open',disabled:s.busy,onClick:()=>this.setState({actionCenterJevDraft:{org:String(s.organization_id),id:Number(r.transfer_id),ref:'',authority:''}})},'Record JEV'):null,
+                                jevDraft?.id===Number(r.transfer_id)?h('form',{className:'tax-transfer-review',onSubmit:async e=>{e.preventDefault();const d=this.state.actionCenterJevDraft;if(this.state.busy||!d||d.org!==String(this.state.organization_id)||d.id!==Number(r.transfer_id))return;
+                                    const out=await this.task('tax.transfer.reconcile',{transfer_id:d.id,jev_reference:d.ref.trim(),accounting_authority:d.authority.trim()},{refresh:false});
+                                    if(out){this.setState({actionCenterJevDraft:null});await this.loadActionCenter();}}},
+                                    h('label',{className:'field'},h('span',null,'Actual approved JEV reference'),h('input',{value:jevDraft.ref,required:true,minLength:5,maxLength:255,onChange:e=>this.setState({actionCenterJevDraft:{...jevDraft,ref:e.target.value}})})),
+                                    h('label',{className:'field'},h('span',null,'Accounting authority'),h('input',{value:jevDraft.authority,required:true,minLength:8,maxLength:255,onChange:e=>this.setState({actionCenterJevDraft:{...jevDraft,authority:e.target.value}})})),
+                                    h('button',{type:'submit',disabled:s.busy},'Link approved JEV'),h('button',{type:'button',className:'outline',onClick:()=>this.setState({actionCenterJevDraft:null})},'Cancel')):null)),
+                            Number(s.actionCenterJevCount)>pendingJev.length?h('p',{className:'hint'},'More transfers remain. Complete this page and refresh.'):null,
+                            h('button',{type:'button',className:'outline',onClick:()=>this.setState({tab:'Disbursements',dvSection:'bir'})},'Open BIR remittance register'))]:[]),
                     s.taxReceiptModal?h('div',{className:'ipdams-tax-receipt-overlay',role:'presentation'},
                         h('section',{className:'ipdams-tax-receipt-dialog',role:'dialog','aria-modal':'true','aria-label':'Record Division tax remittance receipt'},
                             h('h3',null,'Acknowledge actual Division receipt'),

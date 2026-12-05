@@ -124,7 +124,7 @@ final class FinanceMonitoring {
             }
             // A visible separate exception bucket; never subtract or allocate it
             // against a particular download without an explicit reviewed record.
-            $missing=q($this->db,"SELECT d.id,d.display_number,d.document_date,d.dv_type,d.gross,d.net,d.fund_id FROM disbursement_vouchers d WHERE d.organization_id=? AND d.status='FINALIZED' AND d.document_date<=? AND NOT EXISTS(SELECT 1 FROM finance_allocation_sets s WHERE s.dv_id=d.id AND s.organization_id=d.organization_id AND s.created_at<?) ORDER BY d.id LIMIT 10001",[$school,$to,$boundary])->fetchAll();
+            $missing=q($this->db,"SELECT d.id,d.display_number,d.document_date,d.dv_type,d.gross,d.net,d.fund_id,EXISTS(SELECT 1 FROM audit_events a WHERE a.organization_id=d.organization_id AND a.entity_type='DV' AND a.entity_id=d.id AND a.event_type='FUND_ONLY_PAYMENT_AUTHORIZED' AND a.created_at<?) fund_only_recorded FROM disbursement_vouchers d WHERE d.organization_id=? AND d.status='FINALIZED' AND d.document_date<=? AND NOT EXISTS(SELECT 1 FROM finance_allocation_sets s WHERE s.dv_id=d.id AND s.organization_id=d.organization_id AND s.created_at<?) ORDER BY d.id LIMIT 10001",[$boundary,$school,$to,$boundary])->fetchAll();
             demand(count($missing)<=10000,'Narrow unmapped payment range',409);
             $selectedCredit=!empty($p['download_id'])?($credits[0]??null):null;
             foreach($missing as $u){
@@ -137,7 +137,7 @@ final class FinanceMonitoring {
                 $bankIds=array_map('intval',array_column(q($this->db,'SELECT DISTINCT bank_account_id FROM checks WHERE dv_id=? AND organization_id=? AND created_at<? ORDER BY bank_account_id',[$u['id'],$school,$boundary])->fetchAll(),'bank_account_id'));
                 if(!empty($p['bank_account_id'])&&$bankIds&&!in_array(idOf($p,'bank_account_id'),$bankIds,true))continue;
                 if($selectedCredit&&$bankIds&&!in_array((int)$selectedCredit['bank_account_id'],$bankIds,true))continue;
-                $unmapped[]=$u+['organization_id'=>$school,'school_name'=>$m['name'],'bank_ids'=>$bankIds,'can_review'=>$this->user['role']==='SUPER_ADMIN'||($this->user['role']==='SCHOOL'&&$m['classification']!=='DIVISION'),'attribution_status'=>'UNMAPPED_NOT_ASSIGNED'];
+                $unmapped[]=$u+['organization_id'=>$school,'school_name'=>$m['name'],'bank_ids'=>$bankIds,'can_review'=>$this->user['role']==='SUPER_ADMIN'||($this->user['role']==='SCHOOL'&&$m['classification']!=='DIVISION'),'attribution_status'=>(int)$u['fund_only_recorded']===1?'FUND_ONLY_NOT_ASSIGNED':'UNMAPPED_NOT_ASSIGNED'];
             }
         }
         $unmappedScopes=[];foreach($unmapped as $u){$key=$u['organization_id'].':'.$u['fund_id'].':';foreach($u['bank_ids']?:[0] as $bid)$unmappedScopes[$key.$bid]=true;}
@@ -145,7 +145,7 @@ final class FinanceMonitoring {
             if(!$row['attribution_complete']||!$row['evidence_complete'])foreach(['remaining_cash_cents','cash_capacity_after_reservations_cents','remaining_gross_authority_cents'] as $key)$row[$key]=null;
         }unset($row);
         usort($rows,static fn($a,$b)=>strcmp($a['school']['name'],$b['school']['name'])?:strcmp($a['bank_credit_date'],$b['bank_credit_date'])?:((int)$a['id']<=>(int)$b['id']));
-        $totals=['verified_download_cents'=>0,'gross_committed_cents'=>0,'budget_authority_used_cents'=>0,'remittance_relief_cents'=>0,'budget_evidence_complete'=>true,'net_committed_cents'=>0,'withholding_cents'=>0,'retained_cents'=>0,'remittable_cents'=>0,'released_cash_cents'=>0,'reserved_cash_cents'=>0,'remaining_cash_cents'=>0,'cash_capacity_after_reservations_cents'=>0,'remaining_gross_authority_cents'=>0,'evidence_gaps'=>0,'unmapped_dv_count'=>count($unmapped),'cash_evidence_complete'=>true];
+        $totals=['verified_download_cents'=>0,'gross_committed_cents'=>0,'budget_authority_used_cents'=>0,'remittance_relief_cents'=>0,'budget_evidence_complete'=>true,'net_committed_cents'=>0,'withholding_cents'=>0,'retained_cents'=>0,'remittable_cents'=>0,'released_cash_cents'=>0,'reserved_cash_cents'=>0,'remaining_cash_cents'=>0,'cash_capacity_after_reservations_cents'=>0,'remaining_gross_authority_cents'=>0,'evidence_gaps'=>0,'unmapped_dv_count'=>count($unmapped),'fund_only_dv_count'=>count(array_filter($unmapped,static fn($u)=>$u['attribution_status']==='FUND_ONLY_NOT_ASSIGNED')),'cash_evidence_complete'=>true];
         foreach($rows as $r){if($r['evidence_complete'])$totals['verified_download_cents']+=$r['credit_cents'];else $totals['evidence_gaps']++;
             foreach(['gross_committed_cents','budget_authority_used_cents','remittance_relief_cents','net_committed_cents','withholding_cents','retained_cents','remittable_cents','remaining_gross_authority_cents'] as $k)$totals[$k]+=$r[$k];
             if(!$r['budget_evidence_complete'])$totals['budget_evidence_complete']=false;

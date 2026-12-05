@@ -8,9 +8,25 @@ declare(strict_types=1);
  * No bank credit, budget allotment or tax settlement is created by this helper.
  */
 final class FundCashFinalization {
+    /** Reconcile already-used tax from immutable finalized funding evidence.
+     * Raw ordinary remaining includes every historical gross DV, including
+     * its retained-funded portion. Adding verified used cents here restores
+     * the ordinary/retained attribution, NOT a credit or additional authority.
+     * Combined remaining authority is still raw ordinary + recorded eligible.
+     */
+    public static function remainingAuthority(int $rawOrdinary,int $eligible,int $used):array {
+        if($eligible<0||$used<0||$used>$eligible){
+            throw new DomainError('Retained utilization history is inconsistent; finance review required.',409);
+        }
+        $ordinary=$rawOrdinary+$used;
+        if($ordinary<0){
+            throw new DomainError('Ordinary deficit is not covered by verified historical retained utilization; finance review required.',409);
+        }
+        return ['ordinary_cents'=>$ordinary,'unused_cents'=>$eligible-$used,'used_cents'=>$used];
+    }
     public static function authorize(int $gross,int $withheld,int $ordinaryRemaining,
         int $recordedEligibleBeforeCurrent,int $bankCash,int $maintainingMinimum,
-        int $currentDvEligibleWithheld=0): array {
+        int $currentDvEligibleWithheld, int $verifiedPreviouslyConsumed): array {
         if($gross<=0||$withheld<0||$withheld>$gross||$recordedEligibleBeforeCurrent<0||
             $bankCash<0||$maintainingMinimum<0||$currentDvEligibleWithheld<0||
             $currentDvEligibleWithheld>$withheld){
@@ -27,12 +43,10 @@ final class FundCashFinalization {
         // the difference must correspond to REAL withheld tax recorded on
         // finalized DVs under the same historical policy, not fake credits.
         // A current DV's own withholding can cover the exact remaining amount.
-        $previousRetained=max(0,-$ordinaryRemaining);
-        if($previousRetained>$recordedEligibleBeforeCurrent){
-            throw new DomainError('Prior gross expenditure exceeds recorded eligible retained withholding; finance reconciliation is required.',409);
-        }
-        $previousUnused=$recordedEligibleBeforeCurrent-$previousRetained;
-        $ordinaryUsed=min($gross,max(0,$ordinaryRemaining));
+        $authority=self::remainingAuthority($ordinaryRemaining,$recordedEligibleBeforeCurrent,$verifiedPreviouslyConsumed);
+        $previousRetained=$authority['used_cents'];
+        $previousUnused=$authority['unused_cents'];
+        $ordinaryUsed=min($gross,$authority['ordinary_cents']);
         $retainedUsed=$gross-$ordinaryUsed;
         $sameDvUsed=max(0,$retainedUsed-$previousUnused);
         if($sameDvUsed>$currentDvEligibleWithheld){

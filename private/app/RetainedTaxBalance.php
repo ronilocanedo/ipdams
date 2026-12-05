@@ -6,17 +6,18 @@ final class RetainedTaxBalance {
     public static function signed(string $s):int {
         return str_starts_with($s,'-')?-moneyCents(substr($s,1)):moneyCents($s);
     }
-    /** The ordinary deficit is reconciled only by recorded use. Excess historic
-     * use cannot turn into a fresh positive spending balance after new funding. */
+    /** Verified historical use is the portion of gross already financed by retained
+     * withholding, not a new deposit. It remains applied when later downloads
+     * restore a positive ordinary balance. Keep the deficit-only field for audit. */
     public static function summarize(int $ordinary,int $gross,int $eligible,int $confirmed,int $used):array {
         demand($gross>=0 && $eligible>=0 && $confirmed>=0 && $confirmed<=$eligible && $used>=0 && $used<=$eligible && $used<=$gross,
             'Retained funding exceeds verified source or gross expenses',409);
         $offset=min(max(0,-$ordinary),$used);
-        $remaining=$ordinary+$offset;
+        $remaining=$ordinary+$used;
         return ['ordinary_allocation_difference'=>moneyString($ordinary),
             'retained_eligible'=>moneyString($eligible),'retained_confirmed_verified'=>moneyString($confirmed),
             'retained_funding_applied'=>moneyString($used),'retained_deficit_offset'=>moneyString($offset),
-            'retained_unapplied'=>moneyString($eligible-$used),'adjusted_utilization'=>moneyString($gross-$offset),
+            'retained_unapplied'=>moneyString($eligible-$used),'adjusted_utilization'=>moneyString($gross-$used),
             'adjusted_remaining_allocation'=>moneyString($remaining),
             'retained_balance_status'=>$remaining<0?'UNRESOLVED_DEFICIT':'VERIFIED',
             'retained_balance_issue'=>$remaining<0?'Ordinary deficit exceeds verified retained funding applied. Review original accounting evidence.':null];

@@ -1,0 +1,325 @@
+{
+  "version": "0.2.483",
+  "github_parent": "fe8a62d2a2cdae696953955d91b9ced023e09c5b",
+  "application_base": "0.2.475",
+  "installation": "Owner reported installed v0.2.483; owner previously confirmed v0.2.480 and v0.2.482 work. Live byte equivalence not verified.",
+  "source_provenance": "Exact release archive bytes 477–483 and 476 backup; only allowlisted application files, no production data or credentials.",
+  "release_chain": [
+    {
+      "version": "0.2.476",
+      "source": "source-only backup, three original candidate files matched",
+      "backup_sha256": "58de0f90eb5a2eb5ed8786d7d7c365b0db47d3d8f13edf9b0baece46b8cfbcbc",
+      "original_candidate_archive_sha256": "ceb9f7088b76b731daacaa279b8ef4cd08bc19d8f96868640f83eb4ff0fbef0b",
+      "files": {
+        "app/FinancialAllocation.php": "4a8ad279ad8b1e6f856bb33dc0a61377d48613b86f37dfddffae068d9d4d8610",
+        "public/assets/app.js": "ff137545344b217de6921df3f794928984eff78d945a0f94780e568af2949b11",
+        "public/app.html": "337a425184c0b1e281708949f3f4340c75f5632f6422b616c75b620a279b22ed"
+      }
+    },
+    {
+      "version": "0.2.477",
+      "archive": "IPDAMS_v0.2.477_RECONCILED_DV_ALLOCATION.zip",
+      "archive_sha256": "a8f166483bba1f7ed7991194f09f4df580d9fecab6d0d12b34d39b9900544f5b",
+      "manifest": {
+        "format": 1,
+        "version": "0.2.477",
+        "from_version": "0.2.476",
+        "title": "Reconciled DV download capacity and retained withholding",
+        "notes": "Corrects installed v0.2.476 inline reimbursement allocation. Uses verified download balances and selected DV date, reconciles prior retained-tax use from saved funding evidence and rechecks authorization under existing controls. No migration. Missing or inconsistent historical evidence requires review; no automatic historical reallocation. Development candidate; authenticated isolated QA and owner release approval required before production use.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/FinancialAllocation.php": "b11ffd98bd8888a749baba7704ed28bb803248e388cf6e868e4b0ebc07984a30",
+          "public/assets/app.js": "761359b31868b709d58eb9d2b307657d3b4345bb85e0488905d1410b196a1e61",
+          "public/app.html": "92e152dd190dd3737599b6aceb4111ac47b6742541d5841a991e36ea66d05a23",
+          "app/Domain.php": "0e508e1b8384067826cc7bcd6c99b03825925fe43a8bfe85da102b9f39d9d42e",
+          "app/FundCashFinalization.php": "bbba7a483f75af291d8c897edc352ed6a4692319d5fae17c9aca2cc1a41b2069"
+        },
+        "migrations": {}
+      }
+    },
+    {
+      "version": "0.2.478",
+      "archive": "IPDAMS_v0.2.478_DV_FUNDING_REVIEW.zip",
+      "archive_sha256": "5a7496560d3249d7052e7dfcc39d63da811cd3598f1210dd85fbb4b5deeb3157",
+      "manifest": {
+        "format": 1,
+        "version": "0.2.478",
+        "from_version": "0.2.477",
+        "title": "DV funding balance and historical attribution review",
+        "notes": "Displays verified ordinary authority after prior retained use for eligible Non-IUS funding. Lists unmapped older DVs with direct review links; preserves finalization blocks until verified attribution exists. No financial records modified on install. No migration. Development candidate; authenticated isolated testing pending.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/Domain.php": "5faab46c0cf50c96d8c380350d34b609569ca4dbdb28dd7c45189da6a50428c3",
+          "app/FinancialAllocation.php": "9ba208966ebe4381fc27776eddeb4ac993927f29caa2fe4df4aa4e37ca436ef2",
+          "public/assets/app.js": "474a626beb3f06edfe061aacb5842f65f174b9e3664ecda3e4e8aa87436a630e",
+          "public/app.html": "7ca10569d86e9b3afbba1533dc68d2f27f36330d49a0801b8ed708b0193e9284"
+        },
+        "migrations": {}
+      }
+    },
+    {
+      "version": "0.2.479",
+      "archive": "IPDAMS_v0.2.479_WITHHOLDING_RECONCILIATION.zip",
+      "archive_sha256": "c8849540d0ddb2fab9646df1d1991f1d3cd07d5f1cc3a05494a244a2f95a1659",
+      "manifest": {
+        "format": 1,
+        "version": "0.2.479",
+        "from_version": "0.2.478",
+        "title": "Consistent withholding and fund allocation reporting",
+        "notes": "Corrects adjusted fund balance using all verified historical retained funding applied, without additional credits. Aligns DV accounting display and fund transaction audit; distinguishes cumulative retained tax from unused authority and optional legacy matching. Preserves existing payment and historical allocation controls. No migrations. Synthetic helper and report-render tests passed; authenticated workflow and updater execution not tested. Stage only on verified v0.2.478 after backups.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/Domain.php": "80342b054098a97f45070dd2cbd400895438e17633888ad2036d1cf4effc1ba8",
+          "app/RetainedTaxBalance.php": "1aef1a282357f271f19f560c12d90bd4df8caa66a165fb28787c285ccae0deb8",
+          "app/FundTransactionAudit.php": "b7e32ac1e853db2dbbc2d717a977be407964362553776e5bc7f39e0fd054f446",
+          "public/api/finance-allocation.php": "a061cf1c07785865216bc78ad820c7a8ec3c68568d6dda2afa5fb51fada79f42",
+          "public/api/finance-monitor.php": "1701e00d68699b5a2ff4c294317b2fe32c27c5ca004c953bd4a8bd6d48fc2868",
+          "public/api/withholding-reports.php": "3117376d3385d8e40cf1f321924add852cf4d1838b870084d09785747157fe03",
+          "public/assets/app.js": "a5fa66afb02b46bc74cee3316d0fa262815381735160e1f31dc195022fd930a1",
+          "public/app.html": "97c8bfc0cc5987cb60c94485d3f70d622db5fcc16e0e528480f47090f59c88f4"
+        },
+        "migrations": {}
+      }
+    },
+    {
+      "version": "0.2.480",
+      "archive": "IPDAMS_v0.2.480_SIMPLIFIED_DV_FUNDING_REVIEW.zip",
+      "archive_sha256": "6481b19188465ab63bb52a26d710fc4036dff5d6ca3d64fe7b763a0df9d846db",
+      "manifest": {
+        "format": 1,
+        "version": "0.2.480",
+        "from_version": "0.2.479",
+        "title": "Simplified fund-only DV finalization",
+        "notes": "Use the selected source fund and bank automatically when all effective downloads and prior active checks belong to one verified bank and credit dates support the DV. Existing Domain accounting, retained-tax, payment authority, cutoff, numbering and check controls remain; additional pooled cash and historical commitment checks run in the same transaction. Record fund-only authorization in audit, without inventing download attribution. Mixed-bank/date cases retain explicit review; exact download reports remain incomplete until attributed. No migration. PHP scripted PDO and JS focused tests passed; authenticated financial workflow, DB rollback/concurrency and actual updater execution NOT TESTED. Stage in isolated QA only.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/Domain.php": "4cdb5908d29a8e2b7cce87b6a05fa1000eee4e033439dc4d3c42a3c0405ed685",
+          "app/FinancialAllocation.php": "035858411b7ab7ef3544068fd976ac331c0537ef05478b8fd66b1b03f62b5388",
+          "app/FinanceMonitoring.php": "5de76f283e9a33dc3088a0b787a9a540e27d3f921ccecadfab4ba9b78237423b",
+          "public/api/finance-monitor.php": "ace4e303e8ea2dd666bcfd74e31cfd96d98c51d47793fcb98bdc96b355776134",
+          "public/assets/app.js": "b5351f1f29d1e952a88dde396a08678bf051863ddfdfcc1263d6e3104fca24e2",
+          "public/app.html": "919294523d5f3c534228fcc78c459dfc6a346ff87ced6af8a5fc117cac9db9eb"
+        },
+        "migrations": {}
+      }
+    },
+    {
+      "version": "0.2.481",
+      "archive": "IPDAMS_v0.2.481_DV_JOURNAL_A4.zip",
+      "archive_sha256": "59dfbb45d7686c5654840c3bc9c8ffc37297a4d6d320f7235488940961d73de7",
+      "manifest": {
+        "format": 1,
+        "version": "0.2.481",
+        "from_version": "0.2.480",
+        "title": "Appendix 32 consolidated UACS journal and A4 layout",
+        "notes": "Print-only change. Consolidate identical UACS codes separately on debit and credit sides using integer cents. Preserve saved accounting versions, reimbursement lines, tax disclosures and check information. A4 portrait with 8 mm margins, wider monetary columns and more particulars/signature space. Long journals paginate without forced shrinking. No database migration or financial posting changes. Requires installed v0.2.480, backups and successful updater preflight.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/DvAppendix32.php": "ea99692d261aac3488ad2af20b6a6c3982ac5d875d6c29f69cd4751a68b0b801"
+        },
+        "migrations": []
+      }
+    },
+    {
+      "version": "0.2.482",
+      "archive": "IPDAMS_v0.2.482_DV_PRINT_DATES_FUND_CLUSTER.zip",
+      "archive_sha256": "37b7c1605d9e6d0a32a67505f7362315b09cfa4371c0c7083c09bbeac9dc1c74",
+      "manifest": {
+        "format": 1,
+        "version": "0.2.482",
+        "from_version": "0.2.481",
+        "title": "DV print dates and editable fund cluster",
+        "notes": "Print-only Appendix 32 enhancement. Prefill Section C Certified and Section D Approved for Payment dates from the recorded DV date; leave missing or invalid dates blank. Default Fund Cluster to 01; preview-only two-digit override through Apply. No saved document, accounting, check, tax or approval state changes. Confirm the actual dates and fund cluster before paper signing. Retains A4 and consolidated UACS journal. Requires installed v0.2.481, backups and successful preflight.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/DvAppendix32.php": "949e6c7d0443091b2f6e12a440910188d1929b26d65eb5b1eef466d2e7d68613",
+          "public/api/print.php": "75b5a784e39233fbbab6b77207365e5a5b4a5cc31dc34bb1b3229d34336011a4"
+        },
+        "migrations": []
+      }
+    },
+    {
+      "version": "0.2.483",
+      "archive": "IPDAMS_v0.2.483_DIVISION_BIR_REMITTANCE_REVIEW.zip",
+      "archive_sha256": "496b7fc58011d3dce0445ab0e21db5f344a2b2340ffc818ff68c2cfffb69e3a6",
+      "manifest": {
+        "format": 1,
+        "version": "0.2.483",
+        "from_version": "0.2.482",
+        "title": "Division BIR remittance workpaper and settlement evidence",
+        "notes": "Adds Division consolidated original-tax workpaper, date/office/fund/ATC filters, separate funding treatment, documentary settlement register and read-only school reporting. Pending DO Accounting queue links existing approved JEVs. Only authorized Division users can record actual payment/TRA evidence, with exact whole-component totals and duplicate guards. No bank, DV, JEV, tax disposition, fund balance or general-ledger posting is created by the new register. CSV is a workpaper, not official BIR upload format. No migrations. DEVELOPMENT REVIEW CANDIDATE: isolated MariaDB/authenticated QA, accounting authority review, baseline and backups required before release.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/DivisionBirRemittance.php": "e948c698de50e4023d2e41a2a4e31f288aee731311be5c4ca04a20762fae334e",
+          "app/Domain.php": "43a57dca10dfc9dc8cae88b121cc4a146ba89943a6b0b73ad8247aecd99ab4ab",
+          "app/ActionCenterWorkflow.php": "70c10c8db5cba652a7b1057885803627d736a189c3dd4248fa8a01902457001f",
+          "app/DivisionWithholdingRegister.php": "e7eb96ec87afb153432e63b1e12c4f20cb46b851323a69c8dc22943118a803f3",
+          "public/api/bir-remittance.php": "64c7fcb579f78913ead466ac7baad5c8c6dadcced066dc2e461403704acfbf57",
+          "public/api/withholding-reports.php": "c508d2899c37c567090b3f533c7c3da5487cca938e64f3db4d02ee11c696bf8a",
+          "public/assets/bir-remittance-483.css": "156e606f9170735d1fb01f8e89569ff6a6a8871428d133b69b3ab07dd410728d",
+          "public/assets/bir-remittance-483.js": "6d3d1538468f95cba43aff392862d7d8e48d2054cbbbeef6e24f9cbae9fb3ec1",
+          "public/assets/app.js": "8c4f56972e208e50c08fc8e897917bbce1142f3ecb793180961bbdbbba979b20",
+          "public/app.html": "501dc0f294733ba35096df74638ded590423ce42b3ef3f05fbaab7d9d1272744"
+        },
+        "migrations": []
+      }
+    }
+  ],
+  "source_476_before_sha256": {
+    "private/app/FinancialAllocation.php": "4a8ad279ad8b1e6f856bb33dc0a61377d48613b86f37dfddffae068d9d4d8610",
+    "assets/app.js": "ff137545344b217de6921df3f794928984eff78d945a0f94780e568af2949b11",
+    "app.html": "337a425184c0b1e281708949f3f4340c75f5632f6422b616c75b620a279b22ed",
+    "private/app/Domain.php": "f7c1b5321d5a713d4407b95f4c38a23d2dff64fa60d93f2403cb9c870b5b2ce4",
+    "private/app/FundCashFinalization.php": "e97bd8648ae5c679197a1521f91e0161dc21b14b6b5efd3a3734596836fe6cd5",
+    "private/app/RetainedTaxBalance.php": "6aacfe86bb1951dffb369d36aeae0b0973798ce6d418b0ab7a2d8cbc0cd611f8",
+    "private/app/FundTransactionAudit.php": "eb1f90584b213d04b5ecbbb1266c6a36d3d5cdfdbafbc89c0cc4c6567053550f",
+    "api/finance-allocation.php": "8dbcbc85add1ab875554b8d7d7b9ab259518d9bdb79a718e9705940770587447",
+    "api/finance-monitor.php": "797af6a14f84d73ba8752e4dee0ef0a1f317d4b830e653823e4be46017c95f84",
+    "api/withholding-reports.php": "b5a97a075d070ce5afcc041abe8349e64a939e344a8bfb2c05a4bbba893a263c",
+    "private/app/FinanceMonitoring.php": "90001962603ac05445c9f6b19d9e707570422978ff2b1f244ab286ed8bfe113f",
+    "private/app/DvAppendix32.php": "50dd95f4b719bec1529e2c876cf166c7f6eb7088f5b37f67196e1b50e063c1a8",
+    "api/print.php": "ed4fcd24194ca81cac53b3de1703309971b1ee5d581f5fe429f95238c6629def",
+    "private/app/DivisionBirRemittance.php": null,
+    "private/app/ActionCenterWorkflow.php": "58f85469ab5c10b7f069a21e8295ded4f87897456e2da072ec43d94524baa6bb",
+    "private/app/DivisionWithholdingRegister.php": "eff02ce31a8ab465b549b523f64a4969a8203ae4a1e7cb6dec5c92c8e02769f0",
+    "api/bir-remittance.php": null,
+    "assets/bir-remittance-483.css": null,
+    "assets/bir-remittance-483.js": null
+  },
+  "files": {
+    "private/app/FinancialAllocation.php": {
+      "sha256": "035858411b7ab7ef3544068fd976ac331c0537ef05478b8fd66b1b03f62b5388",
+      "git_blob_sha1": "912ae2fef96da75e60aa92619d5caf3ac492dfba",
+      "bytes": 54695
+    },
+    "assets/app.js": {
+      "sha256": "8c4f56972e208e50c08fc8e897917bbce1142f3ecb793180961bbdbbba979b20",
+      "git_blob_sha1": "73c6120f08b03367b93e42fd57c7e9ce1dbf5d81",
+      "bytes": 1663225
+    },
+    "app.html": {
+      "sha256": "501dc0f294733ba35096df74638ded590423ce42b3ef3f05fbaab7d9d1272744",
+      "git_blob_sha1": "aa168188ff4c56ebee9ad035bd2f58b680205291",
+      "bytes": 7785
+    },
+    "private/app/Domain.php": {
+      "sha256": "43a57dca10dfc9dc8cae88b121cc4a146ba89943a6b0b73ad8247aecd99ab4ab",
+      "git_blob_sha1": "1fdfbd5fe674337ca249dfa1b74e94a8363790e9",
+      "bytes": 684072
+    },
+    "private/app/FundCashFinalization.php": {
+      "sha256": "bbba7a483f75af291d8c897edc352ed6a4692319d5fae17c9aca2cc1a41b2069",
+      "git_blob_sha1": "d7d2a8398580d9705d2db8bf01e7b79f6eb92adb",
+      "bytes": 4359
+    },
+    "private/app/RetainedTaxBalance.php": {
+      "sha256": "1aef1a282357f271f19f560c12d90bd4df8caa66a165fb28787c285ccae0deb8",
+      "git_blob_sha1": "82e4cbb033f5a19330bddea92044faeb11096e91",
+      "bytes": 15004
+    },
+    "private/app/FundTransactionAudit.php": {
+      "sha256": "b7e32ac1e853db2dbbc2d717a977be407964362553776e5bc7f39e0fd054f446",
+      "git_blob_sha1": "fd6b3fcd4c846101f9d7381833b692de34fa72fd",
+      "bytes": 29115
+    },
+    "api/finance-allocation.php": {
+      "sha256": "a061cf1c07785865216bc78ad820c7a8ec3c68568d6dda2afa5fb51fada79f42",
+      "git_blob_sha1": "fd22c055b2369657ebee82d4e8c6923ea0e33981",
+      "bytes": 14036
+    },
+    "api/finance-monitor.php": {
+      "sha256": "ace4e303e8ea2dd666bcfd74e31cfd96d98c51d47793fcb98bdc96b355776134",
+      "git_blob_sha1": "bb77356aefaf3bca8efde80d505fb536d3f6426f",
+      "bytes": 15513
+    },
+    "api/withholding-reports.php": {
+      "sha256": "c508d2899c37c567090b3f533c7c3da5487cca938e64f3db4d02ee11c696bf8a",
+      "git_blob_sha1": "4ea68be63a3d44d913d612d7c5c5dad2e2095929",
+      "bytes": 23383
+    },
+    "private/app/FinanceMonitoring.php": {
+      "sha256": "5de76f283e9a33dc3088a0b787a9a540e27d3f921ccecadfab4ba9b78237423b",
+      "git_blob_sha1": "6e2c9240ff7934b33c9858665f2d64276aa6e17a",
+      "bytes": 28804
+    },
+    "private/app/DvAppendix32.php": {
+      "sha256": "949e6c7d0443091b2f6e12a440910188d1929b26d65eb5b1eef466d2e7d68613",
+      "git_blob_sha1": "34435d4f34725a38478ed3a0f468dfea73da46c4",
+      "bytes": 25642
+    },
+    "api/print.php": {
+      "sha256": "75b5a784e39233fbbab6b77207365e5a5b4a5cc31dc34bb1b3229d34336011a4",
+      "git_blob_sha1": "1c472491826b1b19a230e4a543fae16cd862f0bf",
+      "bytes": 17781
+    },
+    "private/app/DivisionBirRemittance.php": {
+      "sha256": "e948c698de50e4023d2e41a2a4e31f288aee731311be5c4ca04a20762fae334e",
+      "git_blob_sha1": "660a0f99dd942b7ad33c2ca88c28673949118256",
+      "bytes": 19279
+    },
+    "private/app/ActionCenterWorkflow.php": {
+      "sha256": "70c10c8db5cba652a7b1057885803627d736a189c3dd4248fa8a01902457001f",
+      "git_blob_sha1": "a142d3a5546afc734681034b8521ff503d6299db",
+      "bytes": 15330
+    },
+    "private/app/DivisionWithholdingRegister.php": {
+      "sha256": "e7eb96ec87afb153432e63b1e12c4f20cb46b851323a69c8dc22943118a803f3",
+      "git_blob_sha1": "457104d4c015c33072412a300021ec98d59551cc",
+      "bytes": 24468
+    },
+    "api/bir-remittance.php": {
+      "sha256": "64c7fcb579f78913ead466ac7baad5c8c6dadcced066dc2e461403704acfbf57",
+      "git_blob_sha1": "5fba27066b9c069196d4de5db6bfe620c6633af5",
+      "bytes": 15956
+    },
+    "assets/bir-remittance-483.css": {
+      "sha256": "156e606f9170735d1fb01f8e89569ff6a6a8871428d133b69b3ab07dd410728d",
+      "git_blob_sha1": "f5b9194bc45cd9e27fb8d08a0d268b1b2478c786",
+      "bytes": 2309
+    },
+    "assets/bir-remittance-483.js": {
+      "sha256": "6d3d1538468f95cba43aff392862d7d8e48d2054cbbbeef6e24f9cbae9fb3ec1",
+      "git_blob_sha1": "8888e0a9aa2a606df3325904befc9655e602358e",
+      "bytes": 1063
+    }
+  },
+  "checks": {
+    "archive_hashes": "7/7 matched prior report",
+    "archive_manifest_payloads": "PASS",
+    "v476_backup_candidate_payloads": "3/3 PASS",
+    "v483_base_report": "10/10 matched",
+    "syntax": {
+      "private/app/FinancialAllocation.php": "PASS",
+      "assets/app.js": "PASS",
+      "private/app/Domain.php": "PASS",
+      "private/app/FundCashFinalization.php": "PASS",
+      "private/app/RetainedTaxBalance.php": "PASS",
+      "private/app/FundTransactionAudit.php": "PASS",
+      "api/finance-allocation.php": "PASS",
+      "api/finance-monitor.php": "PASS",
+      "api/withholding-reports.php": "PASS",
+      "private/app/FinanceMonitoring.php": "PASS",
+      "private/app/DvAppendix32.php": "PASS",
+      "api/print.php": "PASS",
+      "private/app/DivisionBirRemittance.php": "PASS",
+      "private/app/ActionCenterWorkflow.php": "PASS",
+      "private/app/DivisionWithholdingRegister.php": "PASS",
+      "api/bir-remittance.php": "PASS",
+      "assets/bir-remittance-483.js": "PASS"
+    },
+    "full_authenticated_mariadb_workflow": "NOT TESTED",
+    "live_installed_source": "NOT VERIFIED"
+  },
+  "prior_v483_tests": {
+    "php_pure_and_scripted_pdo": "50/50 PASS (previous report)",
+    "chromium_rendered_page": "17/17 PASS (previous report)"
+  },
+  "remaining": "Official BIR returns and upload-ready alphalists, actual MariaDB concurrency and rollback, settlement corrections and partial amounts within a component, authorized accounting and payment methods, authenticated workflow tests. No new migration, payment, deployment or CI activation."
+}

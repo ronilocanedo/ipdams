@@ -331,6 +331,20 @@ final class FundTransactionAudit {
             $fund['retained_tax_applied']=self::amount($used);
             $fund['retained_tax_reconciled']=self::amount($recon);
             $fund['retained_tax_unused']=self::amount($confirmed+$pending-$used);
+            // The fund register verifies original policy, snapshot AND audit.
+            // Never publish a second, conflicting spendable retained balance.
+            $authority=$availability[$fid];
+            if(array_key_exists('retained_balance_status',$authority)){
+                $verified=($authority['retained_balance_status']??null)!=='REVIEW_REQUIRED'&&
+                    is_string($authority['retained_funding_applied']??null)&&
+                    is_string($authority['retained_unapplied']??null)&&
+                    $authority['retained_funding_applied']===$fund['retained_tax_applied']&&
+                    $authority['retained_unapplied']===$fund['retained_tax_unused'];
+                if(!$verified){
+                    $fund['retained_tax_applied']=null;$fund['retained_tax_unused']=null;
+                    $fund['adjusted_remaining_allocation']=null;$fund['retained_balance_status']='REVIEW_REQUIRED';
+                }
+            }
         }unset($fund);
         usort($eventRows,static fn($a,$b)=>strcmp($a['date'],$b['date'])?:strcmp($a['recorded_at'],$b['recorded_at'])?:($a['_seq']<=>$b['_seq']));
         $filtered=[];$periodTotals=['gross'=>0,'bank_credit'=>0,'check_debit'=>0,'check_reversal'=>0,'withholding'=>0,
@@ -353,6 +367,7 @@ final class FundTransactionAudit {
             'total_entries'=>$count,'page'=>$page,'page_size'=>$pageSize,
             'period_totals'=>array_map(static fn($c)=>self::amount($c),$periodTotals),
             'notes'=>[
+                'Fund totals are cumulative through the current book; month filters apply to transaction rows and period totals only.',
                 'Gross finalized supplier DVs are expenditures; withholding transfers are separate liability settlements, not a second gross expense or bank credit.',
                 'Net check is a book commitment on issue; CLEARED is evidence of payment but not another debit.',
                 'Recorded retained tax (pending and confirmed), the portion applied to gross DVs and later reconciliation are distinct stages. Pending tax may already be applied; never count confirmation as another deposit or authorization.',

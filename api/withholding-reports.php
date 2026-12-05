@@ -2,6 +2,7 @@
 declare(strict_types=1);
 /** IPDAMS v0.2.400 - read-only withholding schedule. No financial writes. */
 require_once dirname(__DIR__).'/private/app/Domain.php';
+require_once dirname(__DIR__).'/private/app/DivisionBirRemittance.php';
 ini_set('display_errors','0');ini_set('log_errors','1');
 $https=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https';
 ini_set('session.use_strict_mode','1');ini_set('session.cookie_httponly','1');
@@ -118,13 +119,14 @@ function wrRead(PDO $db,array $user,array $request): array {
         $usage[(int)$v['organization_id']][$cid]=($usage[(int)$v['organization_id']][$cid]??0)+wrCents((string)$entry['amount']);
     }
     if($completion!=='')$rows=array_values(array_filter($rows,static fn($r)=>wrRemittanceRecorded($r)===($completion==='recorded')));
+    $evidence=DivisionBirRemittance::reportEvidence($db,array_map(static fn($r)=>['id'=>$r['component_id'],'dv_id'=>$r['dv_id'],'office_id'=>$r['school_id'],'atc_code'=>$r['atc_code'],'amount'=>$r['amount']],$rows),$office['kind']==='DIVISION'?$org:0);
     $sum=['withheld'=>0,'remit'=>0,'retained'=>0,'confirmed'=>0,'applied'=>0,'remaining'=>0,'remitted'=>0,'remit_open'=>0];
     foreach($rows as &$r){
         $amount=wrCents((string)$r['amount']);$used=$usage[(int)$r['school_id']][(int)$r['component_id']]??0;
         $isSchool=$r['disposition']==='SCHOOL_UTILIZATION';$confirmed=$r['tax_state']==='CONFIRMED_CREDIT';
         demand($used>=0&&$used<=($confirmed?$amount:0),'Saved utilization exceeds confirmed withholding; accounting review required',409);
         $r['applied_amount']=wrMoney($used);$r['remaining_amount']=wrMoney($confirmed?$amount-$used:0);
-        $r['report_status']=wrTaxStatus($r);
+        $r['report_status']=wrTaxStatus($r);$r['bir_evidence']=$evidence[(int)$r['component_id']]??'No BIR evidence recorded in IPDAMS';
         $sum['withheld']+=$amount;
         if($isSchool){$sum['retained']+=$amount;if($confirmed){$sum['confirmed']+=$amount;$sum['applied']+=$used;$sum['remaining']+=$amount-$used;}}
         elseif($r['disposition']==='REMIT'){$sum['remit']+=$amount;if(wrRemittanceRecorded($r))$sum['remitted']+=$amount;else $sum['remit_open']+=$amount;}
@@ -133,6 +135,7 @@ function wrRead(PDO $db,array $user,array $request): array {
 }
 function wrRender(array $d,int $org): never {
     $office=$d['office'];$rows=$d['rows'];$sum=$d['sum'];$funds=[];$atcs=[];
+    $showLegacy=($_GET['legacy_audit']??'')==='1'&&$d['disposition']!=='REMIT';
     foreach($rows as $r){$funds[$r['fund_code']]=true;$atcs[$r['atc_code']]=true;}
     header('Content-Type: text/html; charset=UTF-8');
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPDAMS · Withholding Tax Report</title><script src="../assets/cash-fund-reports.js" defer></script>';
@@ -165,13 +168,14 @@ function wrRender(array $d,int $org): never {
         foreach($d['schools'] as $s)echo '<option value="'.(int)$s['id'].'"'.((int)$d['schoolId']===(int)$s['id']?' selected':'').'>'.wrEscape($s['name']).'</option>';
         echo '</select></label>';
     }
-    echo '<button type="submit">Apply filters</button></form>';
+    echo '<label><span><input type="checkbox" name="legacy_audit" value="1"'.($showLegacy?' checked':'').'> Include legacy manual matches (audit only)</span></label><button type="submit">Apply filters</button></form>';
     $vals=[['Taxes withheld','withheld']];
     if($d['disposition']!=='SCHOOL_UTILIZATION')$vals=array_merge($vals,[['For remittance','remit'],['Recorded remitted / received','remitted'],['Not recorded complete / review','remit_open']]);
-    if($d['disposition']!=='REMIT')$vals=array_merge($vals,[['School retained','retained'],['Retained confirmed','confirmed'],['Legacy manual matches','applied']]);
+    if($d['disposition']!=='REMIT')$vals=array_merge($vals,[['School retained in period','retained'],['Retained confirmed (current status)','confirmed'],...($showLegacy?[['Legacy manual matches (audit only)','applied']]:[])]);
     echo '<div class="kpis">';foreach($vals as [$label,$key])echo '<div><small>'.wrEscape($label).'</small><strong>₱'.wrMoney($sum[$key]??0).'</strong></div>';echo '</div>';
     $query=['organization_id'=>$org,'from'=>$d['from'],'through'=>$d['through'],'fund'=>$d['fund'],'atc'=>$d['atc'],'fund_id'=>$d['fundId'],'disposition'=>$d['disposition'],'completion'=>$d['completion']];
     if($office['kind']==='DIVISION')$query['school_id']=$d['schoolId'];
+    if($showLegacy)$query['legacy_audit']='1';
     echo '<p><a class="export" href="?'.wrEscape(http_build_query($query+['format'=>'csv'])).'">Export CSV</a> <button type="button" data-report-print>Print / Save PDF</button></p>';
     if(array_key_exists('current_retained_funds',$d)){
         echo '<h2>Current retained funding by fund / fiscal year</h2><p class="muted">All finalized DV funding evidence for the selected fund records, not the report date or ATC filter. These are allocation reconciliation amounts, not cash or BIR settlement. The CSV below remains the original component schedule.</p>';
@@ -188,10 +192,9 @@ function wrRender(array $d,int $org): never {
         }
     }
     echo '<section class="scroll"><table><thead><tr>';
-    $showLegacy=$d['disposition']!=='REMIT';
-    $columns=['School','DV / Date','Supplier / Payee','Fund','ATC','Gross DV','Withheld','Disposition','Status',...($showLegacy?['Legacy matched','Legacy unmatched confirmed']:[]),'Receipt / remittance ref','JEV'];
+    $columns=['School','DV / Date','Supplier / Payee','Fund','ATC','Gross DV','Withheld','Disposition','Status',...($showLegacy?['Legacy matched','Legacy unmatched confirmed']:[]),'Receipt / remittance ref','JEV','BIR settlement evidence'];
     foreach($columns as $h)echo '<th>'.wrEscape($h).'</th>';echo '</tr></thead><tbody>';
-    foreach($rows as $r){$cols=[$r['school_name'],$r['dv_number'].' / '.$r['document_date'],$r['payee'],$r['fund_code'].' · FY '.$r['fiscal_year'],$r['atc_code'],$r['dv_gross'],$r['amount'],$r['disposition'],$r['report_status'],...($showLegacy?[$r['applied_amount'],$r['remaining_amount']]:[]),$r['division_receipt']??$r['remittance_reference']??'', $r['jev_reference']??''];echo '<tr>';foreach($cols as $c)echo '<td>'.wrEscape($c).'</td>';echo '</tr>';}
+    foreach($rows as $r){$cols=[$r['school_name'],$r['dv_number'].' / '.$r['document_date'],$r['payee'],$r['fund_code'].' · FY '.$r['fiscal_year'],$r['atc_code'],$r['dv_gross'],$r['amount'],$r['disposition'],$r['report_status'],...($showLegacy?[$r['applied_amount'],$r['remaining_amount']]:[]),$r['division_receipt']??$r['remittance_reference']??'', $r['jev_reference']??'',$r['bir_evidence']];echo '<tr>';foreach($cols as $c)echo '<td>'.wrEscape($c).'</td>';echo '</tr>';}
     if(!$rows)echo '<tr><td colspan="'.count($columns).'">No withholding components match this period and selected office.</td></tr>';
     echo '</tbody></table></section><p><small>Generated '.wrEscape((new DateTimeImmutable('now',new DateTimeZone('Asia/Manila')))->format('Y-m-d H:i:s')).' Asia/Manila. Original voucher withholding is not recalculated.</small></p></main></body></html>';exit;
 }
@@ -213,8 +216,9 @@ try {
         wrRender($data,$org);
     }
     header('Content-Type: text/csv; charset=UTF-8');header('Content-Disposition: attachment; filename="IPDAMS_Withholding_'.date('Ymd').'.csv"');
-    $out=fopen('php://output','wb');fputcsv($out,['School','DV','Date','Payee','Fund','ATC','Gross DV','Withheld','Disposition','Status','Legacy matched','Legacy unmatched confirmed','Receipt / remittance ref','JEV','Fiscal year'],',','"','\\');
-    foreach($data['rows'] as $r)fputcsv($out,array_map('wrCsvCell',[$r['school_name'],$r['dv_number'],$r['document_date'],$r['payee'],$r['fund_code'],$r['atc_code'],$r['dv_gross'],$r['amount'],$r['disposition'],$r['report_status'],$r['applied_amount'],$r['remaining_amount'],$r['division_receipt']??$r['remittance_reference']??'',$r['jev_reference']??'',$r['fiscal_year']]),',','"','\\');
+    $showLegacy=($_GET['legacy_audit']??'')==='1'&&$data['disposition']!=='REMIT';
+    $out=fopen('php://output','wb');fputcsv($out,['School','DV','Date','Payee','Fund','ATC','Gross DV','Withheld','Disposition','Status',...($showLegacy?['Legacy matched (audit only)','Legacy unmatched confirmed (audit only)']:[]),'Receipt / remittance ref','JEV','Fiscal year','BIR settlement evidence'],',','"','\\');
+    foreach($data['rows'] as $r)fputcsv($out,array_map('wrCsvCell',[$r['school_name'],$r['dv_number'],$r['document_date'],$r['payee'],$r['fund_code'],$r['atc_code'],$r['dv_gross'],$r['amount'],$r['disposition'],$r['report_status'],...($showLegacy?[$r['applied_amount'],$r['remaining_amount']]:[]),$r['division_receipt']??$r['remittance_reference']??'',$r['jev_reference']??'',$r['fiscal_year'],$r['bir_evidence']]),',','"','\\');
     fclose($out);exit;
 }catch(DomainError $e){http_response_code($e->status);header('Content-Type: text/plain; charset=UTF-8');echo $e->getMessage();}
 catch(Throwable $e){http_response_code(500);header('Content-Type: text/plain; charset=UTF-8');error_log('IPDAMS withholding report: '.get_class($e).' '. $e->getMessage());echo 'Withholding report unavailable; finance review required.';}
