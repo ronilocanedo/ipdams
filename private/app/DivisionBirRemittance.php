@@ -36,9 +36,20 @@ final class DivisionBirRemittance {
         if((int)($r['transfer_id']??0)>0)return 'SCHOOL_TRANSFER';
         return 'SCHOOL_REMIT_UNVERIFIED';
     }
+    /** The component fund is a retained-tax allocation pointer, not the
+     * original DV fund. Domain::createDV stores NULL for REMIT. Keep strict
+     * retained-tax lineage, and reject conflicting explicit pointers. The
+     * caller must resolve the DV fund within the DV's owning office. */
+    public static function sourceFundMatches(array $r):bool {
+        $fund=(int)($r['fund_id']??0);
+        if($fund<=0 || !array_key_exists('component_fund',$r) || !isset($r['fund_name']))return false;
+        $component=$r['component_fund'];
+        if($component===null)return ($r['disposition']??'')==='REMIT';
+        return (is_int($component)||is_string($component)&&ctype_digit($component)) && (int)$component===$fund;
+    }
     public static function readiness(array $r):string {
         if(!empty($r['marker_id']))return 'SETTLEMENT_RECORDED';
-        if(($r['status']??'')!=='FINALIZED'||moneyCents($r['amount'])<=0|| (int)$r['component_fund']!==(int)$r['fund_id'])return 'SOURCE_REVIEW';
+        if(($r['status']??'')!=='FINALIZED'||moneyCents($r['amount'])<=0|| !self::sourceFundMatches($r))return 'SOURCE_REVIEW';
         if(self::family($r['atc_code'])==='REVIEW')return 'ATC_REVIEW';
         if(!in_array($r['check_status'],['RELEASED','CLEARED'],true)||empty($r['released_on'])||!FinancialClosePolicy::day((string)$r['released_on']))return 'SOURCE_PAYMENT_REVIEW';
         $funding=self::funding($r);

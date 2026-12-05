@@ -1,0 +1,164 @@
+{
+  "version": "0.2.487",
+  "github_parent": "8b04b1bf3e4277e2f16f89cdbfd925ae2d386424",
+  "installation": "Owner confirmed v485, v486, v487 installations. v485 navigation bug and v486 lineage bug corrected by v487. Owner screenshot shows v487 report loading and reconciling to original November totals 5322.82; not authenticated independent test.",
+  "source_provenance": "Exact update ZIP payloads in order, SHA256 verified against release and verification manifests.",
+  "release_history": {
+    "485": {
+      "manifest": {
+        "format": 1,
+        "version": "0.2.485",
+        "from_version": "0.2.484",
+        "title": "Division month-end withholding reconciliation",
+        "notes": "Read-only reconstructed monthly workpaper from original finalized tax components, all historical source dates through cutoff, actual recorded BIR evidence dates, Division receipt and JEV evidence. Opening, generated, settlement, closing and review totals grouped by office/fund/ATC/treatment; printable and component CSV. No payment, GL, withholding disposition, migration or fund posting. Historical report is restatable; absence of evidence does not prove unpaid tax. Owner staging and authenticated MariaDB validation required.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/DivisionTaxReconciliation.php": "db0dc264f6dab9cf8927aee26b39ea2147bb27f702b1bb47abeaaaa358edf6fa",
+          "app/DivisionTaxReconciliationView.php": "f1cb95dcc21a00a52499649f79506105719620a5ff3cb026b0eb7b40dc32d1bc",
+          "public/api/division-tax-reconciliation.php": "921bd69a76e9620364fbd811248459228f848183cce2e99c58d54879e0426700",
+          "public/assets/division-tax-reconciliation-485.css": "f66a8801e6aa630c1ecfc838e83abd5750df2f43efa83fc7ae9bd04d3e9ff94e",
+          "public/assets/app.js": "81bc52de117867ae6b210e5a31837a3ecce2b94a4d577e281734adcebc4bce0f",
+          "public/app.html": "e240b73c61515da9313811e3e0c379577f1de8558c34734622f0a50b9554522a"
+        },
+        "migrations": {}
+      },
+      "archive_sha256": "da28360aa38c4b38614a23cecc7d826a39bcb9dca9191e2ffc74ae0e05588dda",
+      "verification_sha256": "5a54aa313b75f9aa0b6a29200e9a6e55cba6b520e5ece92582f429f858f707e6",
+      "tests": {
+        "read_only_SQLite_fixture_and_rendering": {
+          "pass": 43,
+          "fail": 0
+        },
+        "conflicting_evidence_PHP": {
+          "pass": 17,
+          "fail": 0
+        },
+        "chromium_rendered_page": {
+          "pass": 14,
+          "fail": 0
+        },
+        "syntax": {
+          "php": 3,
+          "javascript": 1,
+          "status": "PASS"
+        },
+        "actual_manifest_validator": "PASS",
+        "zip_crc_and_payload_SHA256": "PASS",
+        "authenticated_MariaDB": "NOT TESTED",
+        "authenticated_navigation": "BLOCKED by browser HTTP navigation policy; exact rendered HTML tested in memory",
+        "actual_print_pagination": "NOT TESTED; print media layout tested",
+        "installation_rollback": "NOT TESTED"
+      },
+      "qa_sha256": "886c2eed4e1b26773e3521a7728d3d23326ff49f101cacee20691df9e31aa60d"
+    },
+    "486": {
+      "manifest": {
+        "format": 1,
+        "version": "0.2.486",
+        "from_version": "0.2.485",
+        "title": "Fix Division month-end reconciliation navigation",
+        "notes": "Correct uninitialized state variable in Division withholding navigation; embedded same-origin report with direct-link fallback and refresh. Scope selection to current office and actor; retain existing backend authorization and read-only reconciliation calculations. Same-origin framing only. No migrations or postings.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "public/assets/app.js": "60faa703c487b81b400122eecaf88b6b862cf3dc351d44e26741baf6746e8fb9",
+          "public/app.html": "d5965cf974248dc159d1bec265c05a5febe2f32413db3dac4b5c2c235965a829",
+          "public/api/division-tax-reconciliation.php": "5d763eb8f69329570f900eab3efe7c7e39ae57d987ffd4b9ee619fc24c32380c"
+        },
+        "migrations": {}
+      },
+      "archive_sha256": "566b70457347106e850ac7c06675fc17a9d28e1c728e3295f3bc81ffddb74b87",
+      "verification_sha256": "f63258784a1445ea2ffc48d26d6d6783447497a97244c743391730f7880ca4ad",
+      "tests": {
+        "chromium_navigation": {
+          "passed": 14,
+          "includes_original_bug_reproduction": true
+        },
+        "unchanged_report_fixture": {
+          "passed": 43
+        },
+        "unchanged_conflict_logic": {
+          "passed": 17
+        },
+        "PHP_and_JS_syntax": "PASS",
+        "actual_manifest_validator": "PASS",
+        "package_integrity": "PASS",
+        "authenticated_navigation_and_real_MariaDB": "NOT TESTED; browser HTTP navigation blocked; exact masterView exercised with synthetic state and real React runtime",
+        "live_installation": "NOT TESTED"
+      }
+    },
+    "487": {
+      "manifest": {
+        "format": 1,
+        "version": "0.2.487",
+        "from_version": "0.2.486",
+        "title": "Correct remittable withholding fund lineage",
+        "notes": "Accept the original DV fund for REMIT components whose optional retained-allocation pointer is NULL, as written by createDV. Keep strict explicit retained-tax fund matching, reject conflicting pointers and missing office-owned DV funds. Correct both month-end reconciliation and BIR settlement eligibility. No database migration, payment or historical edits.",
+        "min_php": "8.2",
+        "extensions": [],
+        "files": {
+          "app/DivisionBirRemittance.php": "99033f2537eda731f07bada2f1bb4071231b5c9c0ea08d6f6cd07c16829a37ec",
+          "app/DivisionTaxReconciliation.php": "c3ee4e43dd2699d5f7a596037000654a79155522d96fb960ffed2baf0d155321"
+        },
+        "migrations": {}
+      },
+      "archive_sha256": "37af7e88e085afd40dfbca7d87032b457c8fadf8412cbf42a1fd41431ce4eef7",
+      "verification_sha256": "92bea1f2359bd66c80a3ac0ba60781647648a81d4d17974ae2cd05fa5376d9af",
+      "tests": {
+        "reconciliation_sqlite_fixture": 43,
+        "reconciliation_conflict_tests": 24,
+        "bir_pure_and_scripted_pdo_tests": 56,
+        "owner_amount_synthetic_tests": 7,
+        "total_assertions_passed": 130,
+        "php_syntax": "2/2 PASS",
+        "updater_manifest": "PASS",
+        "zip_integrity": "PASS"
+      },
+      "qa_sha256": "77f598e10cff73596f095b2a2a6dc2ba94b3eb1264091fe9abe82eea2f2eaf4c"
+    }
+  },
+  "files": {
+    "private/app/DivisionTaxReconciliation.php": {
+      "sha256": "c3ee4e43dd2699d5f7a596037000654a79155522d96fb960ffed2baf0d155321",
+      "git_blob_sha1": "dd21c538f75a2c1d47795c11f70c34b76079bbb7"
+    },
+    "private/app/DivisionTaxReconciliationView.php": {
+      "sha256": "f1cb95dcc21a00a52499649f79506105719620a5ff3cb026b0eb7b40dc32d1bc",
+      "git_blob_sha1": "e8503c95115b609f018fcd188d598343494c1ee6"
+    },
+    "api/division-tax-reconciliation.php": {
+      "sha256": "5d763eb8f69329570f900eab3efe7c7e39ae57d987ffd4b9ee619fc24c32380c",
+      "git_blob_sha1": "0dc13ca2b0893373dfad73be0a4c15c7deeb8273"
+    },
+    "assets/division-tax-reconciliation-485.css": {
+      "sha256": "f66a8801e6aa630c1ecfc838e83abd5750df2f43efa83fc7ae9bd04d3e9ff94e",
+      "git_blob_sha1": "4f78048afc470af6dd7adca670eb096868af9440"
+    },
+    "assets/app.js": {
+      "sha256": "60faa703c487b81b400122eecaf88b6b862cf3dc351d44e26741baf6746e8fb9",
+      "git_blob_sha1": "2e6522d30b4f79841b12bc500847f593a356497e"
+    },
+    "app.html": {
+      "sha256": "d5965cf974248dc159d1bec265c05a5febe2f32413db3dac4b5c2c235965a829",
+      "git_blob_sha1": "fb642acb16f11b01f5596760fc56f83f818cd1b1"
+    },
+    "private/app/DivisionBirRemittance.php": {
+      "sha256": "99033f2537eda731f07bada2f1bb4071231b5c9c0ea08d6f6cd07c16829a37ec",
+      "git_blob_sha1": "7a282f5fb737d663ecfbef6e83a879a5b9c90426"
+    }
+  },
+  "independent_syntax_pass": [
+    "private/app/DivisionTaxReconciliation.php",
+    "private/app/DivisionTaxReconciliationView.php",
+    "api/division-tax-reconciliation.php",
+    "assets/app.js",
+    "private/app/DivisionBirRemittance.php"
+  ],
+  "limitations": [
+    "No live file equivalence or full MariaDB test.",
+    "JEV preparation not implemented; existing approved JEV reference linkage only.",
+    "No deployment or financial changes."
+  ],
+  "development_workflow": "Synchronize after owner confirmation; preserve existing branches and archive release evidence."
+}

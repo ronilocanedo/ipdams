@@ -7551,7 +7551,23 @@ h('div',{className:'employee-claim-actions'},
                         fund_allocation_open:false})},'← Overview'):null);
             if(finance&&financeSection==='withheld'){
                 const divisionHere=this.state.orgs.some(o=>String(o.id)===String(this.state.organization_id)&&o.kind==='DIVISION');
-                if(divisionHere)return h('div',{className:'section-stack'},this.header('Withholding taxes','Division monitoring and reporting.'),financeTabs,h('button',{type:'button',className:'outline',onClick:()=>this.setState({tab:'Disbursements',dvSection:'bir'})},'Open BIR remittance register'),this.divisionWithholdingPanel());
+                if(divisionHere){
+                    const state=this.state,org=String(state.organization_id),actor=String(state.user?.id||'');
+                    const scope=org+':'+actor;
+                    const authorized=['DIVISION','SUPER_ADMIN'].includes(state.user?.role);
+                    const reconciliation=authorized&&state.divisionTaxReconciliationScope===scope;
+                    const reportUrl='api/division-tax-reconciliation.php?'+new URLSearchParams({organization_id:org}).toString();
+                    return h('div',{className:'section-stack'},this.header('Withholding taxes','Division monitoring and reporting.'),financeTabs,
+                        h('div',{className:'inline-actions',role:'group','aria-label':'Division withholding reports'},
+                            h('button',{type:'button',className:'outline','aria-pressed':!reconciliation,onClick:()=>this.setState({divisionTaxReconciliationScope:null})},'Withholding report'),
+                            authorized?h('button',{type:'button',className:'outline','aria-pressed':reconciliation,onClick:()=>this.setState({divisionTaxReconciliationScope:scope})},'Month-End Reconciliation'):null,
+                            h('button',{type:'button',className:'outline',onClick:()=>this.setState({tab:'Disbursements',dvSection:'bir'})},'Open BIR remittance register')),
+                        reconciliation?h('section',{className:'surface',key:'reconciliation-'+scope},
+                            h('div',{className:'inline-actions'},h('a',{className:'outline',href:reportUrl,target:'_blank',rel:'noopener noreferrer'},'Open full reconciliation report'),
+                                h('button',{type:'button',className:'outline',onClick:()=>this.setState(prev=>({divisionTaxReconciliationRevision:(prev.divisionTaxReconciliationRevision||0)+1}))},'Refresh reconciliation')),
+                            h('iframe',{key:scope+'-'+(state.divisionTaxReconciliationRevision||0),title:'Month-End Withholding Reconciliation',src:reportUrl,style:{display:'block',width:'100%',height:'80vh',minHeight:'500px',border:0},referrerPolicy:'same-origin'})):
+                            this.divisionWithholdingPanel());
+                }
                 const s=this.state,org=String(s.organization_id),actor=String(s.user?.id||'');
                 if(s.user?.role==='VIEWER')return h('div',{className:'section-stack'},this.header('Withholding taxes','Withholding reports are restricted to finance roles.'),financeTabs,h('p',{className:'hint'},'Use an authorized school or Division finance account.'));
                 if(s.user?.role==='DIVISION')return h('div',{className:'section-stack'},this.header('Withholding taxes','School retained tax information'),financeTabs,h('p',{className:'hint'},'For remittance reporting, select your Division workspace and use the existing Division withholding register.'),this.taxUtilizationPanel());
