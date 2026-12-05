@@ -1,0 +1,11 @@
+.ipdams-division-tax-register .summary-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ipdams-division-tax-register .summary-card{background:#fff;border-color:#dbe3eb}
+.ipdams-division-tax-register .data-table{min-width:1550px}
+.ipdams-division-tax-register .data-table td{overflow-wrap:anywhere}
+.ipdams-division-tax-register .dv-tax-line{white-space:normal;min-width:90px}
+.ipdams-division-tax-register .data-table td:nth-child(3){min-width:150px}
+.ipdams-division-tax-register .data-table td:last-child{min-width:170px}
+.ipdams-division-tax-register .section-head{flex-wrap:wrap}
+@media(max-width:600px){.ipdams-division-tax-register .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ipdams-division-tax-register .form-grid{grid-template-columns:1fr}}
+
+.ipdams-division-tax-register .data-table td:nth-child(6){min-width:210px}

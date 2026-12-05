@@ -82,6 +82,7 @@ final class DivisionWithholdingRegister {
         $school=self::optionalId($input,'school_id');
         $fund=self::optionalId($input,'fund_id');
         $source=self::plainFilter($input,'source_code',60);
+        $payee=self::plainFilter($input,'payee',255);
         $atc=self::plainFilter($input,'atc_code',24);
         $disposition=self::choice($input,'disposition',['ALL','REMIT','SCHOOL_UTILIZATION']);
         $notice=self::choice($input,'notice_status',['ALL','PENDING_REVIEW','REVIEWED','NO_NOTICE']);
@@ -98,6 +99,7 @@ final class DivisionWithholdingRegister {
         if($school){$where[]='o.id=?';$args[]=$school;}
         if($fund){$where[]='f.id=?';$args[]=$fund;}
         if($source!==''){$where[]='f.source_code=?';$args[]=$source;}
+        if($payee!==''){$where[]='LOCATE(?,v.payee)>0';$args[]=$payee;}
         if($year!==''){$where[]='f.fiscal_year=?';$args[]=(int)$year;}
         // A filter selects which DVs appear. The entire original withholding
         // breakdown of each matching DV is displayed, as it is at the School.
@@ -142,7 +144,7 @@ final class DivisionWithholdingRegister {
             'component_args'=>$componentArgs,
             'applied'=>['month'=>$month,'from_date'=>$fromDate,'to_date'=>$toDate,
                 'school_id'=>$school,'fund_id'=>$fund,'source_code'=>$source,
-                'atc_code'=>$atc,'disposition'=>$disposition,'notice_status'=>$notice,
+                'payee'=>$payee,'atc_code'=>$atc,'disposition'=>$disposition,'notice_status'=>$notice,
                 'check_status'=>$check,'fiscal_year'=>$year]];
     }
     private function options(int $division):array {
@@ -173,7 +175,7 @@ final class DivisionWithholdingRegister {
     /** One DV per result row; original components remain in child details. */
     private function rows(array $filters,int $division,int $limit,int $offset):array {
         $sql='SELECT v.id dv_id,v.organization_id,v.display_number dv_number,v.document_date,
-            v.gross gross_amount,v.deductions total_deductions,v.net net_payment,
+            v.gross gross_amount,v.deductions total_deductions,v.net net_payment,v.payee,
             o.name office_name,o.kind office_kind,o.code office_code,
             f.id fund_id,f.name fund_name,f.fiscal_year,f.source_code
             '.$filters['from'].' ORDER BY v.document_date DESC,v.id DESC LIMIT '.$limit.' OFFSET '.$offset;
@@ -186,7 +188,7 @@ final class DivisionWithholdingRegister {
         $wsql='SELECT w.id,w.dv_id,w.atc_code,w.amount,w.tax_base,w.disposition,
                 rv.rate rate_percent
             FROM withholding_components w
-            JOIN tax_rate_versions rv ON rv.id=w.rate_version_id
+            LEFT JOIN tax_rate_versions rv ON rv.id=w.rate_version_id
             WHERE w.dv_id IN ('.$marks.') AND '.$filters['component'].
             ' ORDER BY w.dv_id,w.id';
         $components=q($this->db,$wsql,array_merge($ids,$filters['component_args']))->fetchAll();
@@ -211,7 +213,8 @@ final class DivisionWithholdingRegister {
             $rows[$i]['components'][]=['id'=>(int)$w['id'],'atc_code'=>(string)$w['atc_code'],
                 'disposition'=>(string)$w['disposition'],'amount'=>(string)$w['amount'],
                 'tax_base'=>(string)$w['tax_base'],
-                'rate_percent'=>self::historicalRatePercent((string)$w['rate_percent']),'bir_evidence'=>$evidence[(int)$w['id']]??'No BIR evidence recorded in IPDAMS'];
+                'tax_family'=>DivisionBirRemittance::family((string)$w['atc_code']),
+                'rate_percent'=>$w['rate_percent']===null?null:self::historicalRatePercent((string)$w['rate_percent']),'bir_evidence'=>$evidence[(int)$w['id']]??'No BIR evidence recorded in IPDAMS'];
         }
         // Eligibility is a property of the WHOLE saved DV. An ATC or
         // disposition filter must never make a mixed-tax DV look like an
@@ -251,6 +254,7 @@ final class DivisionWithholdingRegister {
         foreach($rows as &$r){
             $id=(int)$r['dv_id'];
             $recorded=count(array_filter($r['components'],static fn($c)=>$c['bir_evidence']!=='No BIR evidence recorded in IPDAMS'));
+            $r['tax_totals']=self::taxTotals($r['components'],'amount');
             $r['bir_settlement']=$recorded.'/'.$r['component_count'].' components with BIR evidence recorded';
             $r['check_released_at']=$releaseByDv[$id]??null;
             if($r['office_kind']==='SCHOOL'&&($onlySchoolUtilization[$id]??false)){
@@ -264,6 +268,12 @@ final class DivisionWithholdingRegister {
         }
         unset($r);
         return $rows;
+    }
+    public static function taxTotals(array $components,string $amountKey):array {
+        $totals=['VAT'=>0,'EWT'=>0,'REVIEW'=>0];
+        foreach($components as $c)$totals[DivisionBirRemittance::family((string)$c['atc_code'])]+=moneyCents($c[$amountKey]);
+        return ['vat'=>moneyString($totals['VAT']),'ewt'=>moneyString($totals['EWT']),
+            'other'=>moneyString($totals['REVIEW']),'total'=>moneyString(array_sum($totals))];
     }
     public function report(array $input,bool $export=false):array {
         $division=$this->division($input);
@@ -286,29 +296,33 @@ final class DivisionWithholdingRegister {
         $summary=one($this->db,'SELECT COUNT(w.id) component_count'.$filters['tax_from'],$filters['tax_args']);
         // Sum the saved DV deductions ONCE per matching DV. This is aggregation
         // for reporting, not a new tax calculation from rates or tax bases.
-        $wholeDvTotals=one($this->db,'SELECT COALESCE(SUM(v.deductions),0) total_withheld'.
+        $wholeDvTotals=one($this->db,'SELECT COALESCE(SUM(v.deductions),0) total_withheld,COALESCE(SUM(v.gross),0) gross,COALESCE(SUM(v.net),0) net'.
             $filters['from'],$filters['args']);
         $byAtc=q($this->db,'SELECT w.atc_code,COUNT(*) component_count,
             COALESCE(SUM(w.amount),0) withheld'.$filters['tax_from'].
-            ' GROUP BY w.atc_code ORDER BY w.atc_code LIMIT 150',$filters['tax_args'])->fetchAll();
+            ' GROUP BY w.atc_code ORDER BY w.atc_code LIMIT 151',$filters['tax_args'])->fetchAll();
+        demand(count($byAtc)<=150,'Too many withholding codes; narrow report',409);
+        $taxTotals=self::taxTotals($byAtc,'withheld');
         $byDisposition=q($this->db,'SELECT w.disposition,COUNT(*) component_count,
             COALESCE(SUM(w.amount),0) withheld'.$filters['tax_from'].
             ' GROUP BY w.disposition ORDER BY w.disposition',$filters['tax_args'])->fetchAll();
-        $bySource=q($this->db,'SELECT f.source_code,COUNT(*) dv_count,
-            COALESCE(SUM(v.deductions),0) withheld'.$filters['from'].
-            ' GROUP BY f.source_code ORDER BY f.source_code LIMIT 200',$filters['args'])->fetchAll();
+        $bySource=q($this->db,'SELECT f.source_code,COUNT(DISTINCT v.id) dv_count,
+            COALESCE(SUM(w.amount),0) withheld'.$filters['tax_from'].
+            ' GROUP BY f.source_code ORDER BY f.source_code LIMIT 200',$filters['tax_args'])->fetchAll();
         // Per-office subtotals are available even when the DV page is limited to 50.
         $byOffice=q($this->db,'SELECT o.id office_id,o.name office_name,o.kind office_kind,
-            COUNT(*) dv_count,COALESCE(SUM(v.deductions),0) withheld'.$filters['from'].
-            ' GROUP BY o.id,o.name,o.kind ORDER BY o.name LIMIT 500',$filters['args'])->fetchAll();
+            COUNT(DISTINCT v.id) dv_count,COALESCE(SUM(w.amount),0) withheld'.$filters['tax_from'].
+            ' GROUP BY o.id,o.name,o.kind ORDER BY o.name LIMIT 500',$filters['tax_args'])->fetchAll();
         $result=['office_kind'=>'DIVISION','division_id'=>$division,'filters'=>$filters['applied'],
             'page'=>$page,'limit'=>$limit,'total_dvs'=>$count,
             'total_pages'=>$count===0?0:(int)ceil($count/self::PAGE_LIMIT),
             'summary'=>['component_count'=>(int)$summary['component_count'],
                 'total_withheld'=>(string)$wholeDvTotals['total_withheld'],
+                'gross'=>(string)$wholeDvTotals['gross'],'net'=>(string)$wholeDvTotals['net'],
+                'tax_totals'=>$taxTotals,
                 'by_atc'=>$byAtc,'by_disposition'=>$byDisposition,'by_source'=>$bySource,'by_office'=>$byOffice],
             'rows'=>$rows,
-            'note'=>'Gross, total withheld and net are the original saved DV figures. All tax bases, ATCs, rates and individual amounts are the original saved components; filters select matching DVs without recalculation. Review only means Division acknowledgment, not BIR remittance.'];
+            'note'=>'Gross, deductions and net are the original saved DV figures. Tax totals sum original positive withholding components. All tax bases, ATCs, rates and individual amounts are the original saved components; filters select matching DVs without recalculation. Review only means Division acknowledgment, not BIR remittance.'];
         if(!$export)$result['options']=$this->options($division);
         return $result;
     }
@@ -324,32 +338,33 @@ final class DivisionWithholdingRegister {
         $entries=[];
         if($shape==='DV'){
             $entries[]=['Office','Office type','Fiscal year','Fund','Source code','DV number',
-                'DV date','Total amount / gross DV (PHP)','Tax base(s) per ATC (PHP)',
-                'ATC code(s)','Historical rate(s) (%)','Amount withheld (PHP)',
+                'DV date','Supplier / payee','Total amount / gross DV (PHP)','Tax base(s) per ATC (PHP)',
+                'ATC code(s)','Historical rate(s) (%)','Saved DV deductions (PHP)',
                 'Net payment per DV (PHP)','ATC breakdown',
-                'Division notice review','Check released at','BIR settlement evidence'];
+                'Division notice review','Check released at','BIR settlement evidence','VAT withheld','EWT withheld','Other / review','Total tax components'];
             foreach($report['rows'] as $r){
                 $bases=[];$codes=[];$rates=[];$detail=[];
                 foreach($r['components'] as $c){
                     $bases[]=$c['tax_base'];$codes[]=$c['atc_code'];
                     $rates[]=$c['rate_percent'];
-                    $detail[]=$c['atc_code'].' @ '.$c['rate_percent'].'%: base '.$c['tax_base'].', withheld '.$c['amount'].' ('.$c['disposition'].')';
+                    $detail[]=$c['atc_code'].' @ '.($c['rate_percent']===null?'Rate unavailable':$c['rate_percent'].'%').': base '.$c['tax_base'].', withheld '.$c['amount'].' ('.$c['disposition'].')';
                 }
                 $entries[]=[$r['office_name'],$r['office_kind'],$r['fiscal_year'],$r['fund_name'],
-                    $r['source_code'],$r['dv_number'],$r['document_date'],$r['gross_amount'],
+                    $r['source_code'],$r['dv_number'],$r['document_date'],$r['payee'],$r['gross_amount'],
                     implode(' | ',$bases),implode(' | ',$codes),implode(' | ',$rates),
                     $r['withheld'],$r['net_payment'],implode('; ',$detail),
-                    $r['notice_status'],$r['check_released_at'],$r['bir_settlement']];
+                    $r['notice_status'],$r['check_released_at'],$r['bir_settlement'],
+                    $r['tax_totals']['vat'],$r['tax_totals']['ewt'],$r['tax_totals']['other'],$r['tax_totals']['total']];
             }
         }else{
             $entries[]=['Office','Office type','Fiscal year','Fund','Source code','DV number',
-                'DV date','Gross DV (PHP)','Net payment per DV (PHP)',
-                'ATC code','Historical rate (%)','Disposition','Tax base (PHP)','Withheld (PHP)',
+                'DV date','Supplier / payee','Gross DV (PHP)','Net payment per DV (PHP)',
+                'ATC code','Tax family','Historical rate (%)','Disposition','Tax base (PHP)','Withheld (PHP)',
                 'Division notice review','Check released at','BIR settlement evidence'];
             foreach($report['rows'] as $r)foreach($r['components'] as $c)
                 $entries[]=[$r['office_name'],$r['office_kind'],$r['fiscal_year'],$r['fund_name'],
-                    $r['source_code'],$r['dv_number'],$r['document_date'],
-                    $r['gross_amount'],$r['net_payment'],$c['atc_code'],$c['rate_percent'],
+                    $r['source_code'],$r['dv_number'],$r['document_date'],$r['payee'],
+                    $r['gross_amount'],$r['net_payment'],$c['atc_code'],$c['tax_family'],$c['rate_percent'],
                     $c['disposition'],$c['tax_base'],$c['amount'],$r['notice_status'],
                     $r['check_released_at'],$c['bir_evidence']];
         }

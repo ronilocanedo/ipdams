@@ -1,0 +1,89 @@
+{
+  "version": "0.2.484",
+  "github_parent": "dff7d8e749c34962b6f9d410b3ede6250145aa86",
+  "installation": "Owner confirmed installed and worked; live file equivalence not independently verified.",
+  "source_provenance": "Exact owner-installed update ZIP payload, verified against release manifest and previous Git blob hashes.",
+  "release_manifest": {
+    "format": 1,
+    "version": "0.2.484",
+    "from_version": "0.2.483",
+    "title": "Division consolidated withholding report",
+    "notes": "Read-only Division report covering finalized DVs with original positive tax components, both withholding treatments, Division own taxes, supplier/payee search, VAT/EWT/other totals, full-filter A4 landscape print and CSV. Existing whole-DV ATC/treatment filtering semantics preserved. No payment, tax disposition, posting, schema or settlement workflow changes. Owner staging and authenticated MariaDB UAT required.",
+    "min_php": "8.2",
+    "extensions": [],
+    "files": {
+      "app/DivisionWithholdingRegister.php": "3601c0e30d5d325816a968899378553e3a097527f4e4ecf03b917cf3d7202158",
+      "app/DivisionWithholdingPrint.php": "307d8df19742e5a8fb6d85cfab10ab19fe491d4028f4a7ff51813b0e6159f309",
+      "public/api/division-withholding-print.php": "641af7c02af8f31efbd976811990b6defc1e58490516680a963183924bbf250c",
+      "public/assets/app.js": "cd1f644da08f153a677dbfc1ad707bc2bc17106a8f0f293f41492d00079ad08c",
+      "public/app.html": "717b3c22eb14851d0788191981199f741af9fbb1d5977fb9315676d9b93a6b3d",
+      "public/assets/division-withholding-484.css": "08cb331dd87c67e9ae3f3fbc2609c8e213b70d6ec8058c254c9f3b1bed3e390b",
+      "public/assets/division-withholding-print-484.css": "472e97a7e92a4e1e8f76b5522df4c24a8a0e78cceb87f844112ffbd15f22f118",
+      "public/assets/division-withholding-print-484.js": "52c04a071f5fd8a675269031706ff9dec04a17455d49406e1228db49d21a4318"
+    },
+    "migrations": {}
+  },
+  "archive_sha256": "8ec1cd038794dfe2771efb88b46da782856dfe9e67e70898570f74c2b2089278",
+  "qa_evidence_sha256": "7ee3b44b56cb9f2a57d504f9a029d45d84292f4e5b8e8f9f80dbbd8d74461bd9",
+  "verification_sha256": "ceed28c771b9cc7604e0fd7237cb06a9742cc8a4e8d132c3cf86ab2e30cacd60",
+  "files": {
+    "private/app/DivisionWithholdingRegister.php": {
+      "sha256": "3601c0e30d5d325816a968899378553e3a097527f4e4ecf03b917cf3d7202158",
+      "git_blob_sha1": "2bb63bc14ef6b1413ff9aaf6b9f0fe7082684aea"
+    },
+    "private/app/DivisionWithholdingPrint.php": {
+      "sha256": "307d8df19742e5a8fb6d85cfab10ab19fe491d4028f4a7ff51813b0e6159f309",
+      "git_blob_sha1": "a800e8180a5718de08a599038b2098cb3e68ac4e"
+    },
+    "api/division-withholding-print.php": {
+      "sha256": "641af7c02af8f31efbd976811990b6defc1e58490516680a963183924bbf250c",
+      "git_blob_sha1": "951a96e255f60200f5f699ec22df60a6f940423a"
+    },
+    "assets/app.js": {
+      "sha256": "cd1f644da08f153a677dbfc1ad707bc2bc17106a8f0f293f41492d00079ad08c",
+      "git_blob_sha1": "0f49fe7d49ddff4a5625ab12d645e35e87986a93"
+    },
+    "app.html": {
+      "sha256": "717b3c22eb14851d0788191981199f741af9fbb1d5977fb9315676d9b93a6b3d",
+      "git_blob_sha1": "08a3af9d7598b55de088ab4e7ee9be3e27316bc9"
+    },
+    "assets/division-withholding-484.css": {
+      "sha256": "08cb331dd87c67e9ae3f3fbc2609c8e213b70d6ec8058c254c9f3b1bed3e390b",
+      "git_blob_sha1": "4acb18a270ca65d0cf095451aa55d924fa41a132"
+    },
+    "assets/division-withholding-print-484.css": {
+      "sha256": "472e97a7e92a4e1e8f76b5522df4c24a8a0e78cceb87f844112ffbd15f22f118",
+      "git_blob_sha1": "12f70d44754cb48ef7326b079749f7e6fe38cff5"
+    },
+    "assets/division-withholding-print-484.js": {
+      "sha256": "52c04a071f5fd8a675269031706ff9dec04a17455d49406e1228db49d21a4318",
+      "git_blob_sha1": "3d5cd787c71d2f9609d54d0e97fa0c7f6af59520"
+    }
+  },
+  "independent_syntax_pass": [
+    "private/app/DivisionWithholdingRegister.php",
+    "private/app/DivisionWithholdingPrint.php",
+    "api/division-withholding-print.php",
+    "assets/app.js",
+    "assets/division-withholding-print-484.js"
+  ],
+  "prior_qa": {
+    "synthetic_sql": 31,
+    "csv_rendered_chromium": 20
+  },
+  "not_tested": [
+    "Live authenticated endpoints",
+    "Real MariaDB SQL and concurrency",
+    "Updater installation and rollback",
+    "Actual physical print"
+  ],
+  "development_workflow": "Owner instruction 2026-12-05: after each confirmed installed update, synchronize reviewed source to GitHub Main and archive release, verification and QA in IPDAMS Development Google Drive. Verify readback; preserve backup branches; no deployment or financial record changes. Do not sync unconfirmed candidates as installed.",
+  "decisions": [
+    "Use existing active Division office scope and finalized positive withholding source components",
+    "Preserve existing ATC/treatment matching whole DV semantics, not filtered component-only totals",
+    "Use v483 ATC family grouping; unknown codes classified Other / review, not recalculated",
+    "Saved DV deductions separate from component sums; net payable not evidence of payment",
+    "Print/export reruns same applied filters on current data; 1500 DV limit",
+    "No migrations, write operations or payment workflow changes"
+  ]
+}
